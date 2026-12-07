@@ -1,7 +1,7 @@
 
 import streamlit as st
 import pandas as pd
-import joblib
+from sklearn.linear_model import LinearRegression
 
 # Page configuration
 st.set_page_config(
@@ -10,26 +10,60 @@ st.set_page_config(
     layout="centered"
 )
 
-# Load the saved model
-model_data = joblib.load("car_price_model.pkl")
+# Train the model using the dataset
+@st.cache_resource
+def train_model():
 
-model = model_data["model"]
-feature_columns = model_data["feature_columns"]
+    df = pd.read_csv("car_data.csv")
+
+    # Remove duplicate records
+    df = df.drop_duplicates()
+
+    # Create Car Age
+    df["Car_Age"] = 2018 - df["Year"]
+
+    # Separate input and target columns
+    X = df.drop(["Selling_Price", "Car_Name"], axis=1)
+    Y = df["Selling_Price"]
+
+    # Convert categorical columns into numerical columns
+    X = pd.get_dummies(
+        X,
+        columns=["Fuel_Type", "Selling_type", "Transmission"],
+        dtype=int
+    )
+
+    # Train Linear Regression
+    model = LinearRegression()
+    model.fit(X, Y)
+
+    return model, X.columns.tolist(), df
+
+
+# Load trained model
+try:
+    model, feature_columns, df = train_model()
+except FileNotFoundError:
+    st.error("car_data.csv is missing. Please upload it to your GitHub repository.")
+    st.stop()
 
 # Application title
 st.title("🚗 Car Price Prediction")
-st.write("Enter your car details to estimate its selling price.")
+
+st.write(
+    "Enter your car details below to estimate its selling price."
+)
 
 st.divider()
 
-# Input fields
+# Car details
 st.subheader("Car Details")
 
 year = st.number_input(
     "Manufacturing Year",
-    min_value=2000,
-    max_value=2018,
-    value=2015,
+    min_value=int(df["Year"].min()),
+    max_value=int(df["Year"].max()),
+    value=int(df["Year"].median()),
     step=1
 )
 
@@ -49,31 +83,31 @@ driven_kms = st.number_input(
 
 fuel_type = st.selectbox(
     "Fuel Type",
-    ["Petrol", "Diesel", "CNG"]
+    sorted(df["Fuel_Type"].dropna().unique())
 )
 
 selling_type = st.selectbox(
     "Seller Type",
-    ["Dealer", "Individual"]
+    sorted(df["Selling_type"].dropna().unique())
 )
 
 transmission = st.selectbox(
     "Transmission",
-    ["Manual", "Automatic"]
+    sorted(df["Transmission"].dropna().unique())
 )
 
 owner = st.selectbox(
     "Previous Owners",
-    [0, 1, 2, 3]
+    sorted(df["Owner"].dropna().unique())
 )
 
-# Predict button
+st.divider()
+
+# Prediction
 if st.button("Predict Car Price", use_container_width=True):
 
-    # Calculate car age
     car_age = 2018 - year
 
-    # Create input data
     input_data = pd.DataFrame([{
         "Year": year,
         "Present_Price": present_price,
@@ -85,10 +119,11 @@ if st.button("Predict Car Price", use_container_width=True):
         "Car_Age": car_age
     }])
 
-    # Convert categorical values into numerical columns
+    # Convert categorical data
     input_data = pd.get_dummies(
         input_data,
-        columns=["Fuel_Type", "Selling_type", "Transmission"]
+        columns=["Fuel_Type", "Selling_type", "Transmission"],
+        dtype=int
     )
 
     # Match the training columns
@@ -100,7 +135,10 @@ if st.button("Predict Car Price", use_container_width=True):
     # Predict selling price
     prediction = model.predict(input_data)[0]
 
-    # Display result
+    st.success(
+        f"Estimated Selling Price: ₹{prediction:.2f} Lakhs"
+    )
+
     st.success(
         f"Estimated Selling Price: ₹{prediction:.2f} Lakhs"
     )
