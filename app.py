@@ -243,6 +243,7 @@ except Exception as error:
 # VEHICLE PHOTO LOOKUP
 # =========================================================
 VEHICLE_SEARCH_NAMES = {
+    "800": "Maruti 800",
     "ritz": "Maruti Suzuki Ritz",
     "sx4": "Maruti Suzuki SX4",
     "ciaz": "Maruti Suzuki Ciaz",
@@ -282,17 +283,24 @@ VEHICLE_SEARCH_NAMES = {
 @st.cache_data(ttl=86400, show_spinner=False)
 def find_vehicle_photo(model_name):
     """
-    Return only a photo whose Wikimedia file title contains the selected
-    model's identifying words. Never fall back to a generic manufacturer image.
+    Return a photo only for explicitly mapped models when every identifying
+    word (including the manufacturer) appears in the Wikimedia file title.
+    Unknown or ambiguous names use the neutral placeholder.
     """
-    search_name = VEHICLE_SEARCH_NAMES.get(model_name.lower(), model_name.title())
-    ignored = {"maruti", "suzuki", "hyundai", "honda", "toyota", "car", "the", "and"}
+    normalized_name = str(model_name).strip().lower()
+    search_name = VEHICLE_SEARCH_NAMES.get(normalized_name)
+
+    # Do not search bare or ambiguous dataset names such as "800", "city", etc.
+    # They must have an explicit make/model mapping first.
+    if not search_name:
+        return None
+
     required_tokens = {
         token.lower() for token in search_name.replace("-", " ").split()
-        if len(token) > 1 and token.lower() not in ignored
+        if len(token) > 1
     }
     if not required_tokens:
-        required_tokens = {token.lower() for token in model_name.split() if len(token) > 1}
+        return None
 
     headers = {"User-Agent": "AutoValueCarPricePredictor/1.0"}
     try:
@@ -326,9 +334,12 @@ def find_vehicle_photo(model_name):
         for page in pages.values():
             title = page.get("title", "").lower().replace("_", " ").replace("-", " ")
             title_tokens = set(title.replace(",", " ").split())
-            # Require every identifying model token to appear in the file title.
+
+            # Require manufacturer AND model tokens; "800 metres" cannot
+            # match "Maruti 800" because the manufacturer token is missing.
             if not required_tokens.issubset(title_tokens):
                 continue
+
             info = (page.get("imageinfo") or [{}])[0]
             image_url = info.get("thumburl") or info.get("url")
             if not image_url:
