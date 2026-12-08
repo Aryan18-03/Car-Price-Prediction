@@ -1,6 +1,14 @@
 # 🚗 Car Price Prediction
 
-A beginner-friendly machine learning project that estimates the selling price of a used car based on its details. The project uses **Linear Regression** and includes an interactive web application built with **Streamlit**.
+A beginner-friendly machine learning project developed as **Task 2 of my CodeAlpha Internship**. It estimates the resale price of a used car from its details using **Linear Regression**, with an interactive **Streamlit** web application.
+
+## 🚀 Live Application
+
+Try the deployed Car Price Prediction app here:
+
+**[Open Car Price Prediction — Live Streamlit App](https://car-price-prediction-4ez7psgbh85w6rpqvkgfh7.streamlit.app/)**
+
+The app lets users choose a car and enter its details. The estimated resale price refreshes automatically when the inputs are changed.
 
 ## 🎯 Project Objective
 
@@ -71,7 +79,7 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-The application will open in your browser. Enter the car details and select **Predict Car Price** to see the estimated selling price.
+The application will open in your browser. Select a car and enter its details; the estimated selling price updates automatically as you change the inputs.
 
 ## 📁 Project Structure
 
@@ -92,6 +100,11 @@ Car-Price-Prediction/
 - The app uses the full cleaned dataset for training when it starts.
 - The `Car_Age` feature is calculated using 2018 as the reference year, matching the project implementation.
 - The prediction is an estimate based on the dataset and model; it is not a guaranteed market price.
+
+## 🏅 Internship
+
+- Organization: **CodeAlpha**
+- Internship task: **Task 2 — Car Price Prediction**
 
 ## 👨‍💻 Author
 
