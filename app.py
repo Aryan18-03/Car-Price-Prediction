@@ -60,7 +60,7 @@ div[data-testid='stMainBlockContainer']{padding-top:.2rem!important;padding-bott
   .stVerticalBlock{gap:.38rem!important}
 }
 h1,h2,h3,p,label,span,div{font-family:Inter,sans-serif}
-.hero{position:relative;min-height:165px;display:flex;align-items:center;overflow:hidden;padding:12px 23px;margin-bottom:4px;border:0;border-radius:12px;background:linear-gradient(90deg,rgba(0,0,0,.84) 0%,rgba(0,0,0,.52) 39%,rgba(0,0,0,.02) 100%),url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2400&h=900&q=90');background-size:cover,cover;background-position:center 58%,center;background-repeat:no-repeat,no-repeat;background-color:#050607;box-shadow:0 22px 55px rgba(0,0,0,.45)}
+.hero{position:relative;min-height:165px;display:flex;align-items:center;overflow:hidden;padding:12px 23px;margin-bottom:4px;border:0;border-radius:12px;background:linear-gradient(90deg,rgba(0,0,0,.84) 0%,rgba(0,0,0,.52) 39%,rgba(0,0,0,.02) 100%),url('https://www.merbag.ch/media/lx5ls2sb/granges-paccot-personenwagen-standort-showroom-04-2280x1283.jpg?format=webp&quality=90&rmode=crop&rxy=0.5%2C0.5&width=1800');background-size:cover,cover;background-position:center 58%,center;background-repeat:no-repeat,no-repeat;background-color:#050607;box-shadow:0 22px 55px rgba(0,0,0,.45)}
 .hero:after{content:"";position:absolute;inset:10px;border:1px solid rgba(245,184,46,.26);border-radius:8px;pointer-events:none}
 .hero-content{position:relative;z-index:2;max-width:610px}
 .hero-kicker{display:inline-block;color:#fff;background:linear-gradient(110deg,#f5b82e,#b87913);padding:5px 10px;font-size:.65rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px;border-radius:3px}
