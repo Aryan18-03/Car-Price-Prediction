@@ -1,5 +1,6 @@
 import streamlit as st
 import pandas as pd
+import requests
 from sklearn.linear_model import LinearRegression
 
 # ---------------------------------------------------------
@@ -251,6 +252,40 @@ except Exception as error:
     st.error(f"Unable to load the car dataset: {error}")
     st.stop()
 
+
+# ---------------------------------------------------------
+# Find a representative vehicle photo from Wikimedia Commons
+# ---------------------------------------------------------
+@st.cache_data(ttl=86400, show_spinner=False)
+def find_vehicle_image(vehicle_name):
+    try:
+        response = requests.get(
+            "https://commons.wikimedia.org/w/api.php",
+            params={
+                "action": "query",
+                "generator": "search",
+                "gsrsearch": f'filetype:bitmap "{vehicle_name}" vehicle',
+                "gsrnamespace": 6,
+                "gsrlimit": 8,
+                "prop": "imageinfo",
+                "iiprop": "url",
+                "iiurlwidth": 1000,
+                "format": "json"
+            },
+            headers={"User-Agent": "AutoValueCarPricePredictor/1.0"},
+            timeout=8
+        )
+        response.raise_for_status()
+        pages = response.json().get("query", {}).get("pages", {})
+        for page in pages.values():
+            image_info = page.get("imageinfo", [])
+            if image_info:
+                return image_info[0].get("thumburl") or image_info[0].get("url")
+    except (requests.RequestException, ValueError, TypeError):
+        return None
+    return None
+
+
 # ---------------------------------------------------------
 # Hero section
 # ---------------------------------------------------------
@@ -289,6 +324,11 @@ with left:
 
     with st.container(border=True):
         with st.form("car_prediction_form"):
+            vehicle_name = st.selectbox(
+                "Vehicle name / model",
+                sorted(df["Car_Name"].dropna().astype(str).str.strip().unique())
+            )
+
             col_a, col_b = st.columns(2)
 
             with col_a:
@@ -336,6 +376,18 @@ with left:
 # Prediction result
 # ---------------------------------------------------------
 with right:
+    st.markdown('<div class="section-heading">Selected vehicle</div>', unsafe_allow_html=True)
+    st.markdown(
+        f'<div class="section-copy" style="font-size:1.05rem;color:#f8fafc;font-weight:700;">{vehicle_name.title()}</div>',
+        unsafe_allow_html=True
+    )
+
+    vehicle_image = find_vehicle_image(vehicle_name)
+    if vehicle_image:
+        st.image(vehicle_image, caption=f"Representative image: {vehicle_name.title()}", use_container_width=True)
+    else:
+        st.info("A matching vehicle photo could not be found right now. The model name is still selected.")
+
     st.markdown('<div class="section-heading">Your valuation</div>', unsafe_allow_html=True)
     st.markdown('<div class="section-copy">Your estimated resale price will appear here.</div>', unsafe_allow_html=True)
 
