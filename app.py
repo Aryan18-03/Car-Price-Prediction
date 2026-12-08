@@ -30,8 +30,18 @@ st.markdown("""
 .stApp{background:radial-gradient(ellipse at 85% 0%,rgba(255,107,34,.12),transparent 30%),linear-gradient(180deg,#0b0c0e,#111315 58%,#0b0c0e);color:var(--white);font-family:Inter,sans-serif}
 .block-container{max-width:1320px;padding:1.7rem 2rem 3rem}
 h1,h2,h3,p,label,span,div{font-family:Inter,sans-serif}
-.hero{position:relative;overflow:hidden;padding:42px 46px;margin-bottom:25px;border:1px solid rgba(255,107,34,.32);border-radius:8px;background:linear-gradient(105deg,rgba(26,28,30,.98),rgba(13,14,15,.96));box-shadow:0 24px 65px rgba(0,0,0,.35)}
-.hero:after{content:"";position:absolute;width:390px;height:390px;right:-110px;top:-205px;border-radius:50%;background:radial-gradient(circle,rgba(255,107,34,.25),transparent 68%)}
+.hero{position:relative;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:28px;overflow:hidden;padding:38px 42px;margin-bottom:25px;border:1px solid rgba(255,107,34,.38);border-radius:9px;background:radial-gradient(ellipse at 82% 55%,rgba(255,107,34,.17),transparent 38%),linear-gradient(110deg,#191b1d 0%,#101214 65%,#17191b 100%);box-shadow:0 24px 65px rgba(0,0,0,.4)}
+.hero:after{content:"";position:absolute;width:430px;height:430px;right:-130px;top:-210px;border-radius:50%;border:1px solid rgba(255,107,34,.14);box-shadow:0 0 0 24px rgba(255,107,34,.025),0 0 0 52px rgba(255,107,34,.02);pointer-events:none}
+.hero-content{position:relative;z-index:2}
+.hero-visual{position:relative;z-index:1;min-height:250px;display:flex;align-items:center;justify-content:center}
+.hero-visual svg{width:100%;max-width:570px;height:auto;filter:drop-shadow(0 18px 18px rgba(0,0,0,.55))}
+.hero-kicker{display:inline-block;color:#fff;background:var(--accent);padding:6px 11px;font-size:.68rem;font-weight:900;letter-spacing:.17em;text-transform:uppercase;margin-bottom:15px;border-radius:2px}
+.hero-title{color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:clamp(2.8rem,5.2vw,4.6rem);line-height:.91;font-weight:900;letter-spacing:-.025em;text-transform:uppercase;margin:0}
+.hero-title span{color:var(--accent)}
+.hero-copy{color:#b9bdc2;font-size:.94rem;line-height:1.7;margin-top:17px;max-width:570px}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;margin-top:20px;border:1px solid rgba(255,107,34,.45);border-radius:3px;background:rgba(255,107,34,.1);color:#ffb27e;padding:9px 13px;font-size:.7rem;font-weight:800;letter-spacing:.1em}
+.hero-statline{display:flex;gap:18px;flex-wrap:wrap;margin-top:20px;color:#92989e;font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.hero-statline b{color:#f4f4f2}
 .eyebrow{color:var(--accent2);font-size:.72rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;margin-bottom:13px}
 .hero-title{color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:clamp(2.8rem,6vw,5rem);line-height:.94;font-weight:900;letter-spacing:-.025em;text-transform:uppercase;margin:0}
 .hero-copy{color:#b9bdc2;font-size:.98rem;line-height:1.7;margin-top:17px;max-width:650px}
@@ -54,7 +64,8 @@ div[data-testid="stNumberInput"] button{color:#ff9a3c!important}
 .footer{color:#777d83;font-size:.75rem;text-align:center;padding-top:30px;letter-spacing:.04em}
 div[data-testid="stImage"] img{border-radius:6px;border:1px solid rgba(255,255,255,.14)}
 a{color:#ff9a3c!important}
-@media(max-width:760px){.block-container{padding:1rem 1rem 2rem}.hero{padding:27px 22px;border-radius:6px}.hero-title{font-size:3rem}}
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding:30px 25px;gap:8px}.hero-visual{min-height:170px}.hero-visual svg{max-width:440px}} 
+@media(max-width:760px){.block-container{padding:1rem 1rem 2rem}.hero{padding:27px 22px;border-radius:6px}.hero-title{font-size:3rem}.hero-visual{min-height:145px}.hero-statline{gap:10px}}
 </style>
 """, unsafe_allow_html=True)
 
@@ -184,13 +195,38 @@ except Exception as error:
 # =========================================================
 st.markdown("""
 <div class="hero">
-    <div class="eyebrow">Performance meets precision · Machine learning</div>
-    <h1 class="hero-title">FIND YOUR CAR'S<br>MARKET EDGE.</h1>
-    <div class="hero-copy">
-        Explore an estimated resale value using your car's details and a
-        Linear Regression model trained on the project dataset.
+    <div class="hero-content">
+        <div class="hero-kicker">CodeAlpha Internship · Task 2</div>
+        <h1 class="hero-title">CAR PRICE<br><span>PREDICTION.</span></h1>
+        <div class="hero-copy">
+            Discover an estimated resale value for your car. Choose the vehicle details
+            and watch the machine-learning estimate update automatically.
+        </div>
+        <div class="hero-tag">⚡ &nbsp; POWERED BY LINEAR REGRESSION</div>
+        <div class="hero-statline"><span><b>01</b> Machine learning</span><span><b>02</b> Live estimate</span><span><b>03</b> Streamlit app</span></div>
     </div>
-    <div class="hero-tag">⚡ &nbsp; AUTO VALUE &nbsp; · &nbsp; PERFORMANCE VALUATION</div>
+    <div class="hero-visual" aria-label="Sports car with rising analytics chart">
+      <svg viewBox="0 0 620 300" role="img" aria-label="Orange sports car and upward price chart">
+        <defs>
+          <linearGradient id="heroCar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb16f"/><stop offset=".48" stop-color="#ff762c"/><stop offset="1" stop-color="#b9360d"/></linearGradient>
+          <linearGradient id="heroGlass" x1="0" x2="1"><stop offset="0" stop-color="#171c21"/><stop offset="1" stop-color="#59636b"/></linearGradient>
+          <linearGradient id="chartGlow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff762c" stop-opacity=".34"/><stop offset="1" stop-color="#ff762c" stop-opacity="0"/></linearGradient>
+        </defs>
+        <g opacity=".34" stroke="#77818a" stroke-width="1"><path d="M45 55H575M45 105H575M45 155H575M45 205H575"/></g>
+        <path d="M70 195 L160 165 L240 178 L330 112 L405 126 L520 48 L520 215 L70 215Z" fill="url(#chartGlow)"/>
+        <path d="M70 195 L160 165 L240 178 L330 112 L405 126 L520 48" fill="none" stroke="#ff8a45" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 8"/>
+        <g fill="#ff9a56"><circle cx="160" cy="165" r="5"/><circle cx="330" cy="112" r="5"/><circle cx="520" cy="48" r="7"/></g>
+        <path d="M90 218 L126 181 Q143 166 183 160 L250 149 L300 111 Q315 100 341 101 L414 108 Q437 111 452 132 L488 171 L532 184 Q550 190 552 209 L550 232 L77 232 L78 219Z" fill="url(#heroCar)" stroke="#ffc08f" stroke-width="3"/>
+        <path d="M267 145 L310 112 Q320 107 339 108 L365 110 L365 151Z" fill="url(#heroGlass)" stroke="#ffbf91" stroke-width="3"/>
+        <path d="M377 111 L411 114 Q428 117 440 136 L451 151 L377 151Z" fill="url(#heroGlass)" stroke="#ffbf91" stroke-width="3"/>
+        <path d="M371 110L371 176" stroke="#ffc08f" stroke-width="3" opacity=".8"/>
+        <path d="M96 193L128 193" stroke="#fff0df" stroke-width="7" stroke-linecap="round"/>
+        <path d="M506 190L537 199L537 211L504 211Z" fill="#ffd1bd"/>
+        <path d="M78 222H552" stroke="#ffb27e" stroke-width="2" opacity=".65"/>
+        <circle cx="183" cy="231" r="34" fill="#090b0d" stroke="#9ca3a8" stroke-width="7"/><circle cx="183" cy="231" r="13" fill="#d1d5d8"/>
+        <circle cx="445" cy="231" r="34" fill="#090b0d" stroke="#9ca3a8" stroke-width="7"/><circle cx="445" cy="231" r="13" fill="#d1d5d8"/>
+      </svg>
+    </div>
 </div>
 """, unsafe_allow_html=True)
 
