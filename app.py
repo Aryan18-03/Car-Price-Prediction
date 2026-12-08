@@ -28,6 +28,9 @@ st.markdown("""
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
 :root{--gold:#f5b82e;--gold2:#ffe08a;--ink:#070809;--panel:rgba(8,10,12,.88);--muted:#c2c0ba}
 .stApp{background:#050607;color:#fff;font-family:Inter,sans-serif}
+/* Hide Streamlit's built-in top-right toolbar, share, star, and menu controls. */
+#MainMenu,header,[data-testid="stToolbar"],[data-testid="stDecoration"],[data-testid="stStatusWidget"],[data-testid="stAppDeployButton"],[data-testid="stHeaderActionElements"]{display:none!important;visibility:hidden!important;height:0!important;min-height:0!important}
+
 .stApp:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.42) 54%,rgba(0,0,0,.72)),linear-gradient(0deg,rgba(0,0,0,.88),rgba(0,0,0,.12) 70%),url('https://images.unsplash.com/photo-1692632061047-83b215e63d0d?auto=format&fit=crop&w=2400&q=85');background-size:cover;background-position:center 28%;background-attachment:fixed;opacity:.62}
 .block-container{position:relative;z-index:1;max-width:1600px;padding:.08rem .9rem .08rem}
 /* Compact, predictable spacing without browser zoom. */
