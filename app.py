@@ -1,337 +1,384 @@
 import streamlit as st
 import pandas as pd
 import requests
-from sklearn.linear_model import LinearRegression
 
-# ---------------------------------------------------------
-# Page setup
-# ---------------------------------------------------------
+from sklearn.compose import ColumnTransformer
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder
+
+
+# =========================================================
+# PAGE CONFIGURATION
+# =========================================================
 st.set_page_config(
-    page_title="AutoValue | Car Price Predictor",
+    page_title="AutoValue | Car Price Intelligence",
     page_icon="🚘",
     layout="wide",
     initial_sidebar_state="collapsed"
 )
 
-# ---------------------------------------------------------
-# Custom styling
-# ---------------------------------------------------------
+
+# =========================================================
+# PREMIUM UI THEME
+# =========================================================
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
 
 :root {
-    --bg: #090d18;
-    --panel: #111827;
-    --panel-soft: #151f32;
-    --line: rgba(148, 163, 184, 0.16);
-    --muted: #94a3b8;
-    --text: #f8fafc;
+    --bg: #080d18;
+    --surface: #101827;
+    --surface-2: #141f31;
+    --stroke: rgba(148, 163, 184, .16);
+    --muted: #9aa9bf;
+    --white: #f8fafc;
     --blue: #60a5fa;
-    --violet: #a78bfa;
+    --purple: #a78bfa;
 }
 .stApp {
     background:
-        radial-gradient(ellipse at 12% 0%, rgba(37,99,235,.17), transparent 34%),
-        radial-gradient(ellipse at 92% 8%, rgba(124,58,237,.14), transparent 30%),
-        var(--bg);
-    color: var(--text);
+      radial-gradient(ellipse at 8% 0%, rgba(37,99,235,.20), transparent 33%),
+      radial-gradient(ellipse at 95% 8%, rgba(124,58,237,.16), transparent 30%),
+      var(--bg);
+    color: var(--white);
     font-family: 'DM Sans', sans-serif;
 }
-.block-container {
-    max-width: 1180px;
-    padding-top: 2.2rem;
-    padding-bottom: 3rem;
-}
-h1, h2, h3, p, label, span, div {
-    font-family: 'DM Sans', sans-serif;
-}
+.block-container { max-width: 1240px; padding: 2rem 2rem 3rem; }
+h1, h2, h3, p, label, span, div { font-family: 'DM Sans', sans-serif; }
 .hero {
-    padding: 30px 34px;
-    border: 1px solid var(--line);
-    border-radius: 24px;
-    background: linear-gradient(120deg, rgba(20,34,59,.96), rgba(20,22,43,.92));
-    box-shadow: 0 18px 60px rgba(0,0,0,.22);
-    position: relative;
-    overflow: hidden;
-    margin-bottom: 24px;
+    position: relative; overflow: hidden;
+    padding: 38px 42px; margin-bottom: 25px;
+    border: 1px solid rgba(148,163,184,.19);
+    border-radius: 26px;
+    background: linear-gradient(115deg, rgba(17,36,67,.98), rgba(26,22,53,.96));
+    box-shadow: 0 22px 65px rgba(0,0,0,.24);
 }
 .hero:after {
-    content: " ";
-    position: absolute;
-    width: 250px;
-    height: 250px;
-    right: -70px;
-    top: -125px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(96,165,250,.25), transparent 70%);
+    content: ""; position: absolute; width: 360px; height: 360px;
+    right: -100px; top: -190px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(96,165,250,.28), transparent 68%);
 }
 .eyebrow {
-    color: #93c5fd;
-    font-size: .76rem;
-    font-weight: 700;
-    letter-spacing: .16em;
-    text-transform: uppercase;
-    margin-bottom: 10px;
+    color: #93c5fd; font-size: .72rem; font-weight: 800;
+    letter-spacing: .18em; text-transform: uppercase; margin-bottom: 13px;
 }
 .hero-title {
-    color: #fff;
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(2rem, 4vw, 3.1rem);
-    line-height: 1.08;
-    font-weight: 700;
-    margin: 0;
+    color: #fff; font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2.2rem, 4.6vw, 3.65rem); line-height: 1.04;
+    font-weight: 700; letter-spacing: -.04em; margin: 0;
 }
-.hero-copy {
-    color: #bac7dc;
-    font-size: 1rem;
-    margin-top: 12px;
-    max-width: 620px;
+.hero-copy { color: #c2cde0; font-size: 1rem; line-height: 1.7; margin-top: 14px; max-width: 660px; }
+.hero-tag {
+    display: inline-flex; align-items: center; gap: 8px; margin-top: 20px;
+    border: 1px solid rgba(96,165,250,.32); border-radius: 999px;
+    background: rgba(59,130,246,.13); color: #bfdbfe;
+    padding: 8px 13px; font-size: .78rem; font-weight: 700;
 }
-.hero-pill {
-    display: inline-block;
-    margin-top: 18px;
-    border: 1px solid rgba(96,165,250,.32);
-    background: rgba(59,130,246,.12);
-    color: #bfdbfe;
-    padding: 7px 12px;
-    border-radius: 999px;
-    font-size: .78rem;
-    font-weight: 600;
+.section-title {
+    color: #f8fafc; font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.24rem; font-weight: 700; margin: 5px 0 3px;
 }
-.section-heading {
-    color: #f8fafc;
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 1.25rem;
-    font-weight: 700;
-    margin: 8px 0 4px;
+.section-subtitle { color: var(--muted); font-size: .86rem; margin-bottom: 17px; line-height: 1.5; }
+div[data-testid="stVerticalBlockBorderWrapper"] {
+    border-color: var(--stroke) !important; border-radius: 20px !important;
+    background: linear-gradient(145deg, rgba(16,24,39,.96), rgba(13,22,39,.94));
 }
-.section-copy {
-    color: var(--muted);
-    font-size: .88rem;
-    margin-bottom: 18px;
-}
-.panel {
-    border: 1px solid var(--line);
-    border-radius: 20px;
-    background: linear-gradient(145deg, rgba(17,24,39,.96), rgba(15,23,42,.92));
-    padding: 22px 24px 12px;
-    box-shadow: 0 12px 36px rgba(0,0,0,.16);
-}
-div[data-testid="stNumberInput"] label,
-div[data-testid="stSelectbox"] label {
-    color: #cbd5e1 !important;
-    font-size: .84rem !important;
-    font-weight: 600 !important;
+div[data-testid="stNumberInput"] label, div[data-testid="stSelectbox"] label {
+    color: #cbd5e1 !important; font-size: .82rem !important; font-weight: 600 !important;
 }
 div[data-testid="stNumberInput"] input,
 div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
-    background: #0d1525 !important;
-    color: #f8fafc !important;
-    border-color: rgba(148,163,184,.24) !important;
-    border-radius: 10px !important;
+    background: #0b1424 !important; color: #f8fafc !important;
+    border-color: rgba(148,163,184,.23) !important; border-radius: 11px !important;
 }
-div[data-testid="stNumberInput"] button {
-    color: #bfdbfe !important;
-}
-div.stButton > button, div[data-testid="stFormSubmitButton"] > button {
-    width: 100%;
-    min-height: 3.1rem;
-    border: 0;
-    border-radius: 12px;
-    color: white;
-    font-weight: 700;
-    font-size: .98rem;
+div[data-testid="stNumberInput"] button { color: #bfdbfe !important; }
+div[data-testid="stFormSubmitButton"] > button {
+    width: 100%; min-height: 3.15rem; border: 0; border-radius: 12px;
+    color: white; font-weight: 800; font-size: .96rem;
     background: linear-gradient(100deg, #2563eb, #7c3aed);
-    box-shadow: 0 8px 24px rgba(79,70,229,.28);
+    box-shadow: 0 9px 26px rgba(79,70,229,.28);
     transition: transform .18s ease, box-shadow .18s ease;
 }
-div.stButton > button:hover, div[data-testid="stFormSubmitButton"] > button:hover {
-    color: white;
-    transform: translateY(-2px);
-    box-shadow: 0 12px 28px rgba(79,70,229,.38);
-    border: 0;
+div[data-testid="stFormSubmitButton"] > button:hover {
+    color: white; transform: translateY(-2px); border: 0;
+    box-shadow: 0 13px 30px rgba(79,70,229,.38);
+}
+.metric-card {
+    border: 1px solid var(--stroke); border-radius: 17px;
+    background: rgba(16,24,39,.82); padding: 17px 19px; min-height: 92px;
+}
+.metric-label { color: #94a3b8; font-size: .7rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.metric-value { color: #f8fafc; font-family: 'Space Grotesk',sans-serif; font-size: 1.18rem; font-weight: 700; margin-top: 8px; }
+.vehicle-card {
+    border: 1px solid var(--stroke); border-radius: 20px;
+    padding: 17px; background: linear-gradient(145deg, rgba(16,24,39,.97), rgba(20,31,49,.94));
 }
 .result-card {
-    border: 1px solid rgba(96,165,250,.32);
-    border-radius: 20px;
-    padding: 24px 26px;
-    margin-top: 18px;
-    background: linear-gradient(115deg, rgba(30,64,175,.25), rgba(91,33,182,.22));
-    box-shadow: 0 12px 34px rgba(30,64,175,.12);
+    border: 1px solid rgba(96,165,250,.34); border-radius: 20px;
+    padding: 23px; margin-top: 17px;
+    background: linear-gradient(115deg, rgba(30,64,175,.27), rgba(91,33,182,.23));
+    box-shadow: 0 13px 34px rgba(30,64,175,.13);
 }
-.result-label {
-    color: #bfdbfe;
-    text-transform: uppercase;
-    letter-spacing: .12em;
-    font-size: .75rem;
-    font-weight: 700;
-}
-.result-value {
-    color: #fff;
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(2rem, 4vw, 2.8rem);
-    font-weight: 700;
-    margin-top: 7px;
-}
-.result-note {
-    color: #cbd5e1;
-    font-size: .85rem;
-    margin-top: 5px;
-}
-.info-card {
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    background: rgba(17,24,39,.78);
-    padding: 17px 18px;
-    min-height: 105px;
-}
-.info-label {
-    color: #94a3b8;
-    font-size: .75rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: .08em;
-}
-.info-value {
-    color: #f8fafc;
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 1.35rem;
-    font-weight: 700;
-    margin-top: 8px;
-}
-.footer {
-    color: #64748b;
-    font-size: .78rem;
-    text-align: center;
-    padding-top: 26px;
-}
-hr {
-    border-color: var(--line) !important;
-}
-@media (max-width: 700px) {
+.result-label { color: #bfdbfe; text-transform: uppercase; letter-spacing: .13em; font-size: .7rem; font-weight: 800; }
+.result-value { color: white; font-family: 'Space Grotesk',sans-serif; font-size: clamp(2rem,4vw,2.65rem); font-weight: 700; margin-top: 8px; letter-spacing: -.04em; }
+.result-note { color: #cbd5e1; font-size: .82rem; line-height: 1.5; margin-top: 7px; }
+.small-note { color: #94a3b8; font-size: .77rem; line-height: 1.5; }
+.footer { color: #64748b; font-size: .76rem; text-align: center; padding-top: 30px; }
+div[data-testid="stImage"] img { border-radius: 14px; border: 1px solid rgba(148,163,184,.14); }
+a { color: #93c5fd !important; }
+@media (max-width: 760px) {
     .block-container { padding: 1rem 1rem 2rem; }
-    .hero { padding: 24px 20px; border-radius: 18px; }
-    .panel { padding: 18px 16px 8px; }
+    .hero { padding: 25px 21px; border-radius: 20px; }
 }
 </style>
 """, unsafe_allow_html=True)
 
-# ---------------------------------------------------------
-# Train model using the project dataset
-# ---------------------------------------------------------
+
+# =========================================================
+# DATA CLEANING AND MODEL TRAINING
+# =========================================================
+NUMERIC_FEATURES = ["Year", "Present_Price", "Driven_kms", "Owner", "Car_Age"]
+CATEGORICAL_FEATURES = ["Car_Name", "Fuel_Type", "Selling_type", "Transmission"]
+TARGET = "Selling_Price"
+REFERENCE_YEAR = 2018
+
+
 @st.cache_resource
 def train_model():
-    df = pd.read_csv("car_data.csv")
-    df = df.drop_duplicates().copy()
+    data = pd.read_csv("car_data.csv")
+    required = [
+        "Car_Name", "Year", "Selling_Price", "Present_Price",
+        "Driven_kms", "Fuel_Type", "Selling_type", "Transmission", "Owner"
+    ]
+    missing = [column for column in required if column not in data.columns]
+    if missing:
+        raise ValueError(f"Dataset is missing required columns: {', '.join(missing)}")
 
-    # The project uses 2018 as its reference year
-    df["Car_Age"] = 2018 - df["Year"]
+    data = data[required].copy()
+    data["Car_Name"] = data["Car_Name"].astype("string").str.strip()
+    data = data.drop_duplicates()
 
-    X = df.drop(["Selling_Price", "Car_Name"], axis=1)
-    y = df["Selling_Price"]
+    for column in ["Year", "Selling_Price", "Present_Price", "Driven_kms", "Owner"]:
+        data[column] = pd.to_numeric(data[column], errors="coerce")
 
-    X = pd.get_dummies(
-        X,
-        columns=["Fuel_Type", "Selling_type", "Transmission"],
-        dtype=int
+    for column in ["Fuel_Type", "Selling_type", "Transmission"]:
+        data[column] = data[column].astype("string").str.strip()
+
+    data = data.dropna(subset=required)
+    data = data[
+        (data["Car_Name"] != "") &
+        (data["Selling_Price"] > 0) &
+        (data["Present_Price"] > 0) &
+        (data["Driven_kms"] >= 0) &
+        (data["Year"] > 0)
+    ].copy()
+
+    # The source dataset also contains motorcycles. Keep model names
+    # that have at least one dealer-listed car record, then retain all
+    # valid records for those car models.
+    dealer_names = set(
+        data.loc[data["Selling_type"].str.lower() == "dealer", "Car_Name"].unique()
+    )
+    data = data[data["Car_Name"].isin(dealer_names)].copy()
+
+    if len(data) < 20:
+        raise ValueError("Not enough valid car records are available to train the model.")
+
+    data["Car_Age"] = REFERENCE_YEAR - data["Year"]
+
+    X = data[NUMERIC_FEATURES + CATEGORICAL_FEATURES]
+    y = data[TARGET]
+
+    preprocessor = ColumnTransformer(
+        transformers=[
+            ("numeric", "passthrough", NUMERIC_FEATURES),
+            ("categorical", OneHotEncoder(handle_unknown="ignore"), CATEGORICAL_FEATURES)
+        ]
     )
 
-    model = LinearRegression()
-    model.fit(X, y)
+    pipeline = Pipeline([
+        ("preprocessor", preprocessor),
+        ("regressor", LinearRegression())
+    ])
 
-    return model, X.columns.tolist(), df
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=0.20, random_state=42
+    )
+    evaluation_model = Pipeline([
+        ("preprocessor", preprocessor),
+        ("regressor", LinearRegression())
+    ])
+    evaluation_model.fit(X_train, y_train)
+    test_predictions = evaluation_model.predict(X_test)
+
+    metrics = {
+        "mae": float(mean_absolute_error(y_test, test_predictions)),
+        "rmse": float(mean_squared_error(y_test, test_predictions) ** 0.5),
+        "r2": float(r2_score(y_test, test_predictions))
+    }
+
+    # Refit the final model on all eligible rows after measuring hold-out performance.
+    pipeline.fit(X, y)
+
+    return pipeline, data, metrics
 
 
 try:
-    model, feature_columns, df = train_model()
+    model, df, model_metrics = train_model()
 except FileNotFoundError:
-    st.error("The dataset file car_data.csv was not found. Please add it to the GitHub repository.")
+    st.error("Dataset file car_data.csv was not found in the repository.")
     st.stop()
 except Exception as error:
-    st.error(f"Unable to load the car dataset: {error}")
+    st.error(f"Could not prepare the prediction model: {error}")
     st.stop()
 
 
-# ---------------------------------------------------------
-# Find a representative vehicle photo from Wikimedia Commons
-# ---------------------------------------------------------
+# =========================================================
+# VEHICLE PHOTO LOOKUP
+# =========================================================
+VEHICLE_SEARCH_NAMES = {
+    "ritz": "Maruti Suzuki Ritz",
+    "sx4": "Maruti Suzuki SX4",
+    "ciaz": "Maruti Suzuki Ciaz",
+    "wagon r": "Maruti Suzuki Wagon R",
+    "swift": "Maruti Suzuki Swift",
+    "vitara brezza": "Maruti Suzuki Vitara Brezza",
+    "s cross": "Maruti Suzuki S-Cross",
+    "alto 800": "Maruti Suzuki Alto 800",
+    "alto k10": "Maruti Suzuki Alto K10",
+    "ignis": "Maruti Suzuki Ignis",
+    "ertiga": "Maruti Suzuki Ertiga",
+    "dzire": "Maruti Suzuki Dzire",
+    "fortuner": "Toyota Fortuner",
+    "innova": "Toyota Innova",
+    "corolla altis": "Toyota Corolla Altis",
+    "etios cross": "Toyota Etios Cross",
+    "etios g": "Toyota Etios",
+    "etios liva": "Toyota Etios Liva",
+    "corolla": "Toyota Corolla",
+    "camry": "Toyota Camry",
+    "land cruiser": "Toyota Land Cruiser",
+    "i20": "Hyundai i20",
+    "grand i10": "Hyundai Grand i10",
+    "i10": "Hyundai i10",
+    "eon": "Hyundai Eon",
+    "xcent": "Hyundai Xcent",
+    "elantra": "Hyundai Elantra",
+    "creta": "Hyundai Creta",
+    "verna": "Hyundai Verna",
+    "city": "Honda City",
+    "brio": "Honda Brio",
+    "amaze": "Honda Amaze",
+    "jazz": "Honda Jazz"
+}
+
+
 @st.cache_data(ttl=86400, show_spinner=False)
-def find_vehicle_image(vehicle_name):
+def find_vehicle_photo(model_name):
+    search_name = VEHICLE_SEARCH_NAMES.get(model_name.lower(), model_name.title())
     try:
         response = requests.get(
-            "https://commons.wikimedia.org/w/api.php",
+            "https://en.wikipedia.org/w/api.php",
             params={
                 "action": "query",
                 "generator": "search",
-                "gsrsearch": f'filetype:bitmap "{vehicle_name}" vehicle',
-                "gsrnamespace": 6,
-                "gsrlimit": 8,
-                "prop": "imageinfo",
-                "iiprop": "url",
-                "iiurlwidth": 1000,
+                "gsrsearch": search_name,
+                "gsrlimit": 6,
+                "prop": "pageimages|info",
+                "piprop": "thumbnail",
+                "pithumbsize": 1100,
+                "inprop": "url",
                 "format": "json"
             },
-            headers={"User-Agent": "AutoValueCarPricePredictor/1.0"},
-            timeout=8
+            headers={"User-Agent": "AutoValueCarPricePredictor/1.0 (vehicle image preview)"},
+            timeout=7
         )
         response.raise_for_status()
         pages = response.json().get("query", {}).get("pages", {})
+        search_tokens = set(search_name.lower().replace("-", " ").split())
+        best_match = None
+        best_score = 0
+
         for page in pages.values():
-            image_info = page.get("imageinfo", [])
-            if image_info:
-                return image_info[0].get("thumburl") or image_info[0].get("url")
-    except (requests.RequestException, ValueError, TypeError):
+            title = page.get("title", "")
+            title_tokens = set(title.lower().replace("-", " ").split())
+            score = len(search_tokens & title_tokens) / max(len(search_tokens), 1)
+            thumbnail = page.get("thumbnail", {}).get("source")
+            if thumbnail and score > best_score:
+                best_match = {
+                    "image": thumbnail,
+                    "title": title,
+                    "url": page.get("fullurl")
+                }
+                best_score = score
+
+        # Do not show a loosely related result just to fill the image area.
+        if best_score >= 0.50:
+            return best_match
+    except (requests.RequestException, ValueError, TypeError, KeyError):
         return None
     return None
 
 
-# ---------------------------------------------------------
-# Hero section
-# ---------------------------------------------------------
+# =========================================================
+# HERO
+# =========================================================
 st.markdown("""
 <div class="hero">
-    <div class="eyebrow">Machine learning · Regression</div>
-    <h1 class="hero-title">Find your car's<br>estimated value.</h1>
+    <div class="eyebrow">Automotive intelligence · Machine learning</div>
+    <h1 class="hero-title">Know what your<br>car could be worth.</h1>
     <div class="hero-copy">
-        Enter a few details about your car and get an estimated resale price
-        powered by a Linear Regression model.
+        Explore an estimated resale value using your car's details and a
+        Linear Regression model trained on the project dataset.
     </div>
-    <div class="hero-pill">🚘 &nbsp; Car Price Prediction</div>
+    <div class="hero-tag">🚘 &nbsp; AUTO VALUE &nbsp; · &nbsp; CAR PRICE PREDICTION</div>
 </div>
 """, unsafe_allow_html=True)
 
-# ---------------------------------------------------------
-# Small project overview cards
-# ---------------------------------------------------------
-c1, c2, c3 = st.columns(3)
-with c1:
-    st.markdown(f'<div class="info-card"><div class="info-label">Cars in dataset</div><div class="info-value">{len(df):,}</div></div>', unsafe_allow_html=True)
-with c2:
-    st.markdown('<div class="info-card"><div class="info-label">Prediction model</div><div class="info-value">Linear Regression</div></div>', unsafe_allow_html=True)
-with c3:
-    st.markdown('<div class="info-card"><div class="info-label">Target</div><div class="info-value">Selling price · ₹ Lakhs</div></div>', unsafe_allow_html=True)
+
+# =========================================================
+# MODEL SNAPSHOT
+# =========================================================
+m1, m2, m3 = st.columns(3)
+with m1:
+    st.markdown(
+        f'<div class="metric-card"><div class="metric-label">Car records used</div><div class="metric-value">{len(df):,} records</div></div>',
+        unsafe_allow_html=True
+    )
+with m2:
+    st.markdown(
+        '<div class="metric-card"><div class="metric-label">Prediction algorithm</div><div class="metric-value">Linear Regression</div></div>',
+        unsafe_allow_html=True
+    )
+with m3:
+    r2_text = f"{model_metrics['r2']:.1%}" if pd.notna(model_metrics["r2"]) else "Unavailable"
+    st.markdown(
+        f'<div class="metric-card"><div class="metric-label">Hold-out R² score</div><div class="metric-value">{r2_text}</div></div>',
+        unsafe_allow_html=True
+    )
 
 st.write("")
-left, right = st.columns([1.25, 0.85], gap="large")
 
-# ---------------------------------------------------------
-# Input form
-# ---------------------------------------------------------
+
+# =========================================================
+# INPUTS AND VEHICLE SHOWCASE
+# =========================================================
+left, right = st.columns([1.12, 0.88], gap="large")
+
 with left:
-    st.markdown('<div class="section-heading">Configure your car</div>', unsafe_allow_html=True)
-    st.markdown('<div class="section-copy">Provide the vehicle details to calculate an estimated resale value.</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-title">Build your car profile</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-subtitle">Choose the vehicle and enter its details for an estimated resale value.</div>', unsafe_allow_html=True)
 
     with st.container(border=True):
-        with st.form("car_prediction_form"):
-            vehicle_name = st.selectbox(
-                "Vehicle name / model",
-                sorted(df["Car_Name"].dropna().astype(str).str.strip().unique())
-            )
+        with st.form("vehicle_estimator"):
+            vehicle_names = sorted(df["Car_Name"].unique(), key=str.casefold)
+            vehicle_name = st.selectbox("Car make / model", vehicle_names)
 
-            col_a, col_b = st.columns(2)
-
-            with col_a:
+            col1, col2 = st.columns(2)
+            with col1:
                 year = st.number_input(
                     "Manufacturing year",
                     min_value=int(df["Year"].min()),
@@ -340,117 +387,110 @@ with left:
                     step=1
                 )
                 present_price = st.number_input(
-                    "Current ex-showroom price (₹ lakhs)",
-                    min_value=0.1,
-                    value=5.0,
+                    "Original / current price (₹ lakhs)",
+                    min_value=max(0.1, float(df["Present_Price"].min())),
+                    max_value=float(df["Present_Price"].max()),
+                    value=float(df["Present_Price"].median()),
                     step=0.1
                 )
                 driven_kms = st.number_input(
                     "Kilometres driven",
                     min_value=0,
-                    value=20000,
+                    max_value=int(df["Driven_kms"].max()),
+                    value=int(df["Driven_kms"].median()),
                     step=1000
                 )
-
-            with col_b:
-                fuel_type = st.selectbox(
-                    "Fuel type",
-                    sorted(df["Fuel_Type"].dropna().unique())
-                )
-                selling_type = st.selectbox(
-                    "Seller type",
-                    sorted(df["Selling_type"].dropna().unique())
-                )
-                transmission = st.selectbox(
-                    "Transmission",
-                    sorted(df["Transmission"].dropna().unique())
-                )
+            with col2:
+                fuel_type = st.selectbox("Fuel type", sorted(df["Fuel_Type"].unique()))
+                selling_type = st.selectbox("Seller type", sorted(df["Selling_type"].unique()))
+                transmission = st.selectbox("Transmission", sorted(df["Transmission"].unique()))
                 owner = st.selectbox(
                     "Previous owners",
-                    sorted(df["Owner"].dropna().unique())
+                    sorted(df["Owner"].astype(int).unique()),
+                    format_func=lambda value: f"{value} owner" if value == 1 else f"{value} owners"
                 )
 
-            submitted = st.form_submit_button("✨  Estimate car price")
+            submitted = st.form_submit_button("✨  Calculate estimated value")
 
-# ---------------------------------------------------------
-# Prediction result
-# ---------------------------------------------------------
+
 with right:
-    st.markdown('<div class="section-heading">Selected vehicle</div>', unsafe_allow_html=True)
-    st.markdown(
-        f'<div class="section-copy" style="font-size:1.05rem;color:#f8fafc;font-weight:700;">{vehicle_name.title()}</div>',
-        unsafe_allow_html=True
-    )
+    st.markdown('<div class="section-title">Vehicle preview</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-subtitle">A reference image for the selected model.</div>', unsafe_allow_html=True)
 
-    vehicle_image = find_vehicle_image(vehicle_name)
-    if vehicle_image:
-        st.image(vehicle_image, caption=f"Representative image: {vehicle_name.title()}", use_container_width=True)
-    else:
-        st.info("A matching vehicle photo could not be found right now. The model name is still selected.")
+    photo = find_vehicle_photo(vehicle_name)
+    with st.container(border=True):
+        st.markdown(
+            f'<div style="font-family:Space Grotesk,sans-serif;font-size:1.2rem;font-weight:700;color:#f8fafc;margin-bottom:12px;">{vehicle_name.title()}</div>',
+            unsafe_allow_html=True
+        )
+        if photo:
+            st.image(photo["image"], use_container_width=True)
+            if photo.get("url"):
+                st.markdown(f'<div class="small-note">Image reference: <a href="{photo["url"]}" target="_blank" rel="noopener noreferrer">{photo["title"]}</a> · Wikimedia / Wikipedia</div>', unsafe_allow_html=True)
+        else:
+            st.markdown(
+                '<div style="height:205px;border:1px dashed rgba(148,163,184,.25);border-radius:14px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#111c30,#17243b);font-size:4rem;">🚘</div>',
+                unsafe_allow_html=True
+            )
+            st.caption("No confidently matched photo is available for this model right now.")
 
-    st.markdown('<div class="section-heading">Your valuation</div>', unsafe_allow_html=True)
-    st.markdown('<div class="section-copy">Your estimated resale price will appear here.</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-title" style="margin-top:20px;">Estimated valuation</div>', unsafe_allow_html=True)
 
     if submitted:
-        car_age = 2018 - year
-
-        input_data = pd.DataFrame([{
+        input_row = pd.DataFrame([{
             "Year": year,
             "Present_Price": present_price,
             "Driven_kms": driven_kms,
+            "Owner": owner,
+            "Car_Age": REFERENCE_YEAR - year,
+            "Car_Name": vehicle_name,
             "Fuel_Type": fuel_type,
             "Selling_type": selling_type,
-            "Transmission": transmission,
-            "Owner": owner,
-            "Car_Age": car_age
+            "Transmission": transmission
         }])
 
-        input_data = pd.get_dummies(
-            input_data,
-            columns=["Fuel_Type", "Selling_type", "Transmission"],
-            dtype=int
-        )
-        input_data = input_data.reindex(columns=feature_columns, fill_value=0)
-
-        prediction = float(model.predict(input_data)[0])
+        prediction = float(model.predict(input_row)[0])
+        prediction = max(0.0, prediction)
 
         st.markdown(f"""
         <div class="result-card">
-            <div class="result-label">Estimated selling price</div>
+            <div class="result-label">Estimated resale price</div>
             <div class="result-value">₹ {prediction:,.2f} Lakhs</div>
-            <div class="result-note">Model-generated estimate based on the details entered.</div>
+            <div class="result-note">An indicative estimate from the trained model. Actual offers can vary by condition, city, service history and market demand.</div>
         </div>
         """, unsafe_allow_html=True)
-
-        if prediction < 0:
-            st.warning("The model returned a negative estimate. Please treat this result cautiously; the model is a simplified estimate.")
-        else:
-            st.caption("This is an estimate, not a guaranteed market offer.")
     else:
         st.markdown("""
         <div class="result-card">
-            <div class="result-label">Estimated selling price</div>
+            <div class="result-label">Estimated resale price</div>
             <div class="result-value">₹ —</div>
-            <div class="result-note">Complete the form and select “Estimate car price” to see your result.</div>
+            <div class="result-note">Complete the vehicle details and calculate an estimate to see the result here.</div>
         </div>
         """, unsafe_allow_html=True)
 
-    st.write("")
-    st.markdown("""
-    <div class="info-card">
-        <div class="info-label">How it works</div>
-        <div style="color:#e2e8f0;font-weight:600;margin-top:9px;">Your details → Model → Price estimate</div>
-        <div style="color:#94a3b8;font-size:.82rem;margin-top:7px;line-height:1.5;">
-            The model learns patterns from the project dataset and uses the entered details to estimate a selling price.
-        </div>
-    </div>
-    """, unsafe_allow_html=True)
 
-# ---------------------------------------------------------
-# Footer
-# ---------------------------------------------------------
+# =========================================================
+# MODEL TRANSPARENCY
+# =========================================================
+with st.expander("About model performance and reliability"):
+    st.write(
+        "The app measures performance on a held-out test set before fitting the final model "
+        "on all eligible car records. The displayed scores are test-set metrics, not a guarantee "
+        "of the price for an individual vehicle."
+    )
+    q1, q2, q3 = st.columns(3)
+    q1.metric("Test MAE", f"₹ {model_metrics['mae']:.2f} L")
+    q2.metric("Test RMSE", f"₹ {model_metrics['rmse']:.2f} L")
+    q3.metric("Test R²", f"{model_metrics['r2']:.3f}")
+    st.caption(
+        "The vehicle model is now included as a categorical input. Vehicle photos are retrieved "
+        "from Wikipedia page thumbnails when a confident model match is found; otherwise, a neutral fallback is shown."
+    )
+
+
 st.markdown("""
 <div class="footer">
-    Built as a machine learning project · Estimates may differ from actual market prices.
+    AUTO VALUE · Built with Python, Streamlit and Scikit-learn<br>
+    Educational machine-learning estimate · Not a certified vehicle appraisal.
 </div>
 """, unsafe_allow_html=True)
