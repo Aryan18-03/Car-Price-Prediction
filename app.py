@@ -26,52 +26,52 @@ st.set_page_config(
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
-:root{--bg:#070809;--surface:#111315;--surface2:#1b1d20;--stroke:rgba(245,184,46,.24);--muted:#b8b2a5;--white:#f8f4e9;--accent:#f5b82e;--accent2:#ffe08a}
-.stApp{background:radial-gradient(ellipse at 85% 0%,rgba(245,184,46,.12),transparent 30%),linear-gradient(180deg,#0b0c0e,#111315 58%,#0b0c0e);color:var(--white);font-family:Inter,sans-serif}
-.block-container{max-width:1320px;padding:1.7rem 2rem 3rem}
+:root{--gold:#f5b82e;--gold2:#ffe08a;--ink:#070809;--panel:rgba(8,10,12,.88);--muted:#c2c0ba}
+.stApp{background:#050607;color:#fff;font-family:Inter,sans-serif}
+.stApp:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.42) 54%,rgba(0,0,0,.72)),linear-gradient(0deg,rgba(0,0,0,.88),rgba(0,0,0,.12) 70%),url('https://images.unsplash.com/photo-1692632061047-83b215e63d0d?auto=format&fit=crop&w=2400&q=85');background-size:cover;background-position:center 28%;background-attachment:fixed;opacity:.62}
+.block-container{position:relative;z-index:1;max-width:1500px;padding:1rem 2.1rem 3rem}
 h1,h2,h3,p,label,span,div{font-family:Inter,sans-serif}
-.hero{position:relative;display:block;min-height:430px;overflow:hidden;padding:55px 48px;margin-bottom:25px;border:1px solid rgba(255,190,80,.48);border-radius:10px;background-image:linear-gradient(90deg,rgba(5,7,10,.97) 0%,rgba(5,7,10,.88) 38%,rgba(5,7,10,.25) 75%,rgba(5,7,10,.18) 100%),linear-gradient(0deg,rgba(5,7,10,.62),transparent 45%),url('https://images.unsplash.com/photo-1692632061047-83b215e63d0d?auto=format&fit=crop&w=2400&q=85');background-size:cover;background-position:center 56%;box-shadow:0 24px 65px rgba(0,0,0,.5)}
-.hero:after{content:"";position:absolute;inset:12px;border:1px solid rgba(255,190,80,.15);border-radius:6px;pointer-events:none}
-.hero-content{position:relative;z-index:2;max-width:660px}
-.hero-visual{display:none}
-.hero-visual svg{display:none}
-.hero-kicker{display:inline-block;color:#fff;background:var(--accent);padding:6px 11px;font-size:.68rem;font-weight:900;letter-spacing:.17em;text-transform:uppercase;margin-bottom:15px;border-radius:2px}
-.hero-title{color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:clamp(2.8rem,5.2vw,4.6rem);line-height:.91;font-weight:900;letter-spacing:-.025em;text-transform:uppercase;margin:0}
-.hero-title span{color:var(--accent)}
-.hero-copy{color:#b9bdc2;font-size:.94rem;line-height:1.7;margin-top:17px;max-width:570px}
-.hero-tag{display:inline-flex;align-items:center;gap:8px;margin-top:20px;border:1px solid rgba(245,184,46,.45);border-radius:3px;background:rgba(245,184,46,.1);color:#ffe08a;padding:9px 13px;font-size:.7rem;font-weight:800;letter-spacing:.1em}
-.hero-statline{display:flex;gap:18px;flex-wrap:wrap;margin-top:20px;color:#92989e;font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
-.hero-statline b{color:#f4f4f2}
-.eyebrow{color:var(--accent2);font-size:.72rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;margin-bottom:13px}
-.hero-title{color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:clamp(2.8rem,6vw,5rem);line-height:.94;font-weight:900;letter-spacing:-.025em;text-transform:uppercase;margin:0}
-.hero-copy{color:#b9bdc2;font-size:.98rem;line-height:1.7;margin-top:17px;max-width:650px}
-.hero-tag{display:inline-flex;align-items:center;gap:8px;margin-top:21px;border:1px solid rgba(245,184,46,.45);border-radius:3px;background:rgba(245,184,46,.1);color:#ffe08a;padding:9px 13px;font-size:.75rem;font-weight:800;letter-spacing:.1em}
-.section-title{color:#ffe5a8;font-family:'Barlow Condensed',sans-serif;font-size:1.55rem;font-weight:800;letter-spacing:.045em;text-transform:uppercase;margin:5px 0 3px}
-.section-subtitle{color:var(--muted);font-size:.85rem;margin-bottom:17px;line-height:1.5}
-div[data-testid="stVerticalBlockBorderWrapper"]{border:1px solid rgba(245,184,46,.28)!important;border-radius:10px!important;background:linear-gradient(145deg,rgba(19,19,18,.97),rgba(9,10,11,.97))!important;box-shadow:0 12px 34px rgba(0,0,0,.22)}
-div[data-testid="stNumberInput"] label,div[data-testid="stSelectbox"] label{color:#d4d5d6!important;font-size:.81rem!important;font-weight:700!important}
-div[data-testid="stNumberInput"] input,div[data-testid="stSelectbox"] div[data-baseweb="select"]>div{background:linear-gradient(145deg,#202020,#111214)!important;color:#fff8e8!important;border:1px solid rgba(245,184,46,.3)!important;border-radius:7px!important;min-height:42px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:10px 18px;border:1px solid rgba(245,184,46,.38);border-radius:0 0 24px 24px;background:rgba(0,0,0,.78);backdrop-filter:blur(12px);margin-bottom:22px}
+.brandmark{font-size:1.05rem;font-weight:900;letter-spacing:.04em;color:#fff}.brandmark span{color:var(--gold)}
+.top-pill{border:1px solid rgba(245,184,46,.55);border-radius:30px;padding:8px 15px;color:#fff3d0;font-size:.8rem;font-weight:800;background:rgba(0,0,0,.5)}
+.hero{position:relative;min-height:340px;display:flex;align-items:center;overflow:hidden;padding:38px 35px;margin-bottom:18px;border:0;border-radius:12px;background:linear-gradient(90deg,rgba(0,0,0,.86) 0%,rgba(0,0,0,.62) 43%,rgba(0,0,0,.04) 100%),url('https://images.unsplash.com/photo-1692632061047-83b215e63d0d?auto=format&fit=crop&w=2400&q=90');background-size:cover;background-position:center 56%;box-shadow:0 22px 55px rgba(0,0,0,.45)}
+.hero:after{content:"";position:absolute;inset:10px;border:1px solid rgba(245,184,46,.26);border-radius:8px;pointer-events:none}
+.hero-content{position:relative;z-index:2;max-width:610px}
+.hero-kicker{display:inline-block;color:#fff;background:linear-gradient(110deg,#f5b82e,#b87913);padding:7px 13px;font-size:.72rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px;border-radius:3px}
+.hero-title{color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:clamp(3.3rem,6vw,5.8rem);line-height:.87;font-weight:900;letter-spacing:-.02em;text-transform:uppercase;margin:0;text-shadow:0 4px 22px #000}
+.hero-title span{color:#ffc52e}
+.hero-copy{color:#f0eee8;font-size:1rem;line-height:1.6;margin-top:15px;max-width:520px;text-shadow:0 2px 9px #000}
+.hero-tag{display:inline-flex;margin-top:18px;border:1px solid rgba(255,197,46,.65);border-radius:4px;background:rgba(0,0,0,.55);color:#ffe08a;padding:9px 13px;font-size:.76rem;font-weight:800;letter-spacing:.08em}
+.panel{border:1px solid rgba(255,195,55,.8);border-radius:14px;background:linear-gradient(120deg,rgba(17,17,16,.94),rgba(5,7,9,.94));box-shadow:0 0 22px rgba(245,184,46,.13),0 15px 40px rgba(0,0,0,.45);padding:19px 22px;margin:15px 0}
+.panel-heading{font-family:'Barlow Condensed',sans-serif;color:#ffd15a;font-size:1.65rem;font-weight:800;margin:0}
+.panel-sub{color:#e3dfd5;font-size:.82rem;margin:2px 0 15px}
+.section-title{color:#ffe08a;font-family:'Barlow Condensed',sans-serif;font-size:1.55rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin:6px 0}
+.section-subtitle{color:#c2c0ba;font-size:.82rem;margin-bottom:12px}
+div[data-testid="stVerticalBlockBorderWrapper"]{border:1px solid rgba(245,184,46,.28)!important;border-radius:10px!important;background:linear-gradient(145deg,rgba(14,15,16,.96),rgba(4,5,6,.96))!important;box-shadow:0 12px 34px rgba(0,0,0,.28)}
+div[data-testid="stNumberInput"] label,div[data-testid="stSelectbox"] label{color:#f6e7c0!important;font-size:.8rem!important;font-weight:700!important}
+div[data-testid="stNumberInput"] input,div[data-testid="stSelectbox"] div[data-baseweb="select"]>div{background:linear-gradient(145deg,#242424,#101113)!important;color:#fff!important;border:1px solid rgba(245,184,46,.34)!important;border-radius:7px!important;min-height:42px}
 div[data-testid="stNumberInput"] button{color:#f5c451!important}
 div[data-testid="stSelectbox"] svg{fill:#f5c451!important}
-div[data-testid="stExpander"] details{border:1px solid rgba(245,184,46,.25)!important;border-radius:9px!important;background:linear-gradient(145deg,rgba(18,19,20,.98),rgba(9,10,11,.98))!important}
-div[data-testid="stExpander"] summary{color:#f5d889!important;font-weight:700}
-div[data-testid="stMetric"]{background:rgba(15,16,17,.8);border:1px solid rgba(245,184,46,.25);border-radius:8px;padding:12px}
+div[data-testid="stExpander"] details{border:1px solid rgba(245,184,46,.35)!important;border-radius:9px!important;background:rgba(8,9,10,.94)!important}
+div[data-testid="stExpander"] summary{color:#ffe08a!important;font-weight:800}
+.result-panel{display:grid;grid-template-columns:1fr 1.2fr 1fr;align-items:center;gap:18px;border:1px solid #e8a91b;border-radius:15px;background:linear-gradient(110deg,rgba(3,4,5,.96),rgba(18,17,14,.94),rgba(3,4,5,.96));box-shadow:0 0 24px rgba(245,184,46,.18);padding:20px 24px;margin-top:18px}
+.car-art{height:145px;border-radius:9px;background:radial-gradient(ellipse at 50% 80%,rgba(245,184,46,.23),transparent 58%),url('https://images.unsplash.com/photo-1692632061047-83b215e63d0d?auto=format&fit=crop&w=1000&q=85');background-size:cover;background-position:center 65%;border:1px solid rgba(245,184,46,.22)}
+.result-label{display:inline-block;color:#17130a;background:linear-gradient(110deg,#ffe08a,#e7a91d);padding:8px 13px;border-radius:7px;font-size:.83rem;font-weight:900}
+.result-value{font-family:'Barlow Condensed',sans-serif;color:#ffc52e;font-size:clamp(2.2rem,4vw,3.7rem);font-weight:900;line-height:1.05;margin-top:12px}
+.result-value span{color:#fff}
+.result-note{color:#ddd8ca;font-size:.78rem;margin-top:6px}
+.vehicle-summary{border-left:1px solid rgba(245,184,46,.55);padding-left:20px;color:#f3eee1;font-size:.82rem;line-height:1.9}
+.vehicle-summary b{color:#ffd15a}
+.metric-card{border:1px solid rgba(245,184,46,.48);border-radius:10px;background:linear-gradient(145deg,rgba(15,15,14,.96),rgba(3,4,5,.96));padding:15px 17px;min-height:88px;box-shadow:0 10px 25px rgba(0,0,0,.25)}
+.metric-label{color:#d8cba7;font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.metric-value{color:#ffe08a;font-family:'Barlow Condensed',sans-serif;font-size:1.42rem;font-weight:800;margin-top:7px}
+div[data-testid="stMetric"]{background:rgba(8,9,10,.86);border:1px solid rgba(245,184,46,.3);border-radius:8px;padding:12px}
 div[data-testid="stMetric"] label{color:#d7c89e!important}
 div[data-testid="stMetric"] [data-testid="stMetricValue"]{color:#ffe08a!important}
-.metric-card{border:1px solid rgba(245,184,46,.34);border-top:2px solid #d99b19;border-radius:9px;background:linear-gradient(145deg,rgba(24,23,20,.98),rgba(9,10,11,.98));padding:19px 20px;min-height:100px;box-shadow:0 12px 30px rgba(0,0,0,.24)}
-.metric-label{color:#c8b98f;font-size:.69rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
-.metric-value{color:#ffe08a;font-family:'Barlow Condensed',sans-serif;font-size:1.55rem;font-weight:800;letter-spacing:.025em;margin-top:7px}
-.vehicle-card{border:1px solid var(--stroke);border-radius:8px;padding:17px;background:linear-gradient(145deg,rgba(23,25,27,.97),rgba(29,32,35,.94))}
-.result-card{position:relative;overflow:hidden;border:1px solid rgba(255,196,58,.75);border-left:4px solid #f5b82e;border-radius:10px;padding:25px;margin-top:17px;background:radial-gradient(ellipse at 12% 50%,rgba(245,184,46,.17),transparent 42%),linear-gradient(110deg,rgba(25,22,15,.98),rgba(8,9,10,.98));box-shadow:0 0 24px rgba(245,184,46,.12),0 16px 38px rgba(0,0,0,.35)}
-.result-label{color:#ffe08a;text-transform:uppercase;letter-spacing:.15em;font-size:.7rem;font-weight:900}
-.result-value{color:#ffe08a;font-family:'Barlow Condensed',sans-serif;font-size:clamp(2.3rem,4.5vw,3.2rem);font-weight:900;margin-top:8px;letter-spacing:.005em}
-.result-note{color:#c1c3c5;font-size:.82rem;line-height:1.55;margin-top:7px}
-.small-note{color:#a3a7ad;font-size:.77rem;line-height:1.5}
-.footer{color:#b29a60;font-size:.75rem;text-align:center;padding-top:30px;letter-spacing:.04em}
-div[data-testid="stImage"] img{border-radius:6px;border:1px solid rgba(255,255,255,.14)}
+.footer{color:#b29a60;font-size:.73rem;text-align:center;padding-top:25px;letter-spacing:.08em}
 a{color:#f5c451!important}
-@media(max-width:850px){.hero{min-height:390px;padding:34px 27px;background-position:60% center;background-image:linear-gradient(90deg,rgba(5,7,10,.96) 0%,rgba(5,7,10,.78) 58%,rgba(5,7,10,.38) 100%),linear-gradient(0deg,rgba(5,7,10,.6),transparent 45%),url('https://images.unsplash.com/photo-1692632061047-83b215e63d0d?auto=format&fit=crop&w=1800&q=80')}} 
-@media(max-width:760px){.block-container{padding:1rem 1rem 2rem}.hero{min-height:370px;padding:27px 22px;border-radius:6px;background-position:58% center}.hero-title{font-size:3rem}.hero-statline{gap:10px}}
+@media(max-width:900px){.block-container{padding:1rem}.hero{min-height:300px;background-position:62% center}.result-panel{grid-template-columns:1fr}.vehicle-summary{border-left:0;border-top:1px solid rgba(245,184,46,.45);padding:12px 0 0}.car-art{height:180px}}
+@media(max-width:600px){.hero{padding:25px 18px;min-height:300px}.hero-title{font-size:3.2rem}.topbar{padding:9px;flex-wrap:wrap}.panel{padding:14px}}
 </style>
 """, unsafe_allow_html=True)
 
@@ -200,18 +200,18 @@ except Exception as error:
 # HERO
 # =========================================================
 st.markdown("""
+<div class="topbar">
+  <div class="brandmark">✦ Code<span>Alpha</span> Internship</div>
+  <div class="top-pill">🏆 TASK 2</div>
+  <div class="top-pill">▥ CAR PRICE PREDICTION</div>
+</div>
 <div class="hero">
-    <div class="hero-content">
-        <div class="hero-kicker">CodeAlpha Internship · Task 2</div>
-        <h1 class="hero-title">CAR PRICE<br><span>PREDICTION.</span></h1>
-        <div class="hero-copy">
-            Discover an estimated resale value for your car. Choose the vehicle details
-            and watch the machine-learning estimate update automatically.
-        </div>
-        <div class="hero-tag">⚡ &nbsp; POWERED BY LINEAR REGRESSION</div>
-        <div class="hero-statline"><span><b>01</b> Machine learning</span><span><b>02</b> Live estimate</span><span><b>03</b> Streamlit app</span></div>
-    </div>
-
+  <div class="hero-content">
+    <div class="hero-kicker">CodeAlpha Internship · Task 2</div>
+    <h1 class="hero-title">CAR PRICE<br><span>PREDICTION</span></h1>
+    <div style="font-size:1.35rem;font-weight:800;color:#fff;margin-top:13px;">Know the Value. <span style="color:#ffc52e">Drive Smarter.</span></div>
+    <div class="hero-copy">Leverage Machine Learning to predict the resale price of your favourite car with an instant estimate.</div>
+  </div>
 </div>
 """, unsafe_allow_html=True)
 
@@ -219,137 +219,80 @@ st.markdown("""
 # =========================================================
 # INPUTS AND VEHICLE SHOWCASE
 # =========================================================
-left, right = st.columns([1.12, 0.88], gap="large")
+# =========================================================
+# CAR DETAILS — FIVE PRIMARY INPUTS LIKE THE DESIGN MOCKUP
+# =========================================================
+st.markdown("""
+<div class="panel">
+  <div class="panel-heading">🚘 Car Details</div>
+  <div class="panel-sub">Select the details below to get an instant price prediction.</div>
+</div>
+""", unsafe_allow_html=True)
 
-with left:
-    st.markdown('<div class="section-title">Enter car details</div>', unsafe_allow_html=True)
-    st.markdown('<div class="section-subtitle">Update any field below — the resale estimate refreshes automatically.</div>', unsafe_allow_html=True)
+vehicle_names = sorted(df["Car_Name"].unique(), key=str.casefold)
+fuel_options = sorted(df["Fuel_Type"].unique())
+transmission_options = sorted(df["Transmission"].unique())
+owner_options = sorted(df["Owner"].astype(int).unique())
 
-    with st.container(border=True):
-        if True:  # Inputs update the estimate automatically; no submit button needed.
-            # Dropdown options are derived only from eligible car names in car_data.csv.
-            vehicle_names = sorted(df["Car_Name"].unique(), key=str.casefold)
-            vehicle_name = st.selectbox("Car make / model", vehicle_names, key="car_model_dropdown_v4")
+c1,c2,c3,c4,c5 = st.columns([1.25,1,1,1,1],gap="medium")
+with c1:
+    vehicle_name=st.selectbox("🚘 Select Car Model",vehicle_names,key="car_model_dropdown_v5")
+with c2:
+    year=st.selectbox("▦ Year",sorted(df["Year"].astype(int).unique(),reverse=True),index=0,key="year_v5")
+with c3:
+    fuel_type=st.selectbox("⛽ Fuel Type",fuel_options,key="fuel_v5")
+with c4:
+    transmission=st.selectbox("⚙ Transmission",transmission_options,key="transmission_v5")
+with c5:
+    owner=st.selectbox("♟ Previous Owners",owner_options,format_func=lambda value:str(value+1),key="owner_v5")
 
-            col1, col2 = st.columns(2)
-            with col1:
-                year = st.number_input(
-                    "Manufacturing year",
-                    min_value=int(df["Year"].min()),
-                    max_value=int(df["Year"].max()),
-                    value=int(df["Year"].median()),
-                    step=1
-                )
-                present_price = st.number_input(
-                    "Original / current price (₹ lakhs)",
-                    min_value=max(0.1, float(df["Present_Price"].min())),
-                    max_value=float(df["Present_Price"].max()),
-                    value=float(df["Present_Price"].median()),
-                    step=0.1
-                )
-                driven_kms = st.number_input(
-                    "Kilometres driven",
-                    min_value=0,
-                    max_value=int(df["Driven_kms"].max()),
-                    value=int(df["Driven_kms"].median()),
-                    step=1000
-                )
-            with col2:
-                fuel_type = st.selectbox("Fuel type", sorted(df["Fuel_Type"].unique()))
-                selling_type = st.selectbox("Seller type", sorted(df["Selling_type"].unique()))
-                transmission = st.selectbox("Transmission", sorted(df["Transmission"].unique()))
-                owner = st.selectbox(
-                    "Previous owners",
-                    sorted(df["Owner"].astype(int).unique()),
-                    format_func=lambda value: "First owner" if value == 0 else ("Second owner" if value == 1 else f"{value + 1}th owner")
-                )
+# These three fields are required by the trained model but are not shown in the reference's
+# compact five-field row. Keep them available in a matching premium advanced-details panel.
+with st.expander("＋ Additional car details (optional to customise)"):
+    st.caption("These details are also used by the prediction model. Default values are based on the dataset.")
+    a1,a2,a3=st.columns(3)
+    with a1:
+        present_price=st.number_input("Original / current price (₹ lakhs)",min_value=max(0.1,float(df["Present_Price"].min())),max_value=float(df["Present_Price"].max()),value=float(df["Present_Price"].median()),step=0.1,key="present_price_v5")
+    with a2:
+        driven_kms=st.number_input("Kilometres driven",min_value=0,max_value=int(df["Driven_kms"].max()),value=int(df["Driven_kms"].median()),step=1000,key="kms_v5")
+    with a3:
+        selling_type=st.selectbox("Seller type",sorted(df["Selling_type"].unique()),key="seller_v5")
 
-
-
-with right:
-    st.markdown('<div class="section-title">Selected vehicle</div>', unsafe_allow_html=True)
-    st.markdown('<div class="section-subtitle">Vehicle preview · selected model details</div>', unsafe_allow_html=True)
-
-    brand_lookup = {
-        "ritz": "Maruti Suzuki", "sx4": "Maruti Suzuki", "ciaz": "Maruti Suzuki",
-        "wagon r": "Maruti Suzuki", "swift": "Maruti Suzuki", "vitara brezza": "Maruti Suzuki",
-        "s cross": "Maruti Suzuki", "alto 800": "Maruti Suzuki", "ertiga": "Maruti Suzuki",
-        "dzire": "Maruti Suzuki", "alto k10": "Maruti Suzuki", "ignis": "Maruti Suzuki",
-        "baleno": "Maruti Suzuki", "omni": "Maruti Suzuki", "800": "Maruti Suzuki",
-        "fortuner": "Toyota", "innova": "Toyota", "corolla altis": "Toyota",
-        "etios cross": "Toyota", "etios g": "Toyota", "etios liva": "Toyota",
-        "corolla": "Toyota", "etios gd": "Toyota", "land cruiser": "Toyota", "camry": "Toyota",
-        "i20": "Hyundai", "grand i10": "Hyundai", "i10": "Hyundai", "eon": "Hyundai",
-        "xcent": "Hyundai", "elantra": "Hyundai", "creta": "Hyundai", "verna": "Hyundai",
-        "city": "Honda", "brio": "Honda", "amaze": "Honda", "jazz": "Honda"
-    }
-    brand_name = brand_lookup.get(vehicle_name.casefold(), "Car")
-    with st.container(border=True):
-        st.markdown(
-            f'<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;"><div style="font-size:1.22rem;font-weight:800;color:#f8fafc;">{vehicle_name.title()}</div><span style="font-size:.72rem;color:#ffe08a;background:rgba(245,184,46,.13);border:1px solid rgba(245,184,46,.3);padding:6px 10px;border-radius:99px;">{brand_name}</span></div>',
-            unsafe_allow_html=True
-        )
-        st.markdown(
-            """
-            <div style="height:245px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:16px;background:radial-gradient(ellipse at 50% 75%,rgba(245,184,46,.22),transparent 58%),linear-gradient(145deg,#211d14,#0d0e10);border:1px solid rgba(245,184,46,.28);">
-              <svg viewBox="0 0 620 280" role="img" aria-label="Stylized car illustration" style="width:100%;max-width:560px;height:auto;">
-                <defs>
-                  <linearGradient id="carbody" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#b87913"/></linearGradient>
-                  <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#202326"/><stop offset="1" stop-color="#454b50"/></linearGradient>
-                </defs>
-                <ellipse cx="310" cy="226" rx="220" ry="19" fill="#020617" opacity=".55"/>
-                <path d="M108 188 L129 151 Q139 137 167 132 L226 122 L276 77 Q288 66 311 66 L401 69 Q423 71 438 91 L480 143 L516 155 Q535 161 540 180 L540 204 L91 204 L91 190 Q93 182 108 188Z" fill="url(#carbody)" stroke="#ffe5a8" stroke-width="3"/>
-                <path d="M241 119 L286 80 Q294 75 310 75 L342 76 L342 121Z" fill="url(#glass)" stroke="#ffe08a" stroke-width="3"/>
-                <path d="M355 76 L397 78 Q413 80 425 96 L445 122 L355 122Z" fill="url(#glass)" stroke="#ffe08a" stroke-width="3"/>
-                <path d="M350 77 L350 148" stroke="#ffe5a8" stroke-width="3" opacity=".7"/>
-                <path d="M130 158 L190 158" stroke="#dbeafe" stroke-width="7" stroke-linecap="round"/>
-                <path d="M488 160 L519 169 L519 182 L489 182Z" fill="#fca5a5"/>
-                <path d="M105 182 L132 182" stroke="#fef3c7" stroke-width="7" stroke-linecap="round"/>
-                <circle cx="190" cy="205" r="34" fill="#080d18" stroke="#94a3b8" stroke-width="7"/><circle cx="190" cy="205" r="14" fill="#cbd5e1"/>
-                <circle cx="442" cy="205" r="34" fill="#080d18" stroke="#94a3b8" stroke-width="7"/><circle cx="442" cy="205" r="14" fill="#cbd5e1"/>
-                <path d="M93 205 H540" stroke="#64748b" stroke-width="2" opacity=".6"/>
-              </svg>
-            </div>
-            <div style="display:flex;justify-content:space-between;gap:8px;margin-top:13px;color:#c2b58e;font-size:.76rem;"><span>Dataset-listed model</span><span>Illustrative graphic · not a vehicle photograph</span></div>
-            """,
-            unsafe_allow_html=True
-        )
-
-    st.markdown('<div class="section-title" style="margin-top:20px;">Estimated resale value</div>', unsafe_allow_html=True)
-
-    if True:
-        input_row = pd.DataFrame([{
-            "Year": year,
-            "Present_Price": present_price,
-            "Driven_kms": driven_kms,
-            "Owner": owner,
-            "Car_Age": REFERENCE_YEAR - year,
-            "Car_Name": vehicle_name,
-            "Fuel_Type": fuel_type,
-            "Selling_type": selling_type,
-            "Transmission": transmission
-        }])
-
-        prediction = float(model.predict(input_row)[0])
-        prediction = max(0.0, prediction)
-
-        st.markdown(f"""
-        <div class="result-card">
-            <div class="result-label">Estimated resale price</div>
-            <div class="result-value">₹ {prediction:,.2f} Lakhs</div>
-            <div class="result-note">An indicative estimate from the trained model. Actual offers can vary by condition, city, service history and market demand.</div>
-        </div>
-        """, unsafe_allow_html=True)
-    else:
-        st.markdown("""
-        <div class="result-card">
-            <div class="result-label">Estimated resale price</div>
-            <div class="result-value">₹ —</div>
-            <div class="result-note">Your estimate updates automatically whenever you change a vehicle detail.</div>
-        </div>
-        """, unsafe_allow_html=True)
-
-
+input_row=pd.DataFrame([{
+    "Year":year,
+    "Present_Price":present_price,
+    "Driven_kms":driven_kms,
+    "Owner":owner,
+    "Car_Age":REFERENCE_YEAR-year,
+    "Car_Name":vehicle_name,
+    "Fuel_Type":fuel_type,
+    "Selling_type":selling_type,
+    "Transmission":transmission
+}])
+prediction=max(0.0,float(model.predict(input_row)[0]))
+brand_lookup={
+    "ritz":"Maruti Suzuki","sx4":"Maruti Suzuki","ciaz":"Maruti Suzuki","wagon r":"Maruti Suzuki","swift":"Maruti Suzuki","vitara brezza":"Maruti Suzuki","s cross":"Maruti Suzuki","alto 800":"Maruti Suzuki","ertiga":"Maruti Suzuki","dzire":"Maruti Suzuki","alto k10":"Maruti Suzuki","ignis":"Maruti Suzuki","baleno":"Maruti Suzuki","omni":"Maruti Suzuki","800":"Maruti Suzuki","fortuner":"Toyota","innova":"Toyota","corolla altis":"Toyota","etios cross":"Toyota","etios g":"Toyota","etios liva":"Toyota","corolla":"Toyota","etios gd":"Toyota","land cruiser":"Toyota","camry":"Toyota","i20":"Hyundai","grand i10":"Hyundai","i10":"Hyundai","eon":"Hyundai","xcent":"Hyundai","elantra":"Hyundai","creta":"Hyundai","verna":"Hyundai","city":"Honda","brio":"Honda","amaze":"Honda","jazz":"Honda"
+}
+brand_name=brand_lookup.get(vehicle_name.casefold(),"Car")
+st.markdown(f"""
+<div class="result-panel">
+  <div class="car-art"></div>
+  <div>
+    <div class="result-label">✦ &nbsp; Predicted Estimated Price</div>
+    <div class="result-value">₹ {prediction:,.2f} <span>Lakhs</span></div>
+    <div class="result-note">(Approximate resale value · model estimate)</div>
+  </div>
+  <div class="vehicle-summary">
+    <div style="color:#ffd15a;font-size:1rem;font-weight:900;margin-bottom:5px;">◉ &nbsp; Selected Vehicle</div>
+    <div><b>Model</b>　:　{vehicle_name.title()} · {brand_name}</div>
+    <div><b>Year</b>　　:　{year}</div>
+    <div><b>Fuel</b>　　:　{fuel_type}</div>
+    <div><b>Transmission</b> :　{transmission}</div>
+    <div><b>Owners</b>　:　{owner+1}</div>
+  </div>
+</div>
+""",unsafe_allow_html=True)
+st.caption("Estimate updates automatically when you change a selection. Actual resale prices depend on vehicle condition, location, service history and market demand.")
 
 
 # =========================================================
