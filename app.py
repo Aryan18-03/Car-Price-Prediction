@@ -1,6 +1,5 @@
 import streamlit as st
 import pandas as pd
-import requests
 
 from sklearn.compose import ColumnTransformer
 from sklearn.linear_model import LinearRegression
@@ -240,123 +239,6 @@ except Exception as error:
 
 
 # =========================================================
-# VEHICLE PHOTO LOOKUP
-# =========================================================
-VEHICLE_SEARCH_NAMES = {
-    "800": "Maruti 800",
-    "ritz": "Maruti Suzuki Ritz",
-    "sx4": "Maruti Suzuki SX4",
-    "ciaz": "Maruti Suzuki Ciaz",
-    "wagon r": "Maruti Suzuki Wagon R",
-    "swift": "Maruti Suzuki Swift",
-    "vitara brezza": "Maruti Suzuki Vitara Brezza",
-    "s cross": "Maruti Suzuki S-Cross",
-    "alto 800": "Maruti Suzuki Alto 800",
-    "alto k10": "Maruti Suzuki Alto K10",
-    "ignis": "Maruti Suzuki Ignis",
-    "ertiga": "Maruti Suzuki Ertiga",
-    "dzire": "Maruti Suzuki Dzire",
-    "fortuner": "Toyota Fortuner",
-    "innova": "Toyota Innova",
-    "corolla altis": "Toyota Corolla Altis",
-    "etios cross": "Toyota Etios Cross",
-    "etios g": "Toyota Etios",
-    "etios liva": "Toyota Etios Liva",
-    "corolla": "Toyota Corolla",
-    "camry": "Toyota Camry",
-    "land cruiser": "Toyota Land Cruiser",
-    "i20": "Hyundai i20",
-    "grand i10": "Hyundai Grand i10",
-    "i10": "Hyundai i10",
-    "eon": "Hyundai Eon",
-    "xcent": "Hyundai Xcent",
-    "elantra": "Hyundai Elantra",
-    "creta": "Hyundai Creta",
-    "verna": "Hyundai Verna",
-    "city": "Honda City",
-    "brio": "Honda Brio",
-    "amaze": "Honda Amaze",
-    "jazz": "Honda Jazz"
-}
-
-
-@st.cache_data(ttl=86400, show_spinner=False)
-def find_vehicle_photo(model_name):
-    """
-    Return a photo only for explicitly mapped models when every identifying
-    word (including the manufacturer) appears in the Wikimedia file title.
-    Unknown or ambiguous names use the neutral placeholder.
-    """
-    normalized_name = str(model_name).strip().lower()
-    search_name = VEHICLE_SEARCH_NAMES.get(normalized_name)
-
-    # Do not search bare or ambiguous dataset names such as "800", "city", etc.
-    # They must have an explicit make/model mapping first.
-    if not search_name:
-        return None
-
-    required_tokens = {
-        token.lower() for token in search_name.replace("-", " ").split()
-        if len(token) > 1
-    }
-    if not required_tokens:
-        return None
-
-    headers = {"User-Agent": "AutoValueCarPricePredictor/1.0"}
-    try:
-        search_response = requests.get(
-            "https://commons.wikimedia.org/w/api.php",
-            params={
-                "action": "query", "list": "search",
-                "srsearch": f'"{search_name}"',
-                "srnamespace": 6, "srlimit": 30, "format": "json"
-            },
-            headers=headers, timeout=8
-        )
-        search_response.raise_for_status()
-        results = search_response.json().get("query", {}).get("search", [])
-        titles = [item.get("title") for item in results if item.get("title")]
-        if not titles:
-            return None
-
-        image_response = requests.get(
-            "https://commons.wikimedia.org/w/api.php",
-            params={
-                "action": "query", "titles": "|".join(titles[:30]),
-                "prop": "imageinfo", "iiprop": "url|extmetadata",
-                "iiurlwidth": 1100, "format": "json"
-            },
-            headers=headers, timeout=8
-        )
-        image_response.raise_for_status()
-        pages = image_response.json().get("query", {}).get("pages", {})
-
-        for page in pages.values():
-            title = page.get("title", "").lower().replace("_", " ").replace("-", " ")
-            title_tokens = set(title.replace(",", " ").split())
-
-            # Require manufacturer AND model tokens; "800 metres" cannot
-            # match "Maruti 800" because the manufacturer token is missing.
-            if not required_tokens.issubset(title_tokens):
-                continue
-
-            info = (page.get("imageinfo") or [{}])[0]
-            image_url = info.get("thumburl") or info.get("url")
-            if not image_url:
-                continue
-            metadata = info.get("extmetadata", {})
-            return {
-                "image": image_url,
-                "title": page.get("title", "Vehicle photo"),
-                "url": "https://commons.wikimedia.org/wiki/" + requests.utils.quote(page.get("title", "").replace(" ", "_")),
-                "license": metadata.get("LicenseShortName", {}).get("value", "")
-            }
-    except (requests.RequestException, ValueError, TypeError, KeyError):
-        return None
-    return None
-
-
-# =========================================================
 # HERO
 # =========================================================
 st.markdown("""
@@ -449,25 +331,17 @@ with left:
 
 with right:
     st.markdown('<div class="section-title">Vehicle preview</div>', unsafe_allow_html=True)
-    st.markdown('<div class="section-subtitle">A reference image for the selected model.</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-subtitle">Vehicle image preview is paused until exact-model photos can be verified.</div>', unsafe_allow_html=True)
 
-    photo = find_vehicle_photo(vehicle_name)
     with st.container(border=True):
         st.markdown(
             f'<div style="font-family:Space Grotesk,sans-serif;font-size:1.2rem;font-weight:700;color:#f8fafc;margin-bottom:12px;">{vehicle_name.title()}</div>',
             unsafe_allow_html=True
         )
-        if photo:
-            st.image(photo["image"], use_container_width=True)
-            if photo.get("url"):
-                credit = photo.get("license") or "See source page for license"
-                st.markdown(f'<div class="small-note">Photo: <a href="{photo["url"]}" target="_blank" rel="noopener noreferrer">{photo["title"]}</a> · {credit}</div>', unsafe_allow_html=True)
-        else:
-            st.markdown(
-                '<div style="height:205px;border:1px dashed rgba(148,163,184,.25);border-radius:14px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#111c30,#17243b);font-size:4rem;">🚘</div>',
-                unsafe_allow_html=True
-            )
-            st.caption("No verified exact-model photo is available. We are hiding unverified images to avoid showing the wrong car.")
+        st.markdown(
+            '<div style="height:260px;border:1px dashed rgba(148,163,184,.25);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:linear-gradient(145deg,#111c30,#17243b);"><div style="font-size:4.5rem;">🚘</div><div style="color:#cbd5e1;font-weight:700;">Vehicle photo unavailable</div><div style="color:#94a3b8;font-size:.8rem;">We will only display a photo after its exact model and contents are verified.</div></div>',
+            unsafe_allow_html=True
+        )
 
     st.markdown('<div class="section-title" style="margin-top:20px;">Estimated valuation</div>', unsafe_allow_html=True)
 
@@ -518,8 +392,7 @@ with st.expander("About model performance and reliability"):
     q2.metric("Test RMSE", f"₹ {model_metrics['rmse']:.2f} L")
     q3.metric("Test R²", f"{model_metrics['r2']:.3f}")
     st.caption(
-        "The vehicle model is now included as a categorical input. Vehicle photos are retrieved "
-        "from Wikipedia page thumbnails when a confident model match is found; otherwise, a neutral fallback is shown."
+        "The vehicle model is included as a categorical input. Automatic external photo retrieval has been disabled because matching image titles cannot confirm that the photograph actually shows the selected car."
     )
 
 
