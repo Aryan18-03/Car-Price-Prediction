@@ -282,7 +282,7 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
-st.markdown("<div style="height:8px;clear:both;"></div>", unsafe_allow_html=True)
+st.markdown('<div style="height:8px;clear:both;"></div>', unsafe_allow_html=True)
 
 vehicle_names = sorted(df["Car_Name"].unique(), key=str.casefold)
 fuel_options = sorted(df["Fuel_Type"].unique())
