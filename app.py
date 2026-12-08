@@ -1,4 +1,3 @@
-
 import streamlit as st
 import pandas as pd
 from sklearn.linear_model import LinearRegression
@@ -138,8 +137,3 @@ if st.button("Predict Car Price", use_container_width=True):
     st.success(
         f"Estimated Selling Price: ₹{prediction:.2f} Lakhs"
     )
-
-    st.success(
-        f"Estimated Selling Price: ₹{prediction:.2f} Lakhs"
-    )
-
