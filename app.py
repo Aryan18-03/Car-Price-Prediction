@@ -26,8 +26,8 @@ st.set_page_config(
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
-:root{--bg:#0b0c0e;--surface:#151719;--surface2:#1d2023;--stroke:rgba(255,255,255,.11);--muted:#a3a7ad;--white:#f5f5f2;--accent:#ff6b22;--accent2:#ff9a3c}
-.stApp{background:radial-gradient(ellipse at 85% 0%,rgba(255,107,34,.12),transparent 30%),linear-gradient(180deg,#0b0c0e,#111315 58%,#0b0c0e);color:var(--white);font-family:Inter,sans-serif}
+:root{--bg:#070809;--surface:#111315;--surface2:#1b1d20;--stroke:rgba(245,184,46,.24);--muted:#b8b2a5;--white:#f8f4e9;--accent:#f5b82e;--accent2:#ffe08a}
+.stApp{background:radial-gradient(ellipse at 85% 0%,rgba(245,184,46,.12),transparent 30%),linear-gradient(180deg,#0b0c0e,#111315 58%,#0b0c0e);color:var(--white);font-family:Inter,sans-serif}
 .block-container{max-width:1320px;padding:1.7rem 2rem 3rem}
 h1,h2,h3,p,label,span,div{font-family:Inter,sans-serif}
 .hero{position:relative;display:block;min-height:430px;overflow:hidden;padding:55px 48px;margin-bottom:25px;border:1px solid rgba(255,190,80,.48);border-radius:10px;background-image:linear-gradient(90deg,rgba(5,7,10,.97) 0%,rgba(5,7,10,.88) 38%,rgba(5,7,10,.25) 75%,rgba(5,7,10,.18) 100%),linear-gradient(0deg,rgba(5,7,10,.62),transparent 45%),url('https://images.unsplash.com/photo-1692632061047-83b215e63d0d?auto=format&fit=crop&w=2400&q=85');background-size:cover;background-position:center 56%;box-shadow:0 24px 65px rgba(0,0,0,.5)}
@@ -39,31 +39,37 @@ h1,h2,h3,p,label,span,div{font-family:Inter,sans-serif}
 .hero-title{color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:clamp(2.8rem,5.2vw,4.6rem);line-height:.91;font-weight:900;letter-spacing:-.025em;text-transform:uppercase;margin:0}
 .hero-title span{color:var(--accent)}
 .hero-copy{color:#b9bdc2;font-size:.94rem;line-height:1.7;margin-top:17px;max-width:570px}
-.hero-tag{display:inline-flex;align-items:center;gap:8px;margin-top:20px;border:1px solid rgba(255,107,34,.45);border-radius:3px;background:rgba(255,107,34,.1);color:#ffb27e;padding:9px 13px;font-size:.7rem;font-weight:800;letter-spacing:.1em}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;margin-top:20px;border:1px solid rgba(245,184,46,.45);border-radius:3px;background:rgba(245,184,46,.1);color:#ffe08a;padding:9px 13px;font-size:.7rem;font-weight:800;letter-spacing:.1em}
 .hero-statline{display:flex;gap:18px;flex-wrap:wrap;margin-top:20px;color:#92989e;font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
 .hero-statline b{color:#f4f4f2}
 .eyebrow{color:var(--accent2);font-size:.72rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;margin-bottom:13px}
 .hero-title{color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:clamp(2.8rem,6vw,5rem);line-height:.94;font-weight:900;letter-spacing:-.025em;text-transform:uppercase;margin:0}
 .hero-copy{color:#b9bdc2;font-size:.98rem;line-height:1.7;margin-top:17px;max-width:650px}
-.hero-tag{display:inline-flex;align-items:center;gap:8px;margin-top:21px;border:1px solid rgba(255,107,34,.45);border-radius:3px;background:rgba(255,107,34,.1);color:#ffb27e;padding:9px 13px;font-size:.75rem;font-weight:800;letter-spacing:.1em}
-.section-title{color:#f7f7f5;font-family:'Barlow Condensed',sans-serif;font-size:1.55rem;font-weight:800;letter-spacing:.045em;text-transform:uppercase;margin:5px 0 3px}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;margin-top:21px;border:1px solid rgba(245,184,46,.45);border-radius:3px;background:rgba(245,184,46,.1);color:#ffe08a;padding:9px 13px;font-size:.75rem;font-weight:800;letter-spacing:.1em}
+.section-title{color:#ffe5a8;font-family:'Barlow Condensed',sans-serif;font-size:1.55rem;font-weight:800;letter-spacing:.045em;text-transform:uppercase;margin:5px 0 3px}
 .section-subtitle{color:var(--muted);font-size:.85rem;margin-bottom:17px;line-height:1.5}
-div[data-testid="stVerticalBlockBorderWrapper"]{border-color:var(--stroke)!important;border-radius:8px!important;background:linear-gradient(145deg,rgba(23,25,27,.98),rgba(17,19,21,.96))}
+div[data-testid="stVerticalBlockBorderWrapper"]{border:1px solid rgba(245,184,46,.28)!important;border-radius:10px!important;background:linear-gradient(145deg,rgba(19,19,18,.97),rgba(9,10,11,.97))!important;box-shadow:0 12px 34px rgba(0,0,0,.22)}
 div[data-testid="stNumberInput"] label,div[data-testid="stSelectbox"] label{color:#d4d5d6!important;font-size:.81rem!important;font-weight:700!important}
-div[data-testid="stNumberInput"] input,div[data-testid="stSelectbox"] div[data-baseweb="select"]>div{background:#101214!important;color:#f5f5f2!important;border-color:rgba(255,255,255,.17)!important;border-radius:5px!important}
-div[data-testid="stNumberInput"] button{color:#ff9a3c!important}
-.metric-card{border:1px solid var(--stroke);border-left:3px solid var(--accent);border-radius:5px;background:rgba(23,25,27,.9);padding:17px 19px;min-height:92px}
-.metric-label{color:#a3a7ad;font-size:.69rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
-.metric-value{color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:1.55rem;font-weight:800;letter-spacing:.025em;margin-top:7px}
+div[data-testid="stNumberInput"] input,div[data-testid="stSelectbox"] div[data-baseweb="select"]>div{background:linear-gradient(145deg,#202020,#111214)!important;color:#fff8e8!important;border:1px solid rgba(245,184,46,.3)!important;border-radius:7px!important;min-height:42px}
+div[data-testid="stNumberInput"] button{color:#f5c451!important}
+div[data-testid="stSelectbox"] svg{fill:#f5c451!important}
+div[data-testid="stExpander"] details{border:1px solid rgba(245,184,46,.25)!important;border-radius:9px!important;background:linear-gradient(145deg,rgba(18,19,20,.98),rgba(9,10,11,.98))!important}
+div[data-testid="stExpander"] summary{color:#f5d889!important;font-weight:700}
+div[data-testid="stMetric"]{background:rgba(15,16,17,.8);border:1px solid rgba(245,184,46,.25);border-radius:8px;padding:12px}
+div[data-testid="stMetric"] label{color:#d7c89e!important}
+div[data-testid="stMetric"] [data-testid="stMetricValue"]{color:#ffe08a!important}
+.metric-card{border:1px solid rgba(245,184,46,.34);border-top:2px solid #d99b19;border-radius:9px;background:linear-gradient(145deg,rgba(24,23,20,.98),rgba(9,10,11,.98));padding:19px 20px;min-height:100px;box-shadow:0 12px 30px rgba(0,0,0,.24)}
+.metric-label{color:#c8b98f;font-size:.69rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.metric-value{color:#ffe08a;font-family:'Barlow Condensed',sans-serif;font-size:1.55rem;font-weight:800;letter-spacing:.025em;margin-top:7px}
 .vehicle-card{border:1px solid var(--stroke);border-radius:8px;padding:17px;background:linear-gradient(145deg,rgba(23,25,27,.97),rgba(29,32,35,.94))}
-.result-card{border:1px solid rgba(255,107,34,.42);border-left:4px solid var(--accent);border-radius:6px;padding:23px;margin-top:17px;background:linear-gradient(110deg,rgba(255,107,34,.13),rgba(30,30,30,.5));box-shadow:0 13px 34px rgba(0,0,0,.2)}
-.result-label{color:#ffad78;text-transform:uppercase;letter-spacing:.15em;font-size:.7rem;font-weight:900}
-.result-value{color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:clamp(2.3rem,4.5vw,3.2rem);font-weight:900;margin-top:8px;letter-spacing:.005em}
+.result-card{position:relative;overflow:hidden;border:1px solid rgba(255,196,58,.75);border-left:4px solid #f5b82e;border-radius:10px;padding:25px;margin-top:17px;background:radial-gradient(ellipse at 12% 50%,rgba(245,184,46,.17),transparent 42%),linear-gradient(110deg,rgba(25,22,15,.98),rgba(8,9,10,.98));box-shadow:0 0 24px rgba(245,184,46,.12),0 16px 38px rgba(0,0,0,.35)}
+.result-label{color:#ffe08a;text-transform:uppercase;letter-spacing:.15em;font-size:.7rem;font-weight:900}
+.result-value{color:#ffe08a;font-family:'Barlow Condensed',sans-serif;font-size:clamp(2.3rem,4.5vw,3.2rem);font-weight:900;margin-top:8px;letter-spacing:.005em}
 .result-note{color:#c1c3c5;font-size:.82rem;line-height:1.55;margin-top:7px}
 .small-note{color:#a3a7ad;font-size:.77rem;line-height:1.5}
-.footer{color:#777d83;font-size:.75rem;text-align:center;padding-top:30px;letter-spacing:.04em}
+.footer{color:#b29a60;font-size:.75rem;text-align:center;padding-top:30px;letter-spacing:.04em}
 div[data-testid="stImage"] img{border-radius:6px;border:1px solid rgba(255,255,255,.14)}
-a{color:#ff9a3c!important}
+a{color:#f5c451!important}
 @media(max-width:850px){.hero{min-height:390px;padding:34px 27px;background-position:60% center;background-image:linear-gradient(90deg,rgba(5,7,10,.96) 0%,rgba(5,7,10,.78) 58%,rgba(5,7,10,.38) 100%),linear-gradient(0deg,rgba(5,7,10,.6),transparent 45%),url('https://images.unsplash.com/photo-1692632061047-83b215e63d0d?auto=format&fit=crop&w=1800&q=80')}} 
 @media(max-width:760px){.block-container{padding:1rem 1rem 2rem}.hero{min-height:370px;padding:27px 22px;border-radius:6px;background-position:58% center}.hero-title{font-size:3rem}.hero-statline{gap:10px}}
 </style>
@@ -216,7 +222,7 @@ st.markdown("""
 left, right = st.columns([1.12, 0.88], gap="large")
 
 with left:
-    st.markdown('<div class="section-title">Build your car profile</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-title">Enter car details</div>', unsafe_allow_html=True)
     st.markdown('<div class="section-subtitle">Update any field below — the resale estimate refreshes automatically.</div>', unsafe_allow_html=True)
 
     with st.container(border=True):
@@ -261,8 +267,8 @@ with left:
 
 
 with right:
-    st.markdown('<div class="section-title">Your selected vehicle</div>', unsafe_allow_html=True)
-    st.markdown('<div class="section-subtitle">A clean vehicle illustration is shown instead of an unverified stock photo.</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-title">Selected vehicle</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-subtitle">Vehicle preview · selected model details</div>', unsafe_allow_html=True)
 
     brand_lookup = {
         "ritz": "Maruti Suzuki", "sx4": "Maruti Suzuki", "ciaz": "Maruti Suzuki",
@@ -280,22 +286,22 @@ with right:
     brand_name = brand_lookup.get(vehicle_name.casefold(), "Car")
     with st.container(border=True):
         st.markdown(
-            f'<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;"><div style="font-size:1.22rem;font-weight:800;color:#f8fafc;">{vehicle_name.title()}</div><span style="font-size:.72rem;color:#ffbd94;background:rgba(255,107,34,.13);border:1px solid rgba(255,107,34,.3);padding:6px 10px;border-radius:99px;">{brand_name}</span></div>',
+            f'<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;"><div style="font-size:1.22rem;font-weight:800;color:#f8fafc;">{vehicle_name.title()}</div><span style="font-size:.72rem;color:#ffe08a;background:rgba(245,184,46,.13);border:1px solid rgba(245,184,46,.3);padding:6px 10px;border-radius:99px;">{brand_name}</span></div>',
             unsafe_allow_html=True
         )
         st.markdown(
             """
-            <div style="height:245px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:16px;background:radial-gradient(ellipse at 50% 75%,rgba(255,107,34,.2),transparent 58%),linear-gradient(145deg,#17191b,#25282b);border:1px solid rgba(255,255,255,.12);">
+            <div style="height:245px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:16px;background:radial-gradient(ellipse at 50% 75%,rgba(245,184,46,.22),transparent 58%),linear-gradient(145deg,#211d14,#0d0e10);border:1px solid rgba(245,184,46,.28);">
               <svg viewBox="0 0 620 280" role="img" aria-label="Stylized car illustration" style="width:100%;max-width:560px;height:auto;">
                 <defs>
-                  <linearGradient id="carbody" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#ffb16f"/><stop offset="1" stop-color="#f05a1a"/></linearGradient>
+                  <linearGradient id="carbody" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#b87913"/></linearGradient>
                   <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#202326"/><stop offset="1" stop-color="#454b50"/></linearGradient>
                 </defs>
                 <ellipse cx="310" cy="226" rx="220" ry="19" fill="#020617" opacity=".55"/>
-                <path d="M108 188 L129 151 Q139 137 167 132 L226 122 L276 77 Q288 66 311 66 L401 69 Q423 71 438 91 L480 143 L516 155 Q535 161 540 180 L540 204 L91 204 L91 190 Q93 182 108 188Z" fill="url(#carbody)" stroke="#ffd0ad" stroke-width="3"/>
-                <path d="M241 119 L286 80 Q294 75 310 75 L342 76 L342 121Z" fill="url(#glass)" stroke="#ffb27e" stroke-width="3"/>
-                <path d="M355 76 L397 78 Q413 80 425 96 L445 122 L355 122Z" fill="url(#glass)" stroke="#ffb27e" stroke-width="3"/>
-                <path d="M350 77 L350 148" stroke="#ffd0ad" stroke-width="3" opacity=".7"/>
+                <path d="M108 188 L129 151 Q139 137 167 132 L226 122 L276 77 Q288 66 311 66 L401 69 Q423 71 438 91 L480 143 L516 155 Q535 161 540 180 L540 204 L91 204 L91 190 Q93 182 108 188Z" fill="url(#carbody)" stroke="#ffe5a8" stroke-width="3"/>
+                <path d="M241 119 L286 80 Q294 75 310 75 L342 76 L342 121Z" fill="url(#glass)" stroke="#ffe08a" stroke-width="3"/>
+                <path d="M355 76 L397 78 Q413 80 425 96 L445 122 L355 122Z" fill="url(#glass)" stroke="#ffe08a" stroke-width="3"/>
+                <path d="M350 77 L350 148" stroke="#ffe5a8" stroke-width="3" opacity=".7"/>
                 <path d="M130 158 L190 158" stroke="#dbeafe" stroke-width="7" stroke-linecap="round"/>
                 <path d="M488 160 L519 169 L519 182 L489 182Z" fill="#fca5a5"/>
                 <path d="M105 182 L132 182" stroke="#fef3c7" stroke-width="7" stroke-linecap="round"/>
@@ -304,12 +310,12 @@ with right:
                 <path d="M93 205 H540" stroke="#64748b" stroke-width="2" opacity=".6"/>
               </svg>
             </div>
-            <div style="display:flex;justify-content:space-between;gap:8px;margin-top:13px;color:#94a3b8;font-size:.76rem;"><span>Dataset-listed model</span><span>Illustrative graphic · not a vehicle photograph</span></div>
+            <div style="display:flex;justify-content:space-between;gap:8px;margin-top:13px;color:#c2b58e;font-size:.76rem;"><span>Dataset-listed model</span><span>Illustrative graphic · not a vehicle photograph</span></div>
             """,
             unsafe_allow_html=True
         )
 
-    st.markdown('<div class="section-title" style="margin-top:20px;">Estimated valuation</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-title" style="margin-top:20px;">Estimated resale value</div>', unsafe_allow_html=True)
 
     if True:
         input_row = pd.DataFrame([{
@@ -399,7 +405,7 @@ with st.expander("About model performance and reliability"):
 
 st.markdown("""
 <div class="footer">
-    AUTO VALUE · Built with Python, Streamlit and Scikit-learn<br>
+    DRIVE SMART · POWERED BY PYTHON, STREAMLIT & MACHINE LEARNING<br>
     Educational machine-learning estimate · Not a certified vehicle appraisal.
 </div>
 """, unsafe_allow_html=True)
