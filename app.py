@@ -82,8 +82,23 @@ div[data-testid="stNumberInput"] button{color:#f5c451!important}
 div[data-testid="stSelectbox"] svg{fill:#f5c451!important}
 div[data-testid="stExpander"] details{border:1px solid rgba(245,184,46,.35)!important;border-radius:9px!important;background:rgba(8,9,10,.94)!important}
 div[data-testid="stExpander"] summary{color:#ffe08a!important;font-weight:800}
-.result-panel{display:grid;grid-template-columns:1fr 1.2fr 1fr;align-items:center;gap:14px;border:1px solid #e8a91b;border-radius:15px;background:linear-gradient(110deg,rgba(3,4,5,.96),rgba(18,17,14,.94),rgba(3,4,5,.96));box-shadow:0 0 24px rgba(245,184,46,.18);padding:7px 12px;margin-top:3px}
-.car-art{display:block;width:100%;height:112px;min-width:0;object-fit:contain;object-position:center;background:#08090b;border-radius:9px;border:1px solid rgba(245,184,46,.22);padding:2px}
+.result-panel{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:clamp(10px,1.4vw,18px);width:100%;min-width:0;box-sizing:border-box;overflow:hidden;border:1px solid #e8a91b;border-radius:15px;background:linear-gradient(110deg,rgba(3,4,5,.97),rgba(18,17,14,.96),rgba(3,4,5,.97));box-shadow:0 0 24px rgba(245,184,46,.18);padding:10px 14px;margin-top:4px}
+.result-panel>*{min-width:0;max-width:100%;box-sizing:border-box}
+.car-art{display:block;width:100%;height:clamp(120px,12vw,180px);min-width:0;max-width:100%;object-fit:contain;object-position:center;background:#08090b;border-radius:9px;border:1px solid rgba(245,184,46,.22);padding:5px}
+.result-panel>div:nth-child(2){min-width:0;overflow-wrap:anywhere}
+.vehicle-summary{min-width:0;overflow-wrap:anywhere;word-break:normal}
+.vehicle-summary div{max-width:100%}
+@media(min-width:1000px) and (max-width:1250px){
+  .result-panel{grid-template-columns:minmax(0,.9fr) minmax(0,1fr) minmax(0,1.1fr);gap:9px;padding:8px}
+  .car-art{height:125px!important}
+  .result-label{font-size:.65rem;padding:7px 8px}
+  .vehicle-summary{font-size:.66rem}
+}
+@media(max-width:999px){
+  .result-panel{grid-template-columns:minmax(0,1fr);gap:12px;padding:12px}
+  .car-art{height:clamp(170px,34vw,250px)!important}
+  .vehicle-summary{border-left:0;border-top:1px solid rgba(245,184,46,.45);padding:10px 0 0}
+}
 .result-label{display:inline-block;color:#17130a;background:linear-gradient(110deg,#ffe08a,#e7a91d);padding:8px 13px;border-radius:7px;font-size:.72rem;font-weight:900}
 .result-value{font-family:'Barlow Condensed',sans-serif;color:#ffc52e;font-size:clamp(1.8rem,2.8vw,2.5rem);font-weight:900;line-height:1.05;margin-top:5px;overflow-wrap:anywhere}
 .result-value span{color:#fff}
@@ -100,6 +115,15 @@ div[data-testid="stMetric"] [data-testid="stMetricValue"]{color:#ffe08a!importan
 a{color:#f5c451!important}
 @media(max-width:999px){.block-container{padding:.5rem}.hero{min-height:190px;background-position:62% center}.result-panel{grid-template-columns:1fr}.vehicle-summary{border-left:0;border-top:1px solid rgba(245,184,46,.45);padding:10px 0 0}.car-art{height:150px!important}}
 @media(max-width:600px){.hero{padding:20px 16px;min-height:230px}.hero-title{font-size:2.8rem}.topbar{padding:8px;flex-wrap:wrap}.panel{padding:10px}.metric-card{margin-bottom:6px}}
+@media(min-width:1000px) and (max-width:1180px){
+  div[data-testid="stHorizontalBlock"]:has(div[data-testid="stSelectbox"]){flex-wrap:wrap!important}
+  div[data-testid="stHorizontalBlock"]:has(div[data-testid="stSelectbox"])>div{flex:1 1 30%!important;min-width:190px!important}
+}
+@media(max-width:999px){
+  div[data-testid="stHorizontalBlock"]:has(div[data-testid="stSelectbox"]){flex-wrap:wrap!important}
+  div[data-testid="stHorizontalBlock"]:has(div[data-testid="stSelectbox"])>div{flex:1 1 45%!important;min-width:145px!important}
+}
+
 </style>
 """, unsafe_allow_html=True)
 
@@ -290,7 +314,7 @@ brand_lookup={
 brand_name=brand_lookup.get(vehicle_name.casefold(),"Car")
 st.markdown(f"""
 <div class="result-panel">
-  <img class="car-art" src="https://images.unsplash.com/photo-1692632061047-83b215e63d0d?auto=format&fit=crop&w=1200&q=90" alt="Luxury car" />
+  <img class="car-art" src="https://images.unsplash.com/photo-1692632061047-83b215e63d0d?auto=format&fit=max&w=1400&q=90" alt="Luxury car" />
   <div>
     <div class="result-label">✦ &nbsp; Predicted Estimated Price</div>
     <div class="result-value">₹ {prediction:,.2f} <span>Lakhs</span></div>
