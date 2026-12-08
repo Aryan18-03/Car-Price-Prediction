@@ -25,113 +25,38 @@ st.set_page_config(
 # =========================================================
 st.markdown("""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
-
-:root {
-    --bg: #080d18;
-    --surface: #101827;
-    --surface-2: #141f31;
-    --stroke: rgba(148, 163, 184, .16);
-    --muted: #9aa9bf;
-    --white: #f8fafc;
-    --blue: #60a5fa;
-    --purple: #a78bfa;
-}
-.stApp {
-    background:
-      radial-gradient(ellipse at 8% 0%, rgba(37,99,235,.20), transparent 33%),
-      radial-gradient(ellipse at 95% 8%, rgba(124,58,237,.16), transparent 30%),
-      var(--bg);
-    color: var(--white);
-    font-family: 'DM Sans', sans-serif;
-}
-.block-container { max-width: 1240px; padding: 2rem 2rem 3rem; }
-h1, h2, h3, p, label, span, div { font-family: 'DM Sans', sans-serif; }
-.hero {
-    position: relative; overflow: hidden;
-    padding: 38px 42px; margin-bottom: 25px;
-    border: 1px solid rgba(148,163,184,.19);
-    border-radius: 26px;
-    background: linear-gradient(115deg, rgba(17,36,67,.98), rgba(26,22,53,.96));
-    box-shadow: 0 22px 65px rgba(0,0,0,.24);
-}
-.hero:after {
-    content: ""; position: absolute; width: 360px; height: 360px;
-    right: -100px; top: -190px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(96,165,250,.28), transparent 68%);
-}
-.eyebrow {
-    color: #93c5fd; font-size: .72rem; font-weight: 800;
-    letter-spacing: .18em; text-transform: uppercase; margin-bottom: 13px;
-}
-.hero-title {
-    color: #fff; font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(2.2rem, 4.6vw, 3.65rem); line-height: 1.04;
-    font-weight: 700; letter-spacing: -.04em; margin: 0;
-}
-.hero-copy { color: #c2cde0; font-size: 1rem; line-height: 1.7; margin-top: 14px; max-width: 660px; }
-.hero-tag {
-    display: inline-flex; align-items: center; gap: 8px; margin-top: 20px;
-    border: 1px solid rgba(96,165,250,.32); border-radius: 999px;
-    background: rgba(59,130,246,.13); color: #bfdbfe;
-    padding: 8px 13px; font-size: .78rem; font-weight: 700;
-}
-.section-title {
-    color: #f8fafc; font-family: 'Space Grotesk', sans-serif;
-    font-size: 1.24rem; font-weight: 700; margin: 5px 0 3px;
-}
-.section-subtitle { color: var(--muted); font-size: .86rem; margin-bottom: 17px; line-height: 1.5; }
-div[data-testid="stVerticalBlockBorderWrapper"] {
-    border-color: var(--stroke) !important; border-radius: 20px !important;
-    background: linear-gradient(145deg, rgba(16,24,39,.96), rgba(13,22,39,.94));
-}
-div[data-testid="stNumberInput"] label, div[data-testid="stSelectbox"] label {
-    color: #cbd5e1 !important; font-size: .82rem !important; font-weight: 600 !important;
-}
-div[data-testid="stNumberInput"] input,
-div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
-    background: #0b1424 !important; color: #f8fafc !important;
-    border-color: rgba(148,163,184,.23) !important; border-radius: 11px !important;
-}
-div[data-testid="stNumberInput"] button { color: #bfdbfe !important; }
-div[data-testid="stFormSubmitButton"] > button {
-    width: 100%; min-height: 3.15rem; border: 0; border-radius: 12px;
-    color: white; font-weight: 800; font-size: .96rem;
-    background: linear-gradient(100deg, #2563eb, #7c3aed);
-    box-shadow: 0 9px 26px rgba(79,70,229,.28);
-    transition: transform .18s ease, box-shadow .18s ease;
-}
-div[data-testid="stFormSubmitButton"] > button:hover {
-    color: white; transform: translateY(-2px); border: 0;
-    box-shadow: 0 13px 30px rgba(79,70,229,.38);
-}
-.metric-card {
-    border: 1px solid var(--stroke); border-radius: 17px;
-    background: rgba(16,24,39,.82); padding: 17px 19px; min-height: 92px;
-}
-.metric-label { color: #94a3b8; font-size: .7rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
-.metric-value { color: #f8fafc; font-family: 'Space Grotesk',sans-serif; font-size: 1.18rem; font-weight: 700; margin-top: 8px; }
-.vehicle-card {
-    border: 1px solid var(--stroke); border-radius: 20px;
-    padding: 17px; background: linear-gradient(145deg, rgba(16,24,39,.97), rgba(20,31,49,.94));
-}
-.result-card {
-    border: 1px solid rgba(96,165,250,.34); border-radius: 20px;
-    padding: 23px; margin-top: 17px;
-    background: linear-gradient(115deg, rgba(30,64,175,.27), rgba(91,33,182,.23));
-    box-shadow: 0 13px 34px rgba(30,64,175,.13);
-}
-.result-label { color: #bfdbfe; text-transform: uppercase; letter-spacing: .13em; font-size: .7rem; font-weight: 800; }
-.result-value { color: white; font-family: 'Space Grotesk',sans-serif; font-size: clamp(2rem,4vw,2.65rem); font-weight: 700; margin-top: 8px; letter-spacing: -.04em; }
-.result-note { color: #cbd5e1; font-size: .82rem; line-height: 1.5; margin-top: 7px; }
-.small-note { color: #94a3b8; font-size: .77rem; line-height: 1.5; }
-.footer { color: #64748b; font-size: .76rem; text-align: center; padding-top: 30px; }
-div[data-testid="stImage"] img { border-radius: 14px; border: 1px solid rgba(148,163,184,.14); }
-a { color: #93c5fd !important; }
-@media (max-width: 760px) {
-    .block-container { padding: 1rem 1rem 2rem; }
-    .hero { padding: 25px 21px; border-radius: 20px; }
-}
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
+:root{--bg:#0b0c0e;--surface:#151719;--surface2:#1d2023;--stroke:rgba(255,255,255,.11);--muted:#a3a7ad;--white:#f5f5f2;--accent:#ff6b22;--accent2:#ff9a3c}
+.stApp{background:radial-gradient(ellipse at 85% 0%,rgba(255,107,34,.12),transparent 30%),linear-gradient(180deg,#0b0c0e,#111315 58%,#0b0c0e);color:var(--white);font-family:Inter,sans-serif}
+.block-container{max-width:1320px;padding:1.7rem 2rem 3rem}
+h1,h2,h3,p,label,span,div{font-family:Inter,sans-serif}
+.hero{position:relative;overflow:hidden;padding:42px 46px;margin-bottom:25px;border:1px solid rgba(255,107,34,.32);border-radius:8px;background:linear-gradient(105deg,rgba(26,28,30,.98),rgba(13,14,15,.96));box-shadow:0 24px 65px rgba(0,0,0,.35)}
+.hero:after{content:"";position:absolute;width:390px;height:390px;right:-110px;top:-205px;border-radius:50%;background:radial-gradient(circle,rgba(255,107,34,.25),transparent 68%)}
+.eyebrow{color:var(--accent2);font-size:.72rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;margin-bottom:13px}
+.hero-title{color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:clamp(2.8rem,6vw,5rem);line-height:.94;font-weight:900;letter-spacing:-.025em;text-transform:uppercase;margin:0}
+.hero-copy{color:#b9bdc2;font-size:.98rem;line-height:1.7;margin-top:17px;max-width:650px}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;margin-top:21px;border:1px solid rgba(255,107,34,.45);border-radius:3px;background:rgba(255,107,34,.1);color:#ffb27e;padding:9px 13px;font-size:.75rem;font-weight:800;letter-spacing:.1em}
+.section-title{color:#f7f7f5;font-family:'Barlow Condensed',sans-serif;font-size:1.55rem;font-weight:800;letter-spacing:.045em;text-transform:uppercase;margin:5px 0 3px}
+.section-subtitle{color:var(--muted);font-size:.85rem;margin-bottom:17px;line-height:1.5}
+div[data-testid="stVerticalBlockBorderWrapper"]{border-color:var(--stroke)!important;border-radius:8px!important;background:linear-gradient(145deg,rgba(23,25,27,.98),rgba(17,19,21,.96))}
+div[data-testid="stNumberInput"] label,div[data-testid="stSelectbox"] label{color:#d4d5d6!important;font-size:.81rem!important;font-weight:700!important}
+div[data-testid="stNumberInput"] input,div[data-testid="stSelectbox"] div[data-baseweb="select"]>div{background:#101214!important;color:#f5f5f2!important;border-color:rgba(255,255,255,.17)!important;border-radius:5px!important}
+div[data-testid="stNumberInput"] button{color:#ff9a3c!important}
+div[data-testid="stFormSubmitButton"]>button{width:100%;min-height:3.2rem;border:0;border-radius:4px;color:#111!important;font-weight:900;font-size:.94rem;letter-spacing:.06em;text-transform:uppercase;background:linear-gradient(100deg,#ff6b22,#ff9a3c);box-shadow:0 9px 26px rgba(255,107,34,.2);transition:transform .18s ease,filter .18s ease}
+div[data-testid="stFormSubmitButton"]>button:hover{color:#111!important;transform:translateY(-2px);filter:brightness(1.08);border:0}
+.metric-card{border:1px solid var(--stroke);border-left:3px solid var(--accent);border-radius:5px;background:rgba(23,25,27,.9);padding:17px 19px;min-height:92px}
+.metric-label{color:#a3a7ad;font-size:.69rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.metric-value{color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:1.55rem;font-weight:800;letter-spacing:.025em;margin-top:7px}
+.vehicle-card{border:1px solid var(--stroke);border-radius:8px;padding:17px;background:linear-gradient(145deg,rgba(23,25,27,.97),rgba(29,32,35,.94))}
+.result-card{border:1px solid rgba(255,107,34,.42);border-left:4px solid var(--accent);border-radius:6px;padding:23px;margin-top:17px;background:linear-gradient(110deg,rgba(255,107,34,.13),rgba(30,30,30,.5));box-shadow:0 13px 34px rgba(0,0,0,.2)}
+.result-label{color:#ffad78;text-transform:uppercase;letter-spacing:.15em;font-size:.7rem;font-weight:900}
+.result-value{color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:clamp(2.3rem,4.5vw,3.2rem);font-weight:900;margin-top:8px;letter-spacing:.005em}
+.result-note{color:#c1c3c5;font-size:.82rem;line-height:1.55;margin-top:7px}
+.small-note{color:#a3a7ad;font-size:.77rem;line-height:1.5}
+.footer{color:#777d83;font-size:.75rem;text-align:center;padding-top:30px;letter-spacing:.04em}
+div[data-testid="stImage"] img{border-radius:6px;border:1px solid rgba(255,255,255,.14)}
+a{color:#ff9a3c!important}
+@media(max-width:760px){.block-container{padding:1rem 1rem 2rem}.hero{padding:27px 22px;border-radius:6px}.hero-title{font-size:3rem}}
 </style>
 """, unsafe_allow_html=True)
 
@@ -261,13 +186,13 @@ except Exception as error:
 # =========================================================
 st.markdown("""
 <div class="hero">
-    <div class="eyebrow">Automotive intelligence · Machine learning</div>
-    <h1 class="hero-title">Know what your<br>car could be worth.</h1>
+    <div class="eyebrow">Performance meets precision · Machine learning</div>
+    <h1 class="hero-title">FIND YOUR CAR'S<br>MARKET EDGE.</h1>
     <div class="hero-copy">
         Explore an estimated resale value using your car's details and a
         Linear Regression model trained on the project dataset.
     </div>
-    <div class="hero-tag">🚘 &nbsp; AUTO VALUE &nbsp; · &nbsp; CAR PRICE PREDICTION</div>
+    <div class="hero-tag">⚡ &nbsp; AUTO VALUE &nbsp; · &nbsp; PERFORMANCE VALUATION</div>
 </div>
 """, unsafe_allow_html=True)
 
@@ -376,22 +301,22 @@ with right:
     brand_name = brand_lookup.get(vehicle_name.casefold(), "Car")
     with st.container(border=True):
         st.markdown(
-            f'<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;"><div style="font-size:1.22rem;font-weight:800;color:#f8fafc;">{vehicle_name.title()}</div><span style="font-size:.72rem;color:#bfdbfe;background:rgba(59,130,246,.14);border:1px solid rgba(96,165,250,.25);padding:6px 10px;border-radius:99px;">{brand_name}</span></div>',
+            f'<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;"><div style="font-size:1.22rem;font-weight:800;color:#f8fafc;">{vehicle_name.title()}</div><span style="font-size:.72rem;color:#ffbd94;background:rgba(255,107,34,.13);border:1px solid rgba(255,107,34,.3);padding:6px 10px;border-radius:99px;">{brand_name}</span></div>',
             unsafe_allow_html=True
         )
         st.markdown(
             """
-            <div style="height:245px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:16px;background:radial-gradient(ellipse at 50% 75%,rgba(59,130,246,.22),transparent 58%),linear-gradient(145deg,#101b2e,#17243b);border:1px solid rgba(148,163,184,.15);">
+            <div style="height:245px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:16px;background:radial-gradient(ellipse at 50% 75%,rgba(255,107,34,.2),transparent 58%),linear-gradient(145deg,#17191b,#25282b);border:1px solid rgba(255,255,255,.12);">
               <svg viewBox="0 0 620 280" role="img" aria-label="Stylized car illustration" style="width:100%;max-width:560px;height:auto;">
                 <defs>
-                  <linearGradient id="carbody" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#93c5fd"/><stop offset="1" stop-color="#6366f1"/></linearGradient>
-                  <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#172554"/><stop offset="1" stop-color="#334155"/></linearGradient>
+                  <linearGradient id="carbody" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#ffb16f"/><stop offset="1" stop-color="#f05a1a"/></linearGradient>
+                  <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#202326"/><stop offset="1" stop-color="#454b50"/></linearGradient>
                 </defs>
                 <ellipse cx="310" cy="226" rx="220" ry="19" fill="#020617" opacity=".55"/>
-                <path d="M108 188 L129 151 Q139 137 167 132 L226 122 L276 77 Q288 66 311 66 L401 69 Q423 71 438 91 L480 143 L516 155 Q535 161 540 180 L540 204 L91 204 L91 190 Q93 182 108 188Z" fill="url(#carbody)" stroke="#bfdbfe" stroke-width="3"/>
-                <path d="M241 119 L286 80 Q294 75 310 75 L342 76 L342 121Z" fill="url(#glass)" stroke="#93c5fd" stroke-width="3"/>
-                <path d="M355 76 L397 78 Q413 80 425 96 L445 122 L355 122Z" fill="url(#glass)" stroke="#93c5fd" stroke-width="3"/>
-                <path d="M350 77 L350 148" stroke="#bfdbfe" stroke-width="3" opacity=".7"/>
+                <path d="M108 188 L129 151 Q139 137 167 132 L226 122 L276 77 Q288 66 311 66 L401 69 Q423 71 438 91 L480 143 L516 155 Q535 161 540 180 L540 204 L91 204 L91 190 Q93 182 108 188Z" fill="url(#carbody)" stroke="#ffd0ad" stroke-width="3"/>
+                <path d="M241 119 L286 80 Q294 75 310 75 L342 76 L342 121Z" fill="url(#glass)" stroke="#ffb27e" stroke-width="3"/>
+                <path d="M355 76 L397 78 Q413 80 425 96 L445 122 L355 122Z" fill="url(#glass)" stroke="#ffb27e" stroke-width="3"/>
+                <path d="M350 77 L350 148" stroke="#ffd0ad" stroke-width="3" opacity=".7"/>
                 <path d="M130 158 L190 158" stroke="#dbeafe" stroke-width="7" stroke-linecap="round"/>
                 <path d="M488 160 L519 169 L519 182 L489 182Z" fill="#fca5a5"/>
                 <path d="M105 182 L132 182" stroke="#fef3c7" stroke-width="7" stroke-linecap="round"/>
