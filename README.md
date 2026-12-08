@@ -98,7 +98,7 @@ Car-Price-Prediction/
 **Aryan**
 
 - GitHub: [Aryan18-03](https://github.com/Aryan18-03)
-- LinkedIn: [Aryan - Data Analyst](https://www.linkedin.com/in/aryan-data-analyst/)
+- LinkedIn: [Aryan - Data Analyst](https://www.linkedin.com/in/aryan-data-analyst183/)
 
 ---
 
