@@ -196,39 +196,6 @@ st.markdown("""
 
 
 # =========================================================
-# MODEL SNAPSHOT
-# =========================================================
-m1, m2, m3 = st.columns(3)
-with m1:
-    st.markdown(
-        f'<div class="metric-card"><div class="metric-label">Car records used</div><div class="metric-value">{len(df):,} records</div></div>',
-        unsafe_allow_html=True
-    )
-with m2:
-    st.markdown(
-        '<div class="metric-card"><div class="metric-label">Prediction algorithm</div><div class="metric-value">Linear Regression</div></div>',
-        unsafe_allow_html=True
-    )
-with m3:
-    r2_text = f"{model_metrics['r2']:.1%}" if pd.notna(model_metrics["r2"]) else "Unavailable"
-    st.markdown(
-        f'<div class="metric-card"><div class="metric-label">Hold-out R² score</div><div class="metric-value">{r2_text}</div></div>',
-        unsafe_allow_html=True
-    )
-
-st.caption(
-    f"Dataset source: car_data.csv · {df['Car_Name'].nunique()} approved car models · "
-    "Build: cars-only-v5-auto"
-)
-
-with st.expander("Verify the exact car names available in the dataset"):
-    st.caption("These are the exact Car_Name values retained from car_data.csv. No other names are added.")
-    st.write(", ".join(sorted(df["Car_Name"].unique(), key=str.casefold)))
-
-st.write("")
-
-
-# =========================================================
 # INPUTS AND VEHICLE SHOWCASE
 # =========================================================
 left, right = st.columns([1.12, 0.88], gap="large")
@@ -360,6 +327,41 @@ with right:
             <div class="result-note">Your estimate updates automatically whenever you change a vehicle detail.</div>
         </div>
         """, unsafe_allow_html=True)
+
+
+
+
+# =========================================================
+# MODEL SNAPSHOT
+# =========================================================
+m1, m2, m3 = st.columns(3)
+with m1:
+    st.markdown(
+        f'<div class="metric-card"><div class="metric-label">Car records used</div><div class="metric-value">{len(df):,} records</div></div>',
+        unsafe_allow_html=True
+    )
+with m2:
+    st.markdown(
+        '<div class="metric-card"><div class="metric-label">Prediction algorithm</div><div class="metric-value">Linear Regression</div></div>',
+        unsafe_allow_html=True
+    )
+with m3:
+    r2_text = f"{model_metrics['r2']:.1%}" if pd.notna(model_metrics["r2"]) else "Unavailable"
+    st.markdown(
+        f'<div class="metric-card"><div class="metric-label">Hold-out R² score</div><div class="metric-value">{r2_text}</div></div>',
+        unsafe_allow_html=True
+    )
+
+st.caption(
+    f"Dataset source: car_data.csv · {df['Car_Name'].nunique()} approved car models · "
+    "Build: cars-only-v5-auto"
+)
+
+with st.expander("Verify the exact car names available in the dataset"):
+    st.caption("These are the exact Car_Name values retained from car_data.csv. No other names are added.")
+    st.write(", ".join(sorted(df["Car_Name"].unique(), key=str.casefold)))
+
+st.write("")
 
 
 # =========================================================
