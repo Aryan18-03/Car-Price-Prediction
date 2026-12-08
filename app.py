@@ -175,16 +175,29 @@ def train_model():
         (data["Year"] > 0)
     ].copy()
 
-    # This dataset mixes cars and motorcycles. Use car names present in
-    # dealer records, plus the car-only individual entries in this dataset.
-    # Never add names that are not present in the source CSV.
-    dealer_car_names = set(
-        data.loc[data["Selling_type"].str.lower() == "dealer", "Car_Name"].unique()
-    )
-    individual_car_names = {"800", "camry"}
-    dataset_car_names = set(data["Car_Name"].unique())
-    allowed_car_names = (dealer_car_names | individual_car_names) & dataset_car_names
+    # Explicit car-only allowlist for this mixed car/motorcycle CSV.
+    # Every option is an exact Car_Name value present in the source dataset.
+    # Motorcycle names are deliberately excluded.
+    CAR_NAME_ALLOWLIST = {
+        "ritz", "sx4", "ciaz", "wagon r", "swift", "vitara brezza",
+        "s cross", "alto 800", "ertiga", "dzire", "alto k10", "ignis",
+        "baleno", "omni", "800", "fortuner", "innova", "corolla altis",
+        "etios cross", "etios g", "etios liva", "corolla", "etios gd",
+        "land cruiser", "camry", "i20", "grand i10", "i10", "eon",
+        "xcent", "elantra", "creta", "verna", "city", "brio", "amaze",
+        "jazz"
+    }
+    dataset_car_names = {
+        str(name).strip() for name in data["Car_Name"].dropna().unique()
+    }
+    allowed_car_names = {
+        name for name in dataset_car_names
+        if name.casefold() in CAR_NAME_ALLOWLIST
+    }
     data = data[data["Car_Name"].isin(allowed_car_names)].copy()
+
+    if not allowed_car_names:
+        raise ValueError("No approved car names were found in car_data.csv.")
 
     if len(data) < 20:
         raise ValueError("Not enough valid car records are available to train the model.")
@@ -291,7 +304,7 @@ with left:
         with st.form("vehicle_estimator"):
             # Dropdown options are derived only from eligible car names in car_data.csv.
             vehicle_names = sorted(df["Car_Name"].unique(), key=str.casefold)
-            vehicle_name = st.selectbox("Car make / model", vehicle_names)
+            vehicle_name = st.selectbox("Car make / model", vehicle_names, key="car_model_dropdown_v2")
 
             col1, col2 = st.columns(2)
             with col1:
