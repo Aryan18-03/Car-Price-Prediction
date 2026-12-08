@@ -298,21 +298,26 @@ st.caption("Estimate updates automatically when you change a selection. Actual r
 # =========================================================
 # MODEL SNAPSHOT
 # =========================================================
-m1, m2, m3 = st.columns(3)
+m1, m2, m3, m4 = st.columns(4,gap="medium")
 with m1:
+    r2_text = f"{model_metrics['r2']:.2f}" if pd.notna(model_metrics["r2"]) else "N/A"
     st.markdown(
-        f'<div class="metric-card"><div class="metric-label">Car records used</div><div class="metric-value">{len(df):,} records</div></div>',
+        f'<div class="metric-card"><div class="metric-label">📈 R² Score</div><div class="metric-value">{r2_text}</div><div class="small-note">Hold-out model score</div></div>',
         unsafe_allow_html=True
     )
 with m2:
     st.markdown(
-        '<div class="metric-card"><div class="metric-label">Prediction algorithm</div><div class="metric-value">Linear Regression</div></div>',
+        f'<div class="metric-card"><div class="metric-label">▤ Dataset</div><div class="metric-value">{df["Car_Name"].nunique()} Cars</div><div class="small-note">Approved car models</div></div>',
         unsafe_allow_html=True
     )
 with m3:
-    r2_text = f"{model_metrics['r2']:.1%}" if pd.notna(model_metrics["r2"]) else "Unavailable"
     st.markdown(
-        f'<div class="metric-card"><div class="metric-label">Hold-out R² score</div><div class="metric-value">{r2_text}</div></div>',
+        '<div class="metric-card"><div class="metric-label">✥ Algorithm</div><div class="metric-value">Linear Regression</div><div class="small-note">Machine learning model</div></div>',
+        unsafe_allow_html=True
+    )
+with m4:
+    st.markdown(
+        '<div class="metric-card"><div class="metric-label">⚡ Powered by</div><div class="metric-value">Streamlit</div><div class="small-note">Interactive web app</div></div>',
         unsafe_allow_html=True
     )
 
