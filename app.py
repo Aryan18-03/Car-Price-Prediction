@@ -30,11 +30,34 @@ st.markdown("""
 .stApp{background:#050607;color:#fff;font-family:Inter,sans-serif}
 .stApp:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.42) 54%,rgba(0,0,0,.72)),linear-gradient(0deg,rgba(0,0,0,.88),rgba(0,0,0,.12) 70%),url('https://images.unsplash.com/photo-1692632061047-83b215e63d0d?auto=format&fit=crop&w=2400&q=85');background-size:cover;background-position:center 28%;background-attachment:fixed;opacity:.62}
 .block-container{position:relative;z-index:1;max-width:1600px;padding:.08rem .9rem .08rem}
-/* Tighten Streamlit's default vertical gaps so the complete desktop dashboard fits in one view. */
-div[data-testid='stMainBlockContainer']{padding-top:.15rem!important;padding-bottom:.1rem!important}
-.stVerticalBlock{gap:.32rem!important}
+/* Compact, predictable spacing without browser zoom. */
+.block-container{position:relative;z-index:1;max-width:1540px;padding:.35rem 1.15rem .45rem}
+div[data-testid='stMainBlockContainer']{padding-top:.2rem!important;padding-bottom:.25rem!important}
+.stVerticalBlock{gap:.42rem!important}
 .stElementContainer{margin-bottom:0!important}
-@media(min-width:1000px) and (min-height:650px){.block-container{zoom:.78!important;max-width:1750px!important;padding:0 .8rem!important}.stVerticalBlock{gap:.22rem!important}.topbar{padding:3px 12px;margin-bottom:3px}.hero{min-height:105px;padding:9px 20px;margin-bottom:2px}.hero-kicker{padding:3px 8px;margin-bottom:4px}.hero-copy{margin-top:2px}.hero-tag{margin-top:5px;padding:6px 10px}.panel{padding:4px 10px;margin:1px 0}.result-panel{padding:5px 10px;gap:10px;margin-top:1px}.car-art{height:92px!important}.metric-card{min-height:45px;padding:4px 8px}.footer{padding-top:0}}\n@media(min-width:1000px) and (max-height:649px){.block-container{zoom:.68!important;max-width:1850px!important;padding:0 .6rem!important}.stVerticalBlock{gap:.12rem!important}.topbar{padding:2px 10px;margin-bottom:2px}.hero{min-height:88px;padding:7px 16px;margin-bottom:1px}.hero-copy{display:none}.panel{padding:3px 8px;margin:0}.result-panel{padding:4px 8px;gap:8px}.car-art{height:72px!important}.metric-card{min-height:40px;padding:3px 7px}.footer{padding:0}}
+@media(min-width:1000px){
+  .block-container{max-width:1540px!important;padding:.25rem 1.1rem .35rem!important}
+  .stVerticalBlock{gap:.32rem!important}
+  .topbar{padding:5px 14px;margin-bottom:4px}
+  .hero{min-height:118px;padding:11px 22px;margin-bottom:3px}
+  .hero-kicker{padding:4px 9px;margin-bottom:5px}
+  .hero-copy{margin-top:3px}
+  .hero-tag{margin-top:6px;padding:7px 11px}
+  .panel{padding:6px 12px;margin:2px 0}
+  .result-panel{padding:8px 13px;gap:13px;margin-top:2px}
+  .car-art{height:104px!important}
+  .metric-card{min-height:54px;padding:6px 10px}
+  .footer{padding-top:1px}
+}
+@media(min-width:1000px) and (max-height:720px){
+  .hero{min-height:98px;padding:8px 18px}
+  .hero-copy{display:none}
+  .panel{padding:4px 10px;margin:1px 0}
+  .result-panel{padding:5px 10px;gap:9px}
+  .car-art{height:82px!important}
+  .metric-card{min-height:45px;padding:4px 8px}
+  .stVerticalBlock{gap:.22rem!important}
+}
 h1,h2,h3,p,label,span,div{font-family:Inter,sans-serif}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:4px 13px;border:1px solid rgba(245,184,46,.38);border-radius:0 0 15px 15px;background:rgba(0,0,0,.78);backdrop-filter:blur(12px);margin-bottom:5px}
 .brandmark{font-size:1.05rem;font-weight:900;letter-spacing:.04em;color:#fff}.brandmark span{color:var(--gold)}
@@ -62,7 +85,7 @@ div[data-testid="stExpander"] summary{color:#ffe08a!important;font-weight:800}
 .result-panel{display:grid;grid-template-columns:1fr 1.2fr 1fr;align-items:center;gap:14px;border:1px solid #e8a91b;border-radius:15px;background:linear-gradient(110deg,rgba(3,4,5,.96),rgba(18,17,14,.94),rgba(3,4,5,.96));box-shadow:0 0 24px rgba(245,184,46,.18);padding:7px 12px;margin-top:3px}
 .car-art{display:block;width:100%;height:112px;min-width:0;object-fit:contain;object-position:center;background:#08090b;border-radius:9px;border:1px solid rgba(245,184,46,.22);padding:2px}
 .result-label{display:inline-block;color:#17130a;background:linear-gradient(110deg,#ffe08a,#e7a91d);padding:8px 13px;border-radius:7px;font-size:.72rem;font-weight:900}
-.result-value{font-family:'Barlow Condensed',sans-serif;color:#ffc52e;font-size:clamp(1.8rem,2.8vw,2.5rem);font-weight:900;line-height:1.05;margin-top:5px}
+.result-value{font-family:'Barlow Condensed',sans-serif;color:#ffc52e;font-size:clamp(1.8rem,2.8vw,2.5rem);font-weight:900;line-height:1.05;margin-top:5px;overflow-wrap:anywhere}
 .result-value span{color:#fff}
 .result-note{color:#ddd8ca;font-size:.78rem;margin-top:6px}
 .vehicle-summary{border-left:1px solid rgba(245,184,46,.55);padding-left:14px;color:#f3eee1;font-size:.7rem;line-height:1.45}
@@ -84,12 +107,13 @@ a{color:#f5c451!important}
 # =========================================================
 # DATA CLEANING AND MODEL TRAINING
 # =========================================================
-NUMERIC_FEATURES = ["Year", "Present_Price", "Driven_kms", "Owner", "Car_Age"]
-CATEGORICAL_FEATURES = ["Car_Name", "Fuel_Type", "Selling_type", "Transmission"]
+NUMERIC_FEATURES = ["Year", "Owner", "Car_Age"]
+CATEGORICAL_FEATURES = ["Car_Name", "Fuel_Type", "Transmission"]
 TARGET = "Selling_Price"
 REFERENCE_YEAR = 2018
 
 
+@st.cache_resource(show_spinner="Preparing the car price model...")
 def train_model():
     data = pd.read_csv("car_data.csv")
     required = [
@@ -251,21 +275,12 @@ with c4:
 with c5:
     owner=st.selectbox("♟ Previous Owners",owner_options,format_func=lambda value:str(value+1),key="owner_v5")
 
-# Keep the three supporting model features at sensible dataset defaults.
-# The five visible controls remain the complete one-screen input experience.
-present_price=float(df["Present_Price"].median())
-driven_kms=int(df["Driven_kms"].median())
-selling_type=str(df["Selling_type"].mode().iloc[0])
-
 input_row=pd.DataFrame([{
     "Year":year,
-    "Present_Price":present_price,
-    "Driven_kms":driven_kms,
     "Owner":owner,
     "Car_Age":REFERENCE_YEAR-year,
     "Car_Name":vehicle_name,
     "Fuel_Type":fuel_type,
-    "Selling_type":selling_type,
     "Transmission":transmission
 }])
 prediction=max(0.0,float(model.predict(input_row)[0]))
@@ -279,7 +294,7 @@ st.markdown(f"""
   <div>
     <div class="result-label">✦ &nbsp; Predicted Estimated Price</div>
     <div class="result-value">₹ {prediction:,.2f} <span>Lakhs</span></div>
-    <div class="result-note">(Approximate resale value · model estimate)</div>
+    <div class="result-note">(Approximate resale value · based on your five selections)</div>
   </div>
   <div class="vehicle-summary">
     <div style="color:#ffd15a;font-size:1rem;font-weight:900;margin-bottom:5px;">◉ &nbsp; Selected Vehicle</div>
@@ -299,9 +314,9 @@ st.markdown("<div class=\"footer\">Live estimate · Actual resale value depends 
 # =========================================================
 m1, m2, m3, m4 = st.columns(4,gap="medium")
 with m1:
-    r2_text = f"{model_metrics['r2']:.2f}" if pd.notna(model_metrics["r2"]) else "N/A"
+    r2_text = f"{model_metrics['r2'] * 100:.1f}%" if pd.notna(model_metrics["r2"]) else "N/A"
     st.markdown(
-        f'<div class="metric-card"><div class="metric-label">📈 R² Score</div><div class="metric-value">{r2_text}</div><div class="small-note">Hold-out model score</div></div>',
+        f'<div class="metric-card"><div class="metric-label">📈 R² Score</div><div class="metric-value">{r2_text}</div><div class="small-note">Test-set R² score</div></div>',
         unsafe_allow_html=True
     )
 with m2:
