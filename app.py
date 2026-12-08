@@ -278,48 +278,116 @@ VEHICLE_SEARCH_NAMES = {
 
 @st.cache_data(ttl=86400, show_spinner=False)
 def find_vehicle_photo(model_name):
+    # Try the full model first, then a manufacturer-level reference.
     search_name = VEHICLE_SEARCH_NAMES.get(model_name.lower(), model_name.title())
-    try:
-        response = requests.get(
-            "https://en.wikipedia.org/w/api.php",
-            params={
-                "action": "query",
-                "generator": "search",
-                "gsrsearch": search_name,
-                "gsrlimit": 6,
-                "prop": "pageimages|info",
-                "piprop": "thumbnail",
-                "pithumbsize": 1100,
-                "inprop": "url",
-                "format": "json"
-            },
-            headers={"User-Agent": "AutoValueCarPricePredictor/1.0 (vehicle image preview)"},
-            timeout=7
-        )
-        response.raise_for_status()
-        pages = response.json().get("query", {}).get("pages", {})
-        search_tokens = set(search_name.lower().replace("-", " ").split())
-        best_match = None
-        best_score = 0
 
-        for page in pages.values():
-            title = page.get("title", "")
-            title_tokens = set(title.lower().replace("-", " ").split())
-            score = len(search_tokens & title_tokens) / max(len(search_tokens), 1)
-            thumbnail = page.get("thumbnail", {}).get("source")
-            if thumbnail and score > best_score:
-                best_match = {
-                    "image": thumbnail,
-                    "title": title,
-                    "url": page.get("fullurl")
-                }
-                best_score = score
+    manufacturer_map = {
+        "ritz": "Maruti Suzuki", "sx4": "Maruti Suzuki", "ciaz": "Maruti Suzuki",
+        "wagon r": "Maruti Suzuki", "swift": "Maruti Suzuki", "vitara brezza": "Maruti Suzuki",
+        "s cross": "Maruti Suzuki", "alto 800": "Maruti Suzuki", "alto k10": "Maruti Suzuki",
+        "ignis": "Maruti Suzuki", "ertiga": "Maruti Suzuki", "dzire": "Maruti Suzuki",
+        "fortuner": "Toyota", "innova": "Toyota", "corolla altis": "Toyota",
+        "etios cross": "Toyota", "etios g": "Toyota", "etios liva": "Toyota",
+        "corolla": "Toyota", "camry": "Toyota", "land cruiser": "Toyota",
+        "i20": "Hyundai", "grand i10": "Hyundai", "i10": "Hyundai",
+        "eon": "Hyundai", "xcent": "Hyundai", "elantra": "Hyundai",
+        "creta": "Hyundai", "verna": "Hyundai",
+        "city": "Honda", "brio": "Honda", "amaze": "Honda", "jazz": "Honda",
+        "swift dzire": "Maruti Suzuki", "baleno": "Maruti Suzuki",
+        "kwid": "Renault", "duster": "Renault", "polo": "Volkswagen",
+        "vento": "Volkswagen", "ameo": "Volkswagen", "rapid": "Skoda",
+        "superb": "Skoda", "figo": "Ford", "ecosport": "Ford",
+        "endeavour": "Ford", "indica": "Tata", "indigo": "Tata",
+        "bolt": "Tata", "zest": "Tata", "nano": "Tata",
+        "manza": "Tata", "safari": "Tata", "hexa": "Tata",
+        "scorpio": "Mahindra", "xuv500": "Mahindra", "bolero": "Mahindra",
+        "thar": "Mahindra", "quanto": "Mahindra", "kuv100": "Mahindra",
+        "tuv300": "Mahindra", "xylo": "Mahindra", "verito": "Mahindra",
+        "micra": "Nissan", "sunny": "Nissan", "terrano": "Nissan",
+        "punto": "Fiat", "linea": "Fiat", "audi": "Audi", "bmw": "BMW",
+        "mercedes": "Mercedes-Benz", "jaguar": "Jaguar", "land rover": "Land Rover"
+    }
+    manufacturer = manufacturer_map.get(model_name.lower())
 
-        # Do not show a loosely related result just to fill the image area.
-        if best_score >= 0.50:
-            return best_match
-    except (requests.RequestException, ValueError, TypeError, KeyError):
-        return None
+    queries = [
+        (search_name, "model"),
+        (f"{search_name} car", "model"),
+    ]
+    if manufacturer:
+        queries.append((f"{manufacturer} car", "manufacturer"))
+
+    headers = {"User-Agent": "AutoValueCarPricePredictor/1.0 (vehicle image preview)"}
+    for query, match_level in queries:
+        try:
+            search_response = requests.get(
+                "https://commons.wikimedia.org/w/api.php",
+                params={
+                    "action": "query",
+                    "list": "search",
+                    "srsearch": query,
+                    "srnamespace": 6,
+                    "srlimit": 15,
+                    "format": "json"
+                },
+                headers=headers,
+                timeout=8
+            )
+            search_response.raise_for_status()
+            results = search_response.json().get("query", {}).get("search", [])
+            if not results:
+                continue
+
+            titles = [item.get("title") for item in results if item.get("title")]
+            image_response = requests.get(
+                "https://commons.wikimedia.org/w/api.php",
+                params={
+                    "action": "query",
+                    "titles": "|".join(titles[:15]),
+                    "prop": "imageinfo",
+                    "iiprop": "url|extmetadata",
+                    "iiurlwidth": 1100,
+                    "format": "json"
+                },
+                headers=headers,
+                timeout=8
+            )
+            image_response.raise_for_status()
+            pages = image_response.json().get("query", {}).get("pages", {})
+
+            model_tokens = {
+                token for token in model_name.lower().replace("-", " ").split()
+                if len(token) > 1 and token not in {"car", "toyota", "hyundai", "maruti", "suzuki"}
+            }
+            candidates = []
+            for page in pages.values():
+                info = (page.get("imageinfo") or [{}])[0]
+                image_url = info.get("thumburl") or info.get("url")
+                title = page.get("title", "").lower().replace("_", " ").replace("-", " ")
+                if not image_url:
+                    continue
+
+                title_tokens = set(title.split())
+                overlap = len(model_tokens & title_tokens) / max(len(model_tokens), 1)
+                # Exact-model searches require a meaningful title match.
+                if match_level == "model" and overlap < 0.30:
+                    continue
+
+                metadata = info.get("extmetadata", {})
+                candidates.append({
+                    "image": image_url,
+                    "title": page.get("title", "Vehicle photo"),
+                    "url": "https://commons.wikimedia.org/wiki/" + requests.utils.quote(page.get("title", "").replace(" ", "_")),
+                    "license": metadata.get("LicenseShortName", {}).get("value", ""),
+                    "artist": metadata.get("Artist", {}).get("value", ""),
+                    "match_level": match_level
+                })
+
+            if candidates:
+                # Model matches are preferred; manufacturer images are clearly labelled.
+                return candidates[0]
+        except (requests.RequestException, ValueError, TypeError, KeyError):
+            continue
+
     return None
 
 
@@ -425,8 +493,11 @@ with right:
         )
         if photo:
             st.image(photo["image"], use_container_width=True)
+            if photo.get("match_level") == "manufacturer":
+                st.caption("Manufacturer-level reference image — an exact model photo was not available.")
             if photo.get("url"):
-                st.markdown(f'<div class="small-note">Image reference: <a href="{photo["url"]}" target="_blank" rel="noopener noreferrer">{photo["title"]}</a> · Wikimedia / Wikipedia</div>', unsafe_allow_html=True)
+                credit = photo.get("license") or "See source page for license"
+                st.markdown(f'<div class="small-note">Photo: <a href="{photo["url"]}" target="_blank" rel="noopener noreferrer">{photo["title"]}</a> · {credit}</div>', unsafe_allow_html=True)
         else:
             st.markdown(
                 '<div style="height:205px;border:1px dashed rgba(148,163,184,.25);border-radius:14px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#111c30,#17243b);font-size:4rem;">🚘</div>',
