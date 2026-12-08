@@ -32,17 +32,15 @@ st.markdown("""
 #MainMenu,header,[data-testid="stToolbar"],[data-testid="stDecoration"],[data-testid="stStatusWidget"],[data-testid="stAppDeployButton"],[data-testid="stHeaderActionElements"]{display:none!important;visibility:hidden!important;height:0!important;min-height:0!important}
 
 .stApp:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.42) 54%,rgba(0,0,0,.72)),linear-gradient(0deg,rgba(0,0,0,.88),rgba(0,0,0,.12) 70%),url('https://images.unsplash.com/photo-1692632061047-83b215e63d0d?auto=format&fit=crop&w=2400&q=85');background-size:cover;background-position:center 28%;background-attachment:fixed;opacity:.62}
-.block-container{position:relative;z-index:1;max-width:1600px;padding:.08rem .9rem .08rem}
 /* Compact, predictable spacing without browser zoom. */
-.block-container{position:relative;z-index:1;max-width:1540px;padding:.35rem 1.15rem .45rem}
+.block-container{position:relative;z-index:1;max-width:1540px;padding:.18rem 1.15rem .45rem}
 div[data-testid='stMainBlockContainer']{padding-top:.2rem!important;padding-bottom:.25rem!important}
 .stVerticalBlock{gap:.58rem!important}
 .stElementContainer{margin-bottom:0!important}
 @media(min-width:1000px){
   .block-container{max-width:1540px!important;padding:.25rem 1.1rem .35rem!important}
   .stVerticalBlock{gap:.48rem!important}
-  .topbar{padding:5px 14px;margin-bottom:4px}
-  .hero{min-height:150px;padding:11px 22px;margin-bottom:3px}
+  .hero{min-height:170px;padding:12px 24px;margin:0 0 7px}
   .hero-kicker{padding:4px 9px;margin-bottom:5px}
   .hero-copy{margin-top:3px}
   .hero-tag{margin-top:6px;padding:7px 11px}
@@ -53,7 +51,7 @@ div[data-testid='stMainBlockContainer']{padding-top:.2rem!important;padding-bott
   .footer{padding-top:1px}
 }
 @media(min-width:1000px) and (max-height:720px){
-  .hero{min-height:125px;padding:8px 18px}
+  .hero{min-height:145px;padding:9px 20px}
   .hero-copy{display:none}
   .panel{padding:6px 11px 8px;margin:2px 0 11px!important}
   .result-panel{padding:5px 10px;gap:9px}
@@ -62,10 +60,7 @@ div[data-testid='stMainBlockContainer']{padding-top:.2rem!important;padding-bott
   .stVerticalBlock{gap:.38rem!important}
 }
 h1,h2,h3,p,label,span,div{font-family:Inter,sans-serif}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:4px 13px;border:1px solid rgba(245,184,46,.38);border-radius:0 0 15px 15px;background:rgba(0,0,0,.78);backdrop-filter:blur(12px);margin-bottom:5px}
-.brandmark{font-size:1.05rem;font-weight:900;letter-spacing:.04em;color:#fff}.brandmark span{color:var(--gold)}
-.top-pill{border:1px solid rgba(245,184,46,.55);border-radius:30px;padding:4px 11px;color:#fff3d0;font-size:.8rem;font-weight:800;background:rgba(0,0,0,.5)}
-.hero{position:relative;min-height:165px;display:flex;align-items:center;overflow:hidden;padding:12px 23px;margin-bottom:4px;border:0;border-radius:12px;background:linear-gradient(90deg,rgba(0,0,0,.84) 0%,rgba(0,0,0,.52) 39%,rgba(0,0,0,.02) 100%),url('https://images.unsplash.com/photo-1692632061047-83b215e63d0d?auto=format&fit=crop&w=2400&q=90');background-size:cover;background-position:center 68%;background-repeat:no-repeat;box-shadow:0 22px 55px rgba(0,0,0,.45)}
+.hero{position:relative;min-height:165px;display:flex;align-items:center;overflow:hidden;padding:12px 23px;margin-bottom:4px;border:0;border-radius:12px;background:linear-gradient(90deg,rgba(0,0,0,.84) 0%,rgba(0,0,0,.52) 39%,rgba(0,0,0,.02) 100%),url('https://images.unsplash.com/photo-1692632061047-83b215e63d0d?auto=format&fit=crop&w=2400&q=90');background-size:cover;background-position:center 64%;background-repeat:no-repeat;box-shadow:0 22px 55px rgba(0,0,0,.45)}
 .hero:after{content:"";position:absolute;inset:10px;border:1px solid rgba(245,184,46,.26);border-radius:8px;pointer-events:none}
 .hero-content{position:relative;z-index:2;max-width:610px}
 .hero-kicker{display:inline-block;color:#fff;background:linear-gradient(110deg,#f5b82e,#b87913);padding:5px 10px;font-size:.65rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px;border-radius:3px}
@@ -117,7 +112,7 @@ div[data-testid="stMetric"] [data-testid="stMetricValue"]{color:#ffe08a!importan
 .footer{color:#b29a60;font-size:.56rem;text-align:center;padding-top:2px;letter-spacing:.06em}
 a{color:#f5c451!important}
 @media(max-width:999px){.block-container{padding:.5rem}.hero{min-height:210px;background-position:68% 62%}.result-panel{grid-template-columns:1fr}.vehicle-summary{border-left:0;border-top:1px solid rgba(245,184,46,.45);padding:10px 0 0}.car-art{height:190px!important}}
-@media(max-width:600px){.hero{padding:20px 16px;min-height:230px}.hero-title{font-size:2.8rem}.topbar{padding:8px;flex-wrap:wrap}.panel{padding:10px}.metric-card{margin-bottom:6px}}
+@media(max-width:600px){.hero{padding:20px 16px;min-height:230px}.hero-title{font-size:2.8rem}.panel{padding:10px}.metric-card{margin-bottom:6px}}
 @media(min-width:1000px) and (max-width:1180px){
   div[data-testid="stHorizontalBlock"]:has(div[data-testid="stSelectbox"]){flex-wrap:wrap!important}
   div[data-testid="stHorizontalBlock"]:has(div[data-testid="stSelectbox"])>div{flex:1 1 30%!important;min-width:190px!important}
@@ -256,11 +251,6 @@ except Exception as error:
 # HERO
 # =========================================================
 st.markdown("""
-<div class="topbar">
-  <div class="brandmark">✦ Code<span>Alpha</span> Internship</div>
-  <div class="top-pill">🏆 TASK 2</div>
-  <div class="top-pill">▥ CAR PRICE PREDICTION</div>
-</div>
 <div class="hero">
   <div class="hero-content">
     <div class="hero-kicker">CodeAlpha Internship · Task 2</div>
