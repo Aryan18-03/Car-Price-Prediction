@@ -30,11 +30,11 @@ st.markdown("""
 .stApp{background:radial-gradient(ellipse at 85% 0%,rgba(255,107,34,.12),transparent 30%),linear-gradient(180deg,#0b0c0e,#111315 58%,#0b0c0e);color:var(--white);font-family:Inter,sans-serif}
 .block-container{max-width:1320px;padding:1.7rem 2rem 3rem}
 h1,h2,h3,p,label,span,div{font-family:Inter,sans-serif}
-.hero{position:relative;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:28px;overflow:hidden;padding:38px 42px;margin-bottom:25px;border:1px solid rgba(255,107,34,.38);border-radius:9px;background:radial-gradient(ellipse at 82% 55%,rgba(255,107,34,.17),transparent 38%),linear-gradient(110deg,#191b1d 0%,#101214 65%,#17191b 100%);box-shadow:0 24px 65px rgba(0,0,0,.4)}
-.hero:after{content:"";position:absolute;width:430px;height:430px;right:-130px;top:-210px;border-radius:50%;border:1px solid rgba(255,107,34,.14);box-shadow:0 0 0 24px rgba(255,107,34,.025),0 0 0 52px rgba(255,107,34,.02);pointer-events:none}
-.hero-content{position:relative;z-index:2}
-.hero-visual{position:relative;z-index:1;min-height:250px;display:flex;align-items:center;justify-content:center}
-.hero-visual svg{width:100%;max-width:570px;height:auto;filter:drop-shadow(0 18px 18px rgba(0,0,0,.55))}
+.hero{position:relative;display:block;min-height:430px;overflow:hidden;padding:55px 48px;margin-bottom:25px;border:1px solid rgba(255,190,80,.48);border-radius:10px;background-image:linear-gradient(90deg,rgba(5,7,10,.97) 0%,rgba(5,7,10,.88) 38%,rgba(5,7,10,.25) 75%,rgba(5,7,10,.18) 100%),linear-gradient(0deg,rgba(5,7,10,.62),transparent 45%),url('https://images.unsplash.com/photo-1692632061047-83b215e63d0d?auto=format&fit=crop&w=2400&q=85');background-size:cover;background-position:center 56%;box-shadow:0 24px 65px rgba(0,0,0,.5)}
+.hero:after{content:"";position:absolute;inset:12px;border:1px solid rgba(255,190,80,.15);border-radius:6px;pointer-events:none}
+.hero-content{position:relative;z-index:2;max-width:660px}
+.hero-visual{display:none}
+.hero-visual svg{display:none}
 .hero-kicker{display:inline-block;color:#fff;background:var(--accent);padding:6px 11px;font-size:.68rem;font-weight:900;letter-spacing:.17em;text-transform:uppercase;margin-bottom:15px;border-radius:2px}
 .hero-title{color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:clamp(2.8rem,5.2vw,4.6rem);line-height:.91;font-weight:900;letter-spacing:-.025em;text-transform:uppercase;margin:0}
 .hero-title span{color:var(--accent)}
@@ -64,8 +64,8 @@ div[data-testid="stNumberInput"] button{color:#ff9a3c!important}
 .footer{color:#777d83;font-size:.75rem;text-align:center;padding-top:30px;letter-spacing:.04em}
 div[data-testid="stImage"] img{border-radius:6px;border:1px solid rgba(255,255,255,.14)}
 a{color:#ff9a3c!important}
-@media(max-width:850px){.hero{grid-template-columns:1fr;padding:30px 25px;gap:8px}.hero-visual{min-height:170px}.hero-visual svg{max-width:440px}} 
-@media(max-width:760px){.block-container{padding:1rem 1rem 2rem}.hero{padding:27px 22px;border-radius:6px}.hero-title{font-size:3rem}.hero-visual{min-height:145px}.hero-statline{gap:10px}}
+@media(max-width:850px){.hero{min-height:390px;padding:34px 27px;background-position:60% center;background-image:linear-gradient(90deg,rgba(5,7,10,.96) 0%,rgba(5,7,10,.78) 58%,rgba(5,7,10,.38) 100%),linear-gradient(0deg,rgba(5,7,10,.6),transparent 45%),url('https://images.unsplash.com/photo-1692632061047-83b215e63d0d?auto=format&fit=crop&w=1800&q=80')}} 
+@media(max-width:760px){.block-container{padding:1rem 1rem 2rem}.hero{min-height:370px;padding:27px 22px;border-radius:6px;background-position:58% center}.hero-title{font-size:3rem}.hero-statline{gap:10px}}
 </style>
 """, unsafe_allow_html=True)
 
@@ -205,28 +205,7 @@ st.markdown("""
         <div class="hero-tag">⚡ &nbsp; POWERED BY LINEAR REGRESSION</div>
         <div class="hero-statline"><span><b>01</b> Machine learning</span><span><b>02</b> Live estimate</span><span><b>03</b> Streamlit app</span></div>
     </div>
-    <div class="hero-visual" aria-label="Sports car with rising analytics chart">
-      <svg viewBox="0 0 620 300" role="img" aria-label="Orange sports car and upward price chart">
-        <defs>
-          <linearGradient id="heroCar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb16f"/><stop offset=".48" stop-color="#ff762c"/><stop offset="1" stop-color="#b9360d"/></linearGradient>
-          <linearGradient id="heroGlass" x1="0" x2="1"><stop offset="0" stop-color="#171c21"/><stop offset="1" stop-color="#59636b"/></linearGradient>
-          <linearGradient id="chartGlow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff762c" stop-opacity=".34"/><stop offset="1" stop-color="#ff762c" stop-opacity="0"/></linearGradient>
-        </defs>
-        <g opacity=".34" stroke="#77818a" stroke-width="1"><path d="M45 55H575M45 105H575M45 155H575M45 205H575"/></g>
-        <path d="M70 195 L160 165 L240 178 L330 112 L405 126 L520 48 L520 215 L70 215Z" fill="url(#chartGlow)"/>
-        <path d="M70 195 L160 165 L240 178 L330 112 L405 126 L520 48" fill="none" stroke="#ff8a45" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 8"/>
-        <g fill="#ff9a56"><circle cx="160" cy="165" r="5"/><circle cx="330" cy="112" r="5"/><circle cx="520" cy="48" r="7"/></g>
-        <path d="M90 218 L126 181 Q143 166 183 160 L250 149 L300 111 Q315 100 341 101 L414 108 Q437 111 452 132 L488 171 L532 184 Q550 190 552 209 L550 232 L77 232 L78 219Z" fill="url(#heroCar)" stroke="#ffc08f" stroke-width="3"/>
-        <path d="M267 145 L310 112 Q320 107 339 108 L365 110 L365 151Z" fill="url(#heroGlass)" stroke="#ffbf91" stroke-width="3"/>
-        <path d="M377 111 L411 114 Q428 117 440 136 L451 151 L377 151Z" fill="url(#heroGlass)" stroke="#ffbf91" stroke-width="3"/>
-        <path d="M371 110L371 176" stroke="#ffc08f" stroke-width="3" opacity=".8"/>
-        <path d="M96 193L128 193" stroke="#fff0df" stroke-width="7" stroke-linecap="round"/>
-        <path d="M506 190L537 199L537 211L504 211Z" fill="#ffd1bd"/>
-        <path d="M78 222H552" stroke="#ffb27e" stroke-width="2" opacity=".65"/>
-        <circle cx="183" cy="231" r="34" fill="#090b0d" stroke="#9ca3a8" stroke-width="7"/><circle cx="183" cy="231" r="13" fill="#d1d5d8"/>
-        <circle cx="445" cy="231" r="34" fill="#090b0d" stroke="#9ca3a8" stroke-width="7"/><circle cx="445" cy="231" r="13" fill="#d1d5d8"/>
-      </svg>
-    </div>
+
 </div>
 """, unsafe_allow_html=True)
 
