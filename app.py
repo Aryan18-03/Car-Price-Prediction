@@ -42,8 +42,6 @@ div[data-testid="stVerticalBlockBorderWrapper"]{border-color:var(--stroke)!impor
 div[data-testid="stNumberInput"] label,div[data-testid="stSelectbox"] label{color:#d4d5d6!important;font-size:.81rem!important;font-weight:700!important}
 div[data-testid="stNumberInput"] input,div[data-testid="stSelectbox"] div[data-baseweb="select"]>div{background:#101214!important;color:#f5f5f2!important;border-color:rgba(255,255,255,.17)!important;border-radius:5px!important}
 div[data-testid="stNumberInput"] button{color:#ff9a3c!important}
-div[data-testid="stFormSubmitButton"]>button{width:100%;min-height:3.2rem;border:0;border-radius:4px;color:#111!important;font-weight:900;font-size:.94rem;letter-spacing:.06em;text-transform:uppercase;background:linear-gradient(100deg,#ff6b22,#ff9a3c);box-shadow:0 9px 26px rgba(255,107,34,.2);transition:transform .18s ease,filter .18s ease}
-div[data-testid="stFormSubmitButton"]>button:hover{color:#111!important;transform:translateY(-2px);filter:brightness(1.08);border:0}
 .metric-card{border:1px solid var(--stroke);border-left:3px solid var(--accent);border-radius:5px;background:rgba(23,25,27,.9);padding:17px 19px;min-height:92px}
 .metric-label{color:#a3a7ad;font-size:.69rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
 .metric-value{color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:1.55rem;font-weight:800;letter-spacing:.025em;margin-top:7px}
@@ -220,7 +218,7 @@ with m3:
 
 st.caption(
     f"Dataset source: car_data.csv · {df['Car_Name'].nunique()} approved car models · "
-    "Build: cars-only-v4"
+    "Build: cars-only-v5-auto"
 )
 
 with st.expander("Verify the exact car names available in the dataset"):
@@ -237,10 +235,10 @@ left, right = st.columns([1.12, 0.88], gap="large")
 
 with left:
     st.markdown('<div class="section-title">Build your car profile</div>', unsafe_allow_html=True)
-    st.markdown('<div class="section-subtitle">Choose the vehicle and enter its details for an estimated resale value.</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-subtitle">Update any field below — the resale estimate refreshes automatically.</div>', unsafe_allow_html=True)
 
     with st.container(border=True):
-        with st.form("vehicle_estimator"):
+        if True:  # Inputs update the estimate automatically; no submit button needed.
             # Dropdown options are derived only from eligible car names in car_data.csv.
             vehicle_names = sorted(df["Car_Name"].unique(), key=str.casefold)
             vehicle_name = st.selectbox("Car make / model", vehicle_names, key="car_model_dropdown_v4")
@@ -278,7 +276,6 @@ with left:
                     format_func=lambda value: "First owner" if value == 0 else ("Second owner" if value == 1 else f"{value + 1}th owner")
                 )
 
-            submitted = st.form_submit_button("✨  Calculate estimated value")
 
 
 with right:
@@ -332,7 +329,7 @@ with right:
 
     st.markdown('<div class="section-title" style="margin-top:20px;">Estimated valuation</div>', unsafe_allow_html=True)
 
-    if submitted:
+    if True:
         input_row = pd.DataFrame([{
             "Year": year,
             "Present_Price": present_price,
@@ -360,7 +357,7 @@ with right:
         <div class="result-card">
             <div class="result-label">Estimated resale price</div>
             <div class="result-value">₹ —</div>
-            <div class="result-note">Complete the vehicle details and calculate an estimate to see the result here.</div>
+            <div class="result-note">Your estimate updates automatically whenever you change a vehicle detail.</div>
         </div>
         """, unsafe_allow_html=True)
 
