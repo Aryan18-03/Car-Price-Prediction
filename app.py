@@ -176,13 +176,16 @@ def train_model():
         (data["Year"] > 0)
     ].copy()
 
-    # The source dataset also contains motorcycles. Keep model names
-    # that have at least one dealer-listed car record, then retain all
-    # valid records for those car models.
-    dealer_names = set(
+    # This dataset mixes cars and motorcycles. Use car names present in
+    # dealer records, plus the car-only individual entries in this dataset.
+    # Never add names that are not present in the source CSV.
+    dealer_car_names = set(
         data.loc[data["Selling_type"].str.lower() == "dealer", "Car_Name"].unique()
     )
-    data = data[data["Car_Name"].isin(dealer_names)].copy()
+    individual_car_names = {"800", "camry"}
+    dataset_car_names = set(data["Car_Name"].unique())
+    allowed_car_names = (dealer_car_names | individual_car_names) & dataset_car_names
+    data = data[data["Car_Name"].isin(allowed_car_names)].copy()
 
     if len(data) < 20:
         raise ValueError("Not enough valid car records are available to train the model.")
@@ -278,116 +281,67 @@ VEHICLE_SEARCH_NAMES = {
 
 @st.cache_data(ttl=86400, show_spinner=False)
 def find_vehicle_photo(model_name):
-    # Try the full model first, then a manufacturer-level reference.
+    """
+    Return only a photo whose Wikimedia file title contains the selected
+    model's identifying words. Never fall back to a generic manufacturer image.
+    """
     search_name = VEHICLE_SEARCH_NAMES.get(model_name.lower(), model_name.title())
-
-    manufacturer_map = {
-        "ritz": "Maruti Suzuki", "sx4": "Maruti Suzuki", "ciaz": "Maruti Suzuki",
-        "wagon r": "Maruti Suzuki", "swift": "Maruti Suzuki", "vitara brezza": "Maruti Suzuki",
-        "s cross": "Maruti Suzuki", "alto 800": "Maruti Suzuki", "alto k10": "Maruti Suzuki",
-        "ignis": "Maruti Suzuki", "ertiga": "Maruti Suzuki", "dzire": "Maruti Suzuki",
-        "fortuner": "Toyota", "innova": "Toyota", "corolla altis": "Toyota",
-        "etios cross": "Toyota", "etios g": "Toyota", "etios liva": "Toyota",
-        "corolla": "Toyota", "camry": "Toyota", "land cruiser": "Toyota",
-        "i20": "Hyundai", "grand i10": "Hyundai", "i10": "Hyundai",
-        "eon": "Hyundai", "xcent": "Hyundai", "elantra": "Hyundai",
-        "creta": "Hyundai", "verna": "Hyundai",
-        "city": "Honda", "brio": "Honda", "amaze": "Honda", "jazz": "Honda",
-        "swift dzire": "Maruti Suzuki", "baleno": "Maruti Suzuki",
-        "kwid": "Renault", "duster": "Renault", "polo": "Volkswagen",
-        "vento": "Volkswagen", "ameo": "Volkswagen", "rapid": "Skoda",
-        "superb": "Skoda", "figo": "Ford", "ecosport": "Ford",
-        "endeavour": "Ford", "indica": "Tata", "indigo": "Tata",
-        "bolt": "Tata", "zest": "Tata", "nano": "Tata",
-        "manza": "Tata", "safari": "Tata", "hexa": "Tata",
-        "scorpio": "Mahindra", "xuv500": "Mahindra", "bolero": "Mahindra",
-        "thar": "Mahindra", "quanto": "Mahindra", "kuv100": "Mahindra",
-        "tuv300": "Mahindra", "xylo": "Mahindra", "verito": "Mahindra",
-        "micra": "Nissan", "sunny": "Nissan", "terrano": "Nissan",
-        "punto": "Fiat", "linea": "Fiat", "audi": "Audi", "bmw": "BMW",
-        "mercedes": "Mercedes-Benz", "jaguar": "Jaguar", "land rover": "Land Rover"
+    ignored = {"maruti", "suzuki", "hyundai", "honda", "toyota", "car", "the", "and"}
+    required_tokens = {
+        token.lower() for token in search_name.replace("-", " ").split()
+        if len(token) > 1 and token.lower() not in ignored
     }
-    manufacturer = manufacturer_map.get(model_name.lower())
+    if not required_tokens:
+        required_tokens = {token.lower() for token in model_name.split() if len(token) > 1}
 
-    queries = [
-        (search_name, "model"),
-        (f"{search_name} car", "model"),
-    ]
-    if manufacturer:
-        queries.append((f"{manufacturer} car", "manufacturer"))
+    headers = {"User-Agent": "AutoValueCarPricePredictor/1.0"}
+    try:
+        search_response = requests.get(
+            "https://commons.wikimedia.org/w/api.php",
+            params={
+                "action": "query", "list": "search",
+                "srsearch": f'"{search_name}"',
+                "srnamespace": 6, "srlimit": 30, "format": "json"
+            },
+            headers=headers, timeout=8
+        )
+        search_response.raise_for_status()
+        results = search_response.json().get("query", {}).get("search", [])
+        titles = [item.get("title") for item in results if item.get("title")]
+        if not titles:
+            return None
 
-    headers = {"User-Agent": "AutoValueCarPricePredictor/1.0 (vehicle image preview)"}
-    for query, match_level in queries:
-        try:
-            search_response = requests.get(
-                "https://commons.wikimedia.org/w/api.php",
-                params={
-                    "action": "query",
-                    "list": "search",
-                    "srsearch": query,
-                    "srnamespace": 6,
-                    "srlimit": 15,
-                    "format": "json"
-                },
-                headers=headers,
-                timeout=8
-            )
-            search_response.raise_for_status()
-            results = search_response.json().get("query", {}).get("search", [])
-            if not results:
+        image_response = requests.get(
+            "https://commons.wikimedia.org/w/api.php",
+            params={
+                "action": "query", "titles": "|".join(titles[:30]),
+                "prop": "imageinfo", "iiprop": "url|extmetadata",
+                "iiurlwidth": 1100, "format": "json"
+            },
+            headers=headers, timeout=8
+        )
+        image_response.raise_for_status()
+        pages = image_response.json().get("query", {}).get("pages", {})
+
+        for page in pages.values():
+            title = page.get("title", "").lower().replace("_", " ").replace("-", " ")
+            title_tokens = set(title.replace(",", " ").split())
+            # Require every identifying model token to appear in the file title.
+            if not required_tokens.issubset(title_tokens):
                 continue
-
-            titles = [item.get("title") for item in results if item.get("title")]
-            image_response = requests.get(
-                "https://commons.wikimedia.org/w/api.php",
-                params={
-                    "action": "query",
-                    "titles": "|".join(titles[:15]),
-                    "prop": "imageinfo",
-                    "iiprop": "url|extmetadata",
-                    "iiurlwidth": 1100,
-                    "format": "json"
-                },
-                headers=headers,
-                timeout=8
-            )
-            image_response.raise_for_status()
-            pages = image_response.json().get("query", {}).get("pages", {})
-
-            model_tokens = {
-                token for token in model_name.lower().replace("-", " ").split()
-                if len(token) > 1 and token not in {"car", "toyota", "hyundai", "maruti", "suzuki"}
+            info = (page.get("imageinfo") or [{}])[0]
+            image_url = info.get("thumburl") or info.get("url")
+            if not image_url:
+                continue
+            metadata = info.get("extmetadata", {})
+            return {
+                "image": image_url,
+                "title": page.get("title", "Vehicle photo"),
+                "url": "https://commons.wikimedia.org/wiki/" + requests.utils.quote(page.get("title", "").replace(" ", "_")),
+                "license": metadata.get("LicenseShortName", {}).get("value", "")
             }
-            candidates = []
-            for page in pages.values():
-                info = (page.get("imageinfo") or [{}])[0]
-                image_url = info.get("thumburl") or info.get("url")
-                title = page.get("title", "").lower().replace("_", " ").replace("-", " ")
-                if not image_url:
-                    continue
-
-                title_tokens = set(title.split())
-                overlap = len(model_tokens & title_tokens) / max(len(model_tokens), 1)
-                # Exact-model searches require a meaningful title match.
-                if match_level == "model" and overlap < 0.30:
-                    continue
-
-                metadata = info.get("extmetadata", {})
-                candidates.append({
-                    "image": image_url,
-                    "title": page.get("title", "Vehicle photo"),
-                    "url": "https://commons.wikimedia.org/wiki/" + requests.utils.quote(page.get("title", "").replace(" ", "_")),
-                    "license": metadata.get("LicenseShortName", {}).get("value", ""),
-                    "artist": metadata.get("Artist", {}).get("value", ""),
-                    "match_level": match_level
-                })
-
-            if candidates:
-                # Model matches are preferred; manufacturer images are clearly labelled.
-                return candidates[0]
-        except (requests.RequestException, ValueError, TypeError, KeyError):
-            continue
-
+    except (requests.RequestException, ValueError, TypeError, KeyError):
+        return None
     return None
 
 
@@ -442,6 +396,7 @@ with left:
 
     with st.container(border=True):
         with st.form("vehicle_estimator"):
+            # Dropdown options are derived only from eligible car names in car_data.csv.
             vehicle_names = sorted(df["Car_Name"].unique(), key=str.casefold)
             vehicle_name = st.selectbox("Car make / model", vehicle_names)
 
@@ -493,8 +448,6 @@ with right:
         )
         if photo:
             st.image(photo["image"], use_container_width=True)
-            if photo.get("match_level") == "manufacturer":
-                st.caption("Manufacturer-level reference image — an exact model photo was not available.")
             if photo.get("url"):
                 credit = photo.get("license") or "See source page for license"
                 st.markdown(f'<div class="small-note">Photo: <a href="{photo["url"]}" target="_blank" rel="noopener noreferrer">{photo["title"]}</a> · {credit}</div>', unsafe_allow_html=True)
@@ -503,7 +456,7 @@ with right:
                 '<div style="height:205px;border:1px dashed rgba(148,163,184,.25);border-radius:14px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#111c30,#17243b);font-size:4rem;">🚘</div>',
                 unsafe_allow_html=True
             )
-            st.caption("No confidently matched photo is available for this model right now.")
+            st.caption("No verified exact-model photo is available. We are hiding unverified images to avoid showing the wrong car.")
 
     st.markdown('<div class="section-title" style="margin-top:20px;">Estimated valuation</div>', unsafe_allow_html=True)
 
