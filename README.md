@@ -1,0 +1,104 @@
+# 🚗 Car Price Prediction
+
+A beginner-friendly machine learning project that estimates the selling price of a used car based on its details. The project uses **Linear Regression** and includes an interactive web application built with **Streamlit**.
+
+## 🎯 Project Objective
+
+The goal of this project is to estimate a used car's selling price using information such as its manufacturing year, present price, kilometres driven, fuel type, seller type, transmission, and number of previous owners.
+
+The predicted selling price is displayed in **lakhs**.
+
+## 🧰 Technologies Used
+
+- Python
+- Pandas
+- NumPy
+- Scikit-learn
+- Streamlit
+- Matplotlib
+- Seaborn
+- Jupyter Notebook
+
+## 📊 Dataset Information
+
+The dataset is stored in `car_data.csv`. It contains the following columns:
+
+| Column | Description |
+|---|---|
+| `Car_Name` | Name of the car |
+| `Year` | Manufacturing year |
+| `Selling_Price` | Selling price of the car (target variable) |
+| `Present_Price` | Current ex-showroom price |
+| `Driven_kms` | Distance travelled by the car in kilometres |
+| `Fuel_Type` | Fuel used by the car |
+| `Selling_type` | Whether the seller is a dealer or an individual |
+| `Transmission` | Manual or automatic transmission |
+| `Owner` | Number of previous owners |
+
+## ⚙️ Project Workflow
+
+1. Load the car dataset using Pandas.
+2. Remove duplicate records.
+3. Create a `Car_Age` feature using the reference year 2018.
+4. Separate the input features from the target column, `Selling_Price`.
+5. Convert categorical columns (`Fuel_Type`, `Selling_type`, and `Transmission`) into numerical columns using one-hot encoding.
+6. Train a **Linear Regression** model.
+7. Use the trained model to estimate the selling price from car details entered in the Streamlit application.
+
+## 🖥️ Run the Project on Your Computer
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Aryan18-03/Car-Price-Prediction.git
+```
+
+### 2. Open the project folder
+
+```bash
+cd Car-Price-Prediction
+```
+
+### 3. Install the required libraries
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Launch the Streamlit application
+
+```bash
+streamlit run app.py
+```
+
+The application will open in your browser. Enter the car details and select **Predict Car Price** to see the estimated selling price.
+
+## 📁 Project Structure
+
+```text
+Car-Price-Prediction/
+│
+├── Car_Price_Prediction.ipynb   # Model development notebook
+├── app.py                       # Streamlit application
+├── car_data.csv                 # Dataset
+├── requirements.txt             # Project dependencies
+└── README.md                    # Project documentation
+```
+
+## 💡 Important Notes
+
+- The Streamlit application trains the Linear Regression model from `car_data.csv` when it starts. The trained model is cached during the app session.
+- A separate model file such as `.pkl` is not required.
+- The app uses the full cleaned dataset for training when it starts.
+- The `Car_Age` feature is calculated using 2018 as the reference year, matching the project implementation.
+- The prediction is an estimate based on the dataset and model; it is not a guaranteed market price.
+
+## 👨‍💻 Author
+
+**Aryan**
+
+- GitHub: [Aryan18-03](https://github.com/Aryan18-03)
+
+---
+
+If you find this project useful, feel free to explore the repository and share your feedback.
