@@ -33,17 +33,17 @@ st.markdown("""
 /* Compact, predictable spacing without browser zoom. */
 .block-container{position:relative;z-index:1;max-width:1540px;padding:.35rem 1.15rem .45rem}
 div[data-testid='stMainBlockContainer']{padding-top:.2rem!important;padding-bottom:.25rem!important}
-.stVerticalBlock{gap:.42rem!important}
+.stVerticalBlock{gap:.58rem!important}
 .stElementContainer{margin-bottom:0!important}
 @media(min-width:1000px){
   .block-container{max-width:1540px!important;padding:.25rem 1.1rem .35rem!important}
-  .stVerticalBlock{gap:.32rem!important}
+  .stVerticalBlock{gap:.48rem!important}
   .topbar{padding:5px 14px;margin-bottom:4px}
   .hero{min-height:118px;padding:11px 22px;margin-bottom:3px}
   .hero-kicker{padding:4px 9px;margin-bottom:5px}
   .hero-copy{margin-top:3px}
   .hero-tag{margin-top:6px;padding:7px 11px}
-  .panel{padding:6px 12px;margin:2px 0}
+  .panel{padding:7px 13px 9px;margin:3px 0 13px!important}
   .result-panel{padding:8px 13px;gap:13px;margin-top:2px}
   .car-art{height:104px!important}
   .metric-card{min-height:54px;padding:6px 10px}
@@ -52,11 +52,11 @@ div[data-testid='stMainBlockContainer']{padding-top:.2rem!important;padding-bott
 @media(min-width:1000px) and (max-height:720px){
   .hero{min-height:98px;padding:8px 18px}
   .hero-copy{display:none}
-  .panel{padding:4px 10px;margin:1px 0}
+  .panel{padding:6px 11px 8px;margin:2px 0 11px!important}
   .result-panel{padding:5px 10px;gap:9px}
   .car-art{height:82px!important}
   .metric-card{min-height:45px;padding:4px 8px}
-  .stVerticalBlock{gap:.22rem!important}
+  .stVerticalBlock{gap:.38rem!important}
 }
 h1,h2,h3,p,label,span,div{font-family:Inter,sans-serif}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:4px 13px;border:1px solid rgba(245,184,46,.38);border-radius:0 0 15px 15px;background:rgba(0,0,0,.78);backdrop-filter:blur(12px);margin-bottom:5px}
@@ -70,7 +70,7 @@ h1,h2,h3,p,label,span,div{font-family:Inter,sans-serif}
 .hero-title span{color:#ffc52e}
 .hero-copy{color:#f0eee8;font-size:.73rem;line-height:1.2;margin-top:4px;max-width:520px;text-shadow:0 2px 9px #000}
 .hero-tag{display:inline-flex;margin-top:9px;border:1px solid rgba(255,197,46,.65);border-radius:4px;background:rgba(0,0,0,.55);color:#ffe08a;padding:9px 13px;font-size:.76rem;font-weight:800;letter-spacing:.08em}
-.panel{border:1px solid rgba(255,195,55,.8);border-radius:10px;background:linear-gradient(120deg,rgba(17,17,16,.94),rgba(5,7,9,.94));box-shadow:0 0 16px rgba(245,184,46,.1);padding:5px 12px;margin:2px 0}
+.panel{display:block;position:relative;z-index:2;box-sizing:border-box;width:100%;min-height:58px;border:1px solid rgba(255,195,55,.8);border-radius:10px;background:linear-gradient(120deg,rgba(17,17,16,.97),rgba(5,7,9,.97));box-shadow:0 0 16px rgba(245,184,46,.1);padding:8px 14px 10px;margin:4px 0 16px!important}
 .panel-heading{font-family:'Barlow Condensed',sans-serif;color:#ffd15a;font-size:1.15rem;font-weight:800;margin:0}
 .panel-sub{color:#e3dfd5;font-size:.65rem;margin:0}
 .section-title{color:#ffe08a;font-family:'Barlow Condensed',sans-serif;font-size:1.55rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin:6px 0}
@@ -281,6 +281,8 @@ st.markdown("""
   <div class="panel-sub">Select the details below to get an instant price prediction.</div>
 </div>
 """, unsafe_allow_html=True)
+
+st.markdown("<div style="height:8px;clear:both;"></div>", unsafe_allow_html=True)
 
 vehicle_names = sorted(df["Car_Name"].unique(), key=str.casefold)
 fuel_options = sorted(df["Fuel_Type"].unique())
