@@ -350,23 +350,58 @@ with left:
                 owner = st.selectbox(
                     "Previous owners",
                     sorted(df["Owner"].astype(int).unique()),
-                    format_func=lambda value: f"{value} owner" if value == 1 else f"{value} owners"
+                    format_func=lambda value: "First owner" if value == 0 else ("Second owner" if value == 1 else f"{value + 1}th owner")
                 )
 
             submitted = st.form_submit_button("✨  Calculate estimated value")
 
 
 with right:
-    st.markdown('<div class="section-title">Vehicle preview</div>', unsafe_allow_html=True)
-    st.markdown('<div class="section-subtitle">Vehicle image preview is paused until exact-model photos can be verified.</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-title">Your selected vehicle</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-subtitle">A clean vehicle illustration is shown instead of an unverified stock photo.</div>', unsafe_allow_html=True)
 
+    brand_lookup = {
+        "ritz": "Maruti Suzuki", "sx4": "Maruti Suzuki", "ciaz": "Maruti Suzuki",
+        "wagon r": "Maruti Suzuki", "swift": "Maruti Suzuki", "vitara brezza": "Maruti Suzuki",
+        "s cross": "Maruti Suzuki", "alto 800": "Maruti Suzuki", "ertiga": "Maruti Suzuki",
+        "dzire": "Maruti Suzuki", "alto k10": "Maruti Suzuki", "ignis": "Maruti Suzuki",
+        "baleno": "Maruti Suzuki", "omni": "Maruti Suzuki", "800": "Maruti Suzuki",
+        "fortuner": "Toyota", "innova": "Toyota", "corolla altis": "Toyota",
+        "etios cross": "Toyota", "etios g": "Toyota", "etios liva": "Toyota",
+        "corolla": "Toyota", "etios gd": "Toyota", "land cruiser": "Toyota", "camry": "Toyota",
+        "i20": "Hyundai", "grand i10": "Hyundai", "i10": "Hyundai", "eon": "Hyundai",
+        "xcent": "Hyundai", "elantra": "Hyundai", "creta": "Hyundai", "verna": "Hyundai",
+        "city": "Honda", "brio": "Honda", "amaze": "Honda", "jazz": "Honda"
+    }
+    brand_name = brand_lookup.get(vehicle_name.casefold(), "Car")
     with st.container(border=True):
         st.markdown(
-            f'<div style="font-family:Space Grotesk,sans-serif;font-size:1.2rem;font-weight:700;color:#f8fafc;margin-bottom:12px;">{vehicle_name.title()}</div>',
+            f'<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;"><div style="font-size:1.22rem;font-weight:800;color:#f8fafc;">{vehicle_name.title()}</div><span style="font-size:.72rem;color:#bfdbfe;background:rgba(59,130,246,.14);border:1px solid rgba(96,165,250,.25);padding:6px 10px;border-radius:99px;">{brand_name}</span></div>',
             unsafe_allow_html=True
         )
         st.markdown(
-            '<div style="height:260px;border:1px dashed rgba(148,163,184,.25);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:linear-gradient(145deg,#111c30,#17243b);"><div style="font-size:4.5rem;">🚘</div><div style="color:#cbd5e1;font-weight:700;">Vehicle photo unavailable</div><div style="color:#94a3b8;font-size:.8rem;">We will only display a photo after its exact model and contents are verified.</div></div>',
+            """
+            <div style="height:245px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:16px;background:radial-gradient(ellipse at 50% 75%,rgba(59,130,246,.22),transparent 58%),linear-gradient(145deg,#101b2e,#17243b);border:1px solid rgba(148,163,184,.15);">
+              <svg viewBox="0 0 620 280" role="img" aria-label="Stylized car illustration" style="width:100%;max-width:560px;height:auto;">
+                <defs>
+                  <linearGradient id="carbody" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#93c5fd"/><stop offset="1" stop-color="#6366f1"/></linearGradient>
+                  <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#172554"/><stop offset="1" stop-color="#334155"/></linearGradient>
+                </defs>
+                <ellipse cx="310" cy="226" rx="220" ry="19" fill="#020617" opacity=".55"/>
+                <path d="M108 188 L129 151 Q139 137 167 132 L226 122 L276 77 Q288 66 311 66 L401 69 Q423 71 438 91 L480 143 L516 155 Q535 161 540 180 L540 204 L91 204 L91 190 Q93 182 108 188Z" fill="url(#carbody)" stroke="#bfdbfe" stroke-width="3"/>
+                <path d="M241 119 L286 80 Q294 75 310 75 L342 76 L342 121Z" fill="url(#glass)" stroke="#93c5fd" stroke-width="3"/>
+                <path d="M355 76 L397 78 Q413 80 425 96 L445 122 L355 122Z" fill="url(#glass)" stroke="#93c5fd" stroke-width="3"/>
+                <path d="M350 77 L350 148" stroke="#bfdbfe" stroke-width="3" opacity=".7"/>
+                <path d="M130 158 L190 158" stroke="#dbeafe" stroke-width="7" stroke-linecap="round"/>
+                <path d="M488 160 L519 169 L519 182 L489 182Z" fill="#fca5a5"/>
+                <path d="M105 182 L132 182" stroke="#fef3c7" stroke-width="7" stroke-linecap="round"/>
+                <circle cx="190" cy="205" r="34" fill="#080d18" stroke="#94a3b8" stroke-width="7"/><circle cx="190" cy="205" r="14" fill="#cbd5e1"/>
+                <circle cx="442" cy="205" r="34" fill="#080d18" stroke="#94a3b8" stroke-width="7"/><circle cx="442" cy="205" r="14" fill="#cbd5e1"/>
+                <path d="M93 205 H540" stroke="#64748b" stroke-width="2" opacity=".6"/>
+              </svg>
+            </div>
+            <div style="display:flex;justify-content:space-between;gap:8px;margin-top:13px;color:#94a3b8;font-size:.76rem;"><span>Dataset-listed model</span><span>Illustrative graphic · not a vehicle photograph</span></div>
+            """,
             unsafe_allow_html=True
         )
 
