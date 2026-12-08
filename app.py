@@ -48,7 +48,7 @@ div[data-testid='stMainBlockContainer']{padding-top:.2rem!important;padding-bott
   .hero-tag{margin-top:6px;padding:7px 11px}
   .panel{padding:7px 13px 9px;margin:3px 0 13px!important}
   .result-panel{padding:8px 13px;gap:13px;margin-top:2px}
-  .car-art{height:104px!important}
+  .car-art{height:132px!important}
   .metric-card{min-height:54px;padding:6px 10px}
   .footer{padding-top:1px}
 }
@@ -57,7 +57,7 @@ div[data-testid='stMainBlockContainer']{padding-top:.2rem!important;padding-bott
   .hero-copy{display:none}
   .panel{padding:6px 11px 8px;margin:2px 0 11px!important}
   .result-panel{padding:5px 10px;gap:9px}
-  .car-art{height:82px!important}
+  .car-art{height:108px!important}
   .metric-card{min-height:45px;padding:4px 8px}
   .stVerticalBlock{gap:.38rem!important}
 }
@@ -87,19 +87,19 @@ div[data-testid="stExpander"] details{border:1px solid rgba(245,184,46,.35)!impo
 div[data-testid="stExpander"] summary{color:#ffe08a!important;font-weight:800}
 .result-panel{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:clamp(10px,1.4vw,18px);width:100%;min-width:0;box-sizing:border-box;overflow:hidden;border:1px solid #e8a91b;border-radius:15px;background:linear-gradient(110deg,rgba(3,4,5,.97),rgba(18,17,14,.96),rgba(3,4,5,.97));box-shadow:0 0 24px rgba(245,184,46,.18);padding:10px 14px;margin-top:4px}
 .result-panel>*{min-width:0;max-width:100%;box-sizing:border-box}
-.car-art{display:block;width:100%;height:clamp(120px,12vw,180px);min-width:0;max-width:100%;object-fit:contain;object-position:center;background:#08090b;border-radius:9px;border:1px solid rgba(245,184,46,.22);padding:5px}
+.car-art{display:block;width:100%;height:clamp(140px,14vw,200px);min-width:0;max-width:100%;object-fit:contain;object-position:center;background:transparent;border-radius:9px;border:1px solid rgba(245,184,46,.22);padding:2px}
 .result-panel>div:nth-child(2){min-width:0;overflow-wrap:anywhere}
 .vehicle-summary{min-width:0;overflow-wrap:anywhere;word-break:normal}
 .vehicle-summary div{max-width:100%}
 @media(min-width:1000px) and (max-width:1250px){
   .result-panel{grid-template-columns:minmax(0,.9fr) minmax(0,1fr) minmax(0,1.1fr);gap:9px;padding:8px}
-  .car-art{height:125px!important}
+  .car-art{height:145px!important}
   .result-label{font-size:.65rem;padding:7px 8px}
   .vehicle-summary{font-size:.66rem}
 }
 @media(max-width:999px){
   .result-panel{grid-template-columns:minmax(0,1fr);gap:12px;padding:12px}
-  .car-art{height:clamp(170px,34vw,250px)!important}
+  .car-art{height:clamp(190px,38vw,280px)!important}
   .vehicle-summary{border-left:0;border-top:1px solid rgba(245,184,46,.45);padding:10px 0 0}
 }
 .result-label{display:inline-block;color:#17130a;background:linear-gradient(110deg,#ffe08a,#e7a91d);padding:8px 13px;border-radius:7px;font-size:.72rem;font-weight:900}
@@ -116,7 +116,7 @@ div[data-testid="stMetric"] label{color:#d7c89e!important}
 div[data-testid="stMetric"] [data-testid="stMetricValue"]{color:#ffe08a!important}
 .footer{color:#b29a60;font-size:.56rem;text-align:center;padding-top:2px;letter-spacing:.06em}
 a{color:#f5c451!important}
-@media(max-width:999px){.block-container{padding:.5rem}.hero{min-height:190px;background-position:62% center}.result-panel{grid-template-columns:1fr}.vehicle-summary{border-left:0;border-top:1px solid rgba(245,184,46,.45);padding:10px 0 0}.car-art{height:150px!important}}
+@media(max-width:999px){.block-container{padding:.5rem}.hero{min-height:190px;background-position:62% center}.result-panel{grid-template-columns:1fr}.vehicle-summary{border-left:0;border-top:1px solid rgba(245,184,46,.45);padding:10px 0 0}.car-art{height:190px!important}}
 @media(max-width:600px){.hero{padding:20px 16px;min-height:230px}.hero-title{font-size:2.8rem}.topbar{padding:8px;flex-wrap:wrap}.panel{padding:10px}.metric-card{margin-bottom:6px}}
 @media(min-width:1000px) and (max-width:1180px){
   div[data-testid="stHorizontalBlock"]:has(div[data-testid="stSelectbox"]){flex-wrap:wrap!important}
