@@ -146,7 +146,7 @@ REFERENCE_YEAR = 2018
 
 
 @st.cache_resource
-def train_model():
+def train_model(cache_version="cars-only-v3"):
     data = pd.read_csv("car_data.csv")
     required = [
         "Car_Name", "Year", "Selling_Price", "Present_Price",
@@ -242,7 +242,7 @@ def train_model():
 
 
 try:
-    model, df, model_metrics = train_model()
+    model, df, model_metrics = train_model("cars-only-v3")
 except FileNotFoundError:
     st.error("Dataset file car_data.csv was not found in the repository.")
     st.stop()
@@ -288,6 +288,11 @@ with m3:
         unsafe_allow_html=True
     )
 
+st.caption(
+    f"Dataset filter: {df['Car_Name'].nunique()} car models · "
+    "Build: cars-only-v3"
+)
+
 st.write("")
 
 
@@ -304,7 +309,7 @@ with left:
         with st.form("vehicle_estimator"):
             # Dropdown options are derived only from eligible car names in car_data.csv.
             vehicle_names = sorted(df["Car_Name"].unique(), key=str.casefold)
-            vehicle_name = st.selectbox("Car make / model", vehicle_names, key="car_model_dropdown_v2")
+            vehicle_name = st.selectbox("Car make / model", vehicle_names, key="car_model_dropdown_v3")
 
             col1, col2 = st.columns(2)
             with col1:
