@@ -309,7 +309,7 @@ brand_lookup={
 brand_name=brand_lookup.get(vehicle_name.casefold(),"Car")
 st.markdown(f"""
 <div class="result-panel">
-  <img class="car-art" src="https://images.unsplash.com/photo-1692632061047-83b215e63d0d?auto=format&fit=max&w=1400&q=90" alt="Luxury car" />
+  <img class="car-art" src="https://static.wixstatic.com/media/c2fa02_e41bd381379146539e08ea678e10ad1f~mv2.jpg/v1/fill/w_1920%2Ch_1077%2Cal_c%2Cq_90%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/c2fa02_e41bd381379146539e08ea678e10ad1f~mv2.jpg" alt="Luxury car" />
   <div>
     <div class="result-label">✦ &nbsp; Predicted Estimated Price</div>
     <div class="result-value">₹ {prediction:,.2f} <span>Lakhs</span></div>
