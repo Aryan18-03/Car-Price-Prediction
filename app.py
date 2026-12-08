@@ -29,46 +29,51 @@ st.markdown("""
 :root{--gold:#f5b82e;--gold2:#ffe08a;--ink:#070809;--panel:rgba(8,10,12,.88);--muted:#c2c0ba}
 .stApp{background:#050607;color:#fff;font-family:Inter,sans-serif}
 .stApp:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.42) 54%,rgba(0,0,0,.72)),linear-gradient(0deg,rgba(0,0,0,.88),rgba(0,0,0,.12) 70%),url('https://images.unsplash.com/photo-1692632061047-83b215e63d0d?auto=format&fit=crop&w=2400&q=85');background-size:cover;background-position:center 28%;background-attachment:fixed;opacity:.62}
-.block-container{position:relative;z-index:1;max-width:1500px;padding:.35rem 1.5rem .45rem}
+.block-container{position:relative;z-index:1;max-width:1500px;padding:.12rem 1.1rem .15rem}
+/* Tighten Streamlit's default vertical gaps so the complete desktop dashboard fits in one view. */
+div[data-testid='stMainBlockContainer']{padding-top:.15rem!important;padding-bottom:.1rem!important}
+.stVerticalBlock{gap:.32rem!important}
+.stElementContainer{margin-bottom:0!important}
+@media(min-width:1100px){.block-container{zoom:.88}}
 h1,h2,h3,p,label,span,div{font-family:Inter,sans-serif}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:6px 16px;border:1px solid rgba(245,184,46,.38);border-radius:0 0 18px 18px;background:rgba(0,0,0,.78);backdrop-filter:blur(12px);margin-bottom:9px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:4px 13px;border:1px solid rgba(245,184,46,.38);border-radius:0 0 15px 15px;background:rgba(0,0,0,.78);backdrop-filter:blur(12px);margin-bottom:5px}
 .brandmark{font-size:1.05rem;font-weight:900;letter-spacing:.04em;color:#fff}.brandmark span{color:var(--gold)}
-.top-pill{border:1px solid rgba(245,184,46,.55);border-radius:30px;padding:8px 15px;color:#fff3d0;font-size:.8rem;font-weight:800;background:rgba(0,0,0,.5)}
-.hero{position:relative;min-height:190px;display:flex;align-items:center;overflow:hidden;padding:20px 28px;margin-bottom:8px;border:0;border-radius:12px;background:linear-gradient(90deg,rgba(0,0,0,.86) 0%,rgba(0,0,0,.62) 43%,rgba(0,0,0,.04) 100%),url('https://images.unsplash.com/photo-1692632061047-83b215e63d0d?auto=format&fit=crop&w=2400&q=90');background-size:cover;background-position:center 56%;box-shadow:0 22px 55px rgba(0,0,0,.45)}
+.top-pill{border:1px solid rgba(245,184,46,.55);border-radius:30px;padding:4px 11px;color:#fff3d0;font-size:.8rem;font-weight:800;background:rgba(0,0,0,.5)}
+.hero{position:relative;min-height:135px;display:flex;align-items:center;overflow:hidden;padding:12px 23px;margin-bottom:4px;border:0;border-radius:12px;background:linear-gradient(90deg,rgba(0,0,0,.86) 0%,rgba(0,0,0,.62) 43%,rgba(0,0,0,.04) 100%),url('https://images.unsplash.com/photo-1692632061047-83b215e63d0d?auto=format&fit=crop&w=2400&q=90');background-size:cover;background-position:center 56%;box-shadow:0 22px 55px rgba(0,0,0,.45)}
 .hero:after{content:"";position:absolute;inset:10px;border:1px solid rgba(245,184,46,.26);border-radius:8px;pointer-events:none}
 .hero-content{position:relative;z-index:2;max-width:610px}
-.hero-kicker{display:inline-block;color:#fff;background:linear-gradient(110deg,#f5b82e,#b87913);padding:5px 10px;font-size:.65rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px;border-radius:3px}
-.hero-title{color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:clamp(2.6rem,4.5vw,4.2rem);line-height:.87;font-weight:900;letter-spacing:-.02em;text-transform:uppercase;margin:0;text-shadow:0 4px 22px #000}
+.hero-kicker{display:inline-block;color:#fff;background:linear-gradient(110deg,#f5b82e,#b87913);padding:5px 10px;font-size:.65rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px;border-radius:3px}
+.hero-title{color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:clamp(2.1rem,3.4vw,3.2rem);line-height:.84;font-weight:900;letter-spacing:-.02em;text-transform:uppercase;margin:0;text-shadow:0 4px 22px #000}
 .hero-title span{color:#ffc52e}
-.hero-copy{color:#f0eee8;font-size:.86rem;line-height:1.35;margin-top:8px;max-width:520px;text-shadow:0 2px 9px #000}
+.hero-copy{color:#f0eee8;font-size:.73rem;line-height:1.2;margin-top:4px;max-width:520px;text-shadow:0 2px 9px #000}
 .hero-tag{display:inline-flex;margin-top:9px;border:1px solid rgba(255,197,46,.65);border-radius:4px;background:rgba(0,0,0,.55);color:#ffe08a;padding:9px 13px;font-size:.76rem;font-weight:800;letter-spacing:.08em}
-.panel{border:1px solid rgba(255,195,55,.8);border-radius:12px;background:linear-gradient(120deg,rgba(17,17,16,.94),rgba(5,7,9,.94));box-shadow:0 0 22px rgba(245,184,46,.13),0 15px 40px rgba(0,0,0,.45);padding:9px 15px;margin:7px 0}
-.panel-heading{font-family:'Barlow Condensed',sans-serif;color:#ffd15a;font-size:1.35rem;font-weight:800;margin:0}
-.panel-sub{color:#e3dfd5;font-size:.72rem;margin:1px 0 5px}
+.panel{border:1px solid rgba(255,195,55,.8);border-radius:10px;background:linear-gradient(120deg,rgba(17,17,16,.94),rgba(5,7,9,.94));box-shadow:0 0 16px rgba(245,184,46,.1);padding:5px 12px;margin:2px 0}
+.panel-heading{font-family:'Barlow Condensed',sans-serif;color:#ffd15a;font-size:1.15rem;font-weight:800;margin:0}
+.panel-sub{color:#e3dfd5;font-size:.65rem;margin:0}
 .section-title{color:#ffe08a;font-family:'Barlow Condensed',sans-serif;font-size:1.55rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin:6px 0}
 .section-subtitle{color:#c2c0ba;font-size:.82rem;margin-bottom:12px}
 div[data-testid="stVerticalBlockBorderWrapper"]{border:1px solid rgba(245,184,46,.28)!important;border-radius:10px!important;background:linear-gradient(145deg,rgba(14,15,16,.96),rgba(4,5,6,.96))!important;box-shadow:0 12px 34px rgba(0,0,0,.28)}
 div[data-testid="stNumberInput"] label,div[data-testid="stSelectbox"] label{color:#f6e7c0!important;font-size:.8rem!important;font-weight:700!important}
-div[data-testid="stNumberInput"] input,div[data-testid="stSelectbox"] div[data-baseweb="select"]>div{background:linear-gradient(145deg,#242424,#101113)!important;color:#fff!important;border:1px solid rgba(245,184,46,.34)!important;border-radius:7px!important;min-height:42px}
+div[data-testid="stNumberInput"] input,div[data-testid="stSelectbox"] div[data-baseweb="select"]>div{background:linear-gradient(145deg,#242424,#101113)!important;color:#fff!important;border:1px solid rgba(245,184,46,.34)!important;border-radius:7px!important;min-height:34px}
 div[data-testid="stNumberInput"] button{color:#f5c451!important}
 div[data-testid="stSelectbox"] svg{fill:#f5c451!important}
 div[data-testid="stExpander"] details{border:1px solid rgba(245,184,46,.35)!important;border-radius:9px!important;background:rgba(8,9,10,.94)!important}
 div[data-testid="stExpander"] summary{color:#ffe08a!important;font-weight:800}
-.result-panel{display:grid;grid-template-columns:1fr 1.2fr 1fr;align-items:center;gap:14px;border:1px solid #e8a91b;border-radius:15px;background:linear-gradient(110deg,rgba(3,4,5,.96),rgba(18,17,14,.94),rgba(3,4,5,.96));box-shadow:0 0 24px rgba(245,184,46,.18);padding:10px 16px;margin-top:8px}
-.car-art{height:92px;border-radius:9px;background:radial-gradient(ellipse at 50% 80%,rgba(245,184,46,.23),transparent 58%),url('https://images.unsplash.com/photo-1692632061047-83b215e63d0d?auto=format&fit=crop&w=1000&q=85');background-size:cover;background-position:center 65%;border:1px solid rgba(245,184,46,.22)}
-.result-label{display:inline-block;color:#17130a;background:linear-gradient(110deg,#ffe08a,#e7a91d);padding:8px 13px;border-radius:7px;font-size:.83rem;font-weight:900}
-.result-value{font-family:'Barlow Condensed',sans-serif;color:#ffc52e;font-size:clamp(2rem,3.2vw,3rem);font-weight:900;line-height:1.05;margin-top:12px}
+.result-panel{display:grid;grid-template-columns:1fr 1.2fr 1fr;align-items:center;gap:14px;border:1px solid #e8a91b;border-radius:15px;background:linear-gradient(110deg,rgba(3,4,5,.96),rgba(18,17,14,.94),rgba(3,4,5,.96));box-shadow:0 0 24px rgba(245,184,46,.18);padding:7px 12px;margin-top:3px}
+.car-art{height:86px;min-width:0;border-radius:9px;background-color:#08090b;background-image:radial-gradient(ellipse at 50% 80%,rgba(245,184,46,.18),transparent 58%),url('https://images.unsplash.com/photo-1692632061047-83b215e63d0d?auto=format&fit=crop&w=1000&q=85');background-size:contain;background-repeat:no-repeat;background-position:center;border:1px solid rgba(245,184,46,.22)}
+.result-label{display:inline-block;color:#17130a;background:linear-gradient(110deg,#ffe08a,#e7a91d);padding:8px 13px;border-radius:7px;font-size:.72rem;font-weight:900}
+.result-value{font-family:'Barlow Condensed',sans-serif;color:#ffc52e;font-size:clamp(1.8rem,2.8vw,2.5rem);font-weight:900;line-height:1.05;margin-top:5px}
 .result-value span{color:#fff}
 .result-note{color:#ddd8ca;font-size:.78rem;margin-top:6px}
-.vehicle-summary{border-left:1px solid rgba(245,184,46,.55);padding-left:20px;color:#f3eee1;font-size:.82rem;line-height:1.9}
+.vehicle-summary{border-left:1px solid rgba(245,184,46,.55);padding-left:14px;color:#f3eee1;font-size:.7rem;line-height:1.45}
 .vehicle-summary b{color:#ffd15a}
-.metric-card{border:1px solid rgba(245,184,46,.48);border-radius:10px;background:linear-gradient(145deg,rgba(15,15,14,.96),rgba(3,4,5,.96));padding:8px 12px;min-height:65px;box-shadow:0 10px 25px rgba(0,0,0,.25)}
+.metric-card{border:1px solid rgba(245,184,46,.48);border-radius:9px;background:linear-gradient(145deg,rgba(15,15,14,.96),rgba(3,4,5,.96));padding:5px 9px;min-height:51px;box-shadow:0 10px 25px rgba(0,0,0,.25)}
 .metric-label{color:#d8cba7;font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
-.metric-value{color:#ffe08a;font-family:'Barlow Condensed',sans-serif;font-size:1.2rem;font-weight:800;margin-top:7px}
+.metric-value{color:#ffe08a;font-family:'Barlow Condensed',sans-serif;font-size:1.05rem;font-weight:800;margin-top:3px}
 div[data-testid="stMetric"]{background:rgba(8,9,10,.86);border:1px solid rgba(245,184,46,.3);border-radius:8px;padding:12px}
 div[data-testid="stMetric"] label{color:#d7c89e!important}
 div[data-testid="stMetric"] [data-testid="stMetricValue"]{color:#ffe08a!important}
-.footer{color:#b29a60;font-size:.62rem;text-align:center;padding-top:7px;letter-spacing:.06em}
+.footer{color:#b29a60;font-size:.56rem;text-align:center;padding-top:2px;letter-spacing:.06em}
 a{color:#f5c451!important}
 @media(max-width:900px){.block-container{padding:.5rem}.hero{min-height:210px;background-position:62% center}.result-panel{grid-template-columns:1fr}.vehicle-summary{border-left:0;border-top:1px solid rgba(245,184,46,.45);padding:10px 0 0}.car-art{height:130px}}
 @media(max-width:600px){.hero{padding:20px 16px;min-height:230px}.hero-title{font-size:2.8rem}.topbar{padding:8px;flex-wrap:wrap}.panel{padding:10px}.metric-card{margin-bottom:6px}}
@@ -209,7 +214,7 @@ st.markdown("""
   <div class="hero-content">
     <div class="hero-kicker">CodeAlpha Internship · Task 2</div>
     <h1 class="hero-title">CAR PRICE<br><span>PREDICTION</span></h1>
-    <div style="font-size:1.35rem;font-weight:800;color:#fff;margin-top:13px;">Know the Value. <span style="color:#ffc52e">Drive Smarter.</span></div>
+    <div style="font-size:1rem;font-weight:800;color:#fff;margin-top:5px;">Know the Value. <span style="color:#ffc52e">Drive Smarter.</span></div>
     <div class="hero-copy">Leverage Machine Learning to predict the resale price of your favourite car with an instant estimate.</div>
   </div>
 </div>
@@ -292,7 +297,7 @@ st.markdown(f"""
   </div>
 </div>
 """,unsafe_allow_html=True)
-st.caption("Estimate updates automatically when you change a selection. Actual resale prices depend on vehicle condition, location, service history and market demand.")
+st.caption("Live estimate · Actual resale value depends on condition, location and market demand.")
 
 
 # =========================================================
@@ -322,7 +327,5 @@ with m4:
     )
 
 st.markdown("""
-<div class="footer">
-    DRIVE SMART · PYTHON · STREAMLIT · MACHINE LEARNING &nbsp; | &nbsp; EDUCATIONAL ESTIMATE, NOT A CERTIFIED APPRAISAL
-</div>
+<div class="footer">DRIVE SMART · PYTHON · STREAMLIT · MACHINE LEARNING | EDUCATIONAL ESTIMATE, NOT A CERTIFIED APPRAISAL</div>
 """, unsafe_allow_html=True)
