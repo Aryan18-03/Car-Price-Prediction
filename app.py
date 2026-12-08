@@ -145,8 +145,7 @@ TARGET = "Selling_Price"
 REFERENCE_YEAR = 2018
 
 
-@st.cache_resource
-def train_model(cache_version="cars-only-v3"):
+def train_model():
     data = pd.read_csv("car_data.csv")
     required = [
         "Car_Name", "Year", "Selling_Price", "Present_Price",
@@ -199,6 +198,12 @@ def train_model(cache_version="cars-only-v3"):
     if not allowed_car_names:
         raise ValueError("No approved car names were found in car_data.csv.")
 
+    if len(allowed_car_names) != 37:
+        raise ValueError(
+            f"Expected 37 approved car models from car_data.csv, but found "
+            f"{len(allowed_car_names)}. Please review the dataset and car allowlist."
+        )
+
     if len(data) < 20:
         raise ValueError("Not enough valid car records are available to train the model.")
 
@@ -242,7 +247,7 @@ def train_model(cache_version="cars-only-v3"):
 
 
 try:
-    model, df, model_metrics = train_model("cars-only-v3")
+    model, df, model_metrics = train_model()
 except FileNotFoundError:
     st.error("Dataset file car_data.csv was not found in the repository.")
     st.stop()
@@ -289,9 +294,13 @@ with m3:
     )
 
 st.caption(
-    f"Dataset filter: {df['Car_Name'].nunique()} car models · "
-    "Build: cars-only-v3"
+    f"Dataset source: car_data.csv · {df['Car_Name'].nunique()} approved car models · "
+    "Build: cars-only-v4"
 )
+
+with st.expander("Verify the exact car names available in the dataset"):
+    st.caption("These are the exact Car_Name values retained from car_data.csv. No other names are added.")
+    st.write(", ".join(sorted(df["Car_Name"].unique(), key=str.casefold)))
 
 st.write("")
 
@@ -309,7 +318,7 @@ with left:
         with st.form("vehicle_estimator"):
             # Dropdown options are derived only from eligible car names in car_data.csv.
             vehicle_names = sorted(df["Car_Name"].unique(), key=str.casefold)
-            vehicle_name = st.selectbox("Car make / model", vehicle_names, key="car_model_dropdown_v3")
+            vehicle_name = st.selectbox("Car make / model", vehicle_names, key="car_model_dropdown_v4")
 
             col1, col2 = st.columns(2)
             with col1:
