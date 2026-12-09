@@ -1,6 +1,9 @@
 import streamlit as st
 import pandas as pd
+import numpy as np
+from scipy.optimize import lsq_linear
 
+from sklearn.base import BaseEstimator, RegressorMixin
 from sklearn.compose import ColumnTransformer
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
@@ -135,6 +138,36 @@ TARGET = "Selling_Price"
 REFERENCE_YEAR = 2018
 
 
+class OwnerMonotonicLinearRegression(BaseEstimator, RegressorMixin):
+    """Linear regression with a non-positive coefficient for previous owners."""
+
+    def fit(self, X, y):
+        if hasattr(X, "toarray"):
+            X = X.toarray()
+        X = np.asarray(X, dtype=float)
+        y = np.asarray(y, dtype=float)
+
+        # Add an intercept. The numeric feature order is Year, Owner, Car_Age,
+        # so Owner is column 2 after the intercept is added.
+        design = np.column_stack([np.ones(X.shape[0]), X])
+        lower_bounds = np.full(design.shape[1], -np.inf)
+        upper_bounds = np.full(design.shape[1], np.inf)
+        upper_bounds[2] = 0.0
+
+        result = lsq_linear(design, y, bounds=(lower_bounds, upper_bounds))
+        if not result.success:
+            raise RuntimeError(f"Could not fit the constrained model: {result.message}")
+        self.coef_ = result.x
+        return self
+
+    def predict(self, X):
+        if hasattr(X, "toarray"):
+            X = X.toarray()
+        X = np.asarray(X, dtype=float)
+        design = np.column_stack([np.ones(X.shape[0]), X])
+        return design @ self.coef_
+
+
 @st.cache_resource(show_spinner="Preparing the car price model...")
 def train_model():
     data = pd.read_csv("car_data.csv")
@@ -212,7 +245,7 @@ def train_model():
 
     pipeline = Pipeline([
         ("preprocessor", preprocessor),
-        ("regressor", LinearRegression())
+        ("regressor", OwnerMonotonicLinearRegression())
     ])
 
     X_train, X_test, y_train, y_test = train_test_split(
@@ -220,7 +253,7 @@ def train_model():
     )
     evaluation_model = Pipeline([
         ("preprocessor", preprocessor),
-        ("regressor", LinearRegression())
+        ("regressor", OwnerMonotonicLinearRegression())
     ])
     evaluation_model.fit(X_train, y_train)
     test_predictions = evaluation_model.predict(X_test)
