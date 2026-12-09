@@ -318,57 +318,73 @@ owner_options = sorted(df["Owner"].astype(int).unique())
 
 c1,c2,c3,c4,c5 = st.columns([1.25,1,1,1,1],gap="medium")
 with c1:
-    vehicle_name=st.selectbox("🚘 Select Car Model",vehicle_names,key="car_model_dropdown_v7")
+    vehicle_name=st.selectbox("🚘 Select Car Model",vehicle_names,index=None,placeholder="Choose car model",key="car_model_dropdown_v8")
 with c2:
-    year=st.selectbox("▦ Year",year_options,index=0,key="year_v7")
+    year=st.selectbox("▦ Year",year_options,index=None,placeholder="Choose year",key="year_v8")
 with c3:
-    fuel_type=st.selectbox("⛽ Fuel Type",fuel_options,key="fuel_v7")
+    fuel_type=st.selectbox("⛽ Fuel Type",fuel_options,index=None,placeholder="Choose fuel type",key="fuel_v8")
 with c4:
-    transmission=st.selectbox("⚙ Transmission",transmission_options,key="transmission_v7")
+    transmission=st.selectbox("⚙ Transmission",transmission_options,index=None,placeholder="Choose transmission",key="transmission_v8")
 with c5:
-    owner=st.selectbox("♟ Previous Owners",owner_options,format_func=lambda value:str(value+1),key="owner_v7")
+    owner=st.selectbox("♟ Previous Owners",owner_options,index=None,placeholder="Choose owners",format_func=lambda value:str(value+1),key="owner_v8")
 
-# Count dataset rows matching all five selected vehicle details.
-selected_vehicle_data = df[
-    (df["Car_Name"] == vehicle_name) &
-    (df["Year"].astype(int) == int(year)) &
-    (df["Fuel_Type"] == fuel_type) &
-    (df["Transmission"] == transmission) &
-    (df["Owner"].astype(int) == int(owner))
-]
-historical_match_count = len(selected_vehicle_data)
+# Show a prediction only after all five details have been selected.
+all_details_selected = all(value is not None for value in [vehicle_name, year, fuel_type, transmission, owner])
 
-input_row=pd.DataFrame([{
-    "Year":year,
-    "Owner":owner,
-    "Car_Age":REFERENCE_YEAR-year,
-    "Car_Name":vehicle_name,
-    "Fuel_Type":fuel_type,
-    "Transmission":transmission
-}])
-prediction=max(0.0,float(model.predict(input_row)[0]))
-brand_lookup={
-    "ritz":"Maruti Suzuki","sx4":"Maruti Suzuki","ciaz":"Maruti Suzuki","wagon r":"Maruti Suzuki","swift":"Maruti Suzuki","vitara brezza":"Maruti Suzuki","s cross":"Maruti Suzuki","alto 800":"Maruti Suzuki","ertiga":"Maruti Suzuki","dzire":"Maruti Suzuki","alto k10":"Maruti Suzuki","ignis":"Maruti Suzuki","baleno":"Maruti Suzuki","omni":"Maruti Suzuki","800":"Maruti Suzuki","fortuner":"Toyota","innova":"Toyota","corolla altis":"Toyota","etios cross":"Toyota","etios g":"Toyota","etios liva":"Toyota","corolla":"Toyota","etios gd":"Toyota","land cruiser":"Toyota","camry":"Toyota","i20":"Hyundai","grand i10":"Hyundai","i10":"Hyundai","eon":"Hyundai","xcent":"Hyundai","elantra":"Hyundai","creta":"Hyundai","verna":"Hyundai","city":"Honda","brio":"Honda","amaze":"Honda","jazz":"Honda"
-}
-brand_name=brand_lookup.get(vehicle_name.casefold(),"Car")
-st.markdown(f"""
-<div class="result-panel">
-  <img class="car-art" src="https://static.wixstatic.com/media/c2fa02_e41bd381379146539e08ea678e10ad1f~mv2.jpg/v1/fill/w_1920%2Ch_1077%2Cal_c%2Cq_90%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/c2fa02_e41bd381379146539e08ea678e10ad1f~mv2.jpg" alt="Luxury car" />
-  <div>
-    <div class="result-label">✦ &nbsp; Predicted Estimated Price</div>
-    <div class="result-value">₹ {prediction:,.2f} <span>Lakhs</span></div>
-    <div class="result-note">Model trained on 2018 data · {historical_match_count} matching record{'s' if historical_match_count != 1 else ''} for your selected details.</div>
-  </div>
-  <div class="vehicle-summary">
-    <div style="color:#ffd15a;font-size:1rem;font-weight:900;margin-bottom:5px;">◉ &nbsp; Selected Vehicle</div>
-    <div><b>Model</b>　:　{vehicle_name.title()} · {brand_name}</div>
-    <div><b>Year</b>　　:　{year}</div>
-    <div><b>Fuel</b>　　:　{fuel_type}</div>
-    <div><b>Transmission</b> :　{transmission}</div>
-    <div><b>Owners</b>　:　{owner+1}</div>
-  </div>
-</div>
-""",unsafe_allow_html=True)
+if all_details_selected:
+    # Count dataset rows matching all five selected vehicle details.
+    selected_vehicle_data = df[
+        (df["Car_Name"] == vehicle_name) &
+        (df["Year"].astype(int) == int(year)) &
+        (df["Fuel_Type"] == fuel_type) &
+        (df["Transmission"] == transmission) &
+        (df["Owner"].astype(int) == int(owner))
+    ]
+    historical_match_count = len(selected_vehicle_data)
+
+    input_row=pd.DataFrame([{
+        "Year":year,
+        "Owner":owner,
+        "Car_Age":REFERENCE_YEAR-year,
+        "Car_Name":vehicle_name,
+        "Fuel_Type":fuel_type,
+        "Transmission":transmission
+    }])
+    prediction=max(0.0,float(model.predict(input_row)[0]))
+    brand_lookup={
+        "ritz":"Maruti Suzuki","sx4":"Maruti Suzuki","ciaz":"Maruti Suzuki","wagon r":"Maruti Suzuki","swift":"Maruti Suzuki","vitara brezza":"Maruti Suzuki","s cross":"Maruti Suzuki","alto 800":"Maruti Suzuki","ertiga":"Maruti Suzuki","dzire":"Maruti Suzuki","alto k10":"Maruti Suzuki","ignis":"Maruti Suzuki","baleno":"Maruti Suzuki","omni":"Maruti Suzuki","800":"Maruti Suzuki","fortuner":"Toyota","innova":"Toyota","corolla altis":"Toyota","etios cross":"Toyota","etios g":"Toyota","etios liva":"Toyota","corolla":"Toyota","etios gd":"Toyota","land cruiser":"Toyota","camry":"Toyota","i20":"Hyundai","grand i10":"Hyundai","i10":"Hyundai","eon":"Hyundai","xcent":"Hyundai","elantra":"Hyundai","creta":"Hyundai","verna":"Hyundai","city":"Honda","brio":"Honda","amaze":"Honda","jazz":"Honda"
+    }
+    brand_name=brand_lookup.get(vehicle_name.casefold(),"Car")
+    result_content = f"""
+    <div class="result-panel">
+      <img class="car-art" src="https://static.wixstatic.com/media/c2fa02_e41bd381379146539e08ea678e10ad1f~mv2.jpg/v1/fill/w_1920%2Ch_1077%2Cal_c%2Cq_90%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/c2fa02_e41bd381379146539e08ea678e10ad1f~mv2.jpg" alt="Luxury car" />
+      <div>
+        <div class="result-label">✦ &nbsp; Predicted Estimated Price</div>
+        <div class="result-value">₹ {prediction:,.2f} <span>Lakhs</span></div>
+        <div class="result-note">Model trained on 2018 data · {historical_match_count} matching record{'s' if historical_match_count != 1 else ''} for your selected details.</div>
+      </div>
+      <div class="vehicle-summary">
+        <div style="color:#ffd15a;font-size:1rem;font-weight:900;margin-bottom:5px;">◉ &nbsp; Selected Vehicle</div>
+        <div><b>Model</b>　:　{vehicle_name.title()} · {brand_name}</div>
+        <div><b>Year</b>　　:　{year}</div>
+        <div><b>Fuel</b>　　:　{fuel_type}</div>
+        <div><b>Transmission</b> :　{transmission}</div>
+        <div><b>Owners</b>　:　{owner+1}</div>
+      </div>
+    </div>
+    """
+else:
+    result_content = """
+    <div class="result-panel">
+      <img class="car-art" src="https://static.wixstatic.com/media/c2fa02_e41bd381379146539e08ea678e10ad1f~mv2.jpg/v1/fill/w_1920%2Ch_1077%2Cal_c%2Cq_90%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/c2fa02_e41bd381379146539e08ea678e10ad1f~mv2.jpg" alt="Luxury car" />
+      <div>
+        <div class="result-label">✦ &nbsp; Predicted Estimated Price</div>
+        <div class="result-value">Select details <span>to see price</span></div>
+        <div class="result-note">Choose all five vehicle details above to generate your price prediction.</div>
+      </div>
+    </div>
+    """
+st.markdown(result_content,unsafe_allow_html=True)
 st.markdown("<div class=\"footer\">Historical dataset (2018 reference year) · Prices may differ from today’s market; actual resale value depends on condition, location and demand.</div>",unsafe_allow_html=True)
 
 
