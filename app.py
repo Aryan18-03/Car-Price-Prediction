@@ -152,7 +152,7 @@ class OwnerMonotonicLinearRegression(BaseEstimator, RegressorMixin):
         design = np.column_stack([np.ones(X.shape[0]), X])
         lower_bounds = np.full(design.shape[1], -np.inf)
         upper_bounds = np.full(design.shape[1], np.inf)
-        upper_bounds[2] = 0.0
+        upper_bounds[2] = -0.01  # At least ₹1,000 lower per additional previous owner.
 
         result = lsq_linear(design, y, bounds=(lower_bounds, upper_bounds))
         if not result.success:
