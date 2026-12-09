@@ -14,7 +14,7 @@ The app lets users choose a car and enter its details. The estimated resale pric
 
 The goal of this project is to estimate a used car's selling price using information such as its manufacturing year, present price, kilometres driven, fuel type, seller type, transmission, and number of previous owners.
 
-The predicted selling price is displayed in **lakhs**.
+The predicted selling price is displayed in **lakhs**. **Important:** This project uses a historical used-car dataset with **2018 as its reference year**. Its predictions are educational estimates based on that older price context, not verified 2026 market valuations. Actual resale prices may differ significantly.
 
 ## 🧰 Technologies Used
 
@@ -47,7 +47,7 @@ The dataset is stored in `car_data.csv`. It contains the following columns:
 
 1. Load the car dataset using Pandas.
 2. Remove duplicate records.
-3. Create a `Car_Age` feature using the reference year 2018.
+3. Create a `Car_Age` feature using the historical reference year 2018.
 4. Separate the input features from the target column, `Selling_Price`.
 5. Convert categorical columns (`Fuel_Type`, `Selling_type`, and `Transmission`) into numerical columns using one-hot encoding.
 6. Train a **Linear Regression** model.
@@ -99,7 +99,8 @@ Car-Price-Prediction/
 - A separate model file such as `.pkl` is not required.
 - The app uses the full cleaned dataset for training when it starts.
 - The `Car_Age` feature is calculated using 2018 as the reference year, matching the project implementation.
-- The prediction is an estimate based on the dataset and model; it is not a guaranteed market price.
+- The model is trained on a historical dataset using **2018 as its reference year**. It does not represent current 2026 market pricing.
+- The prediction is an educational estimate based on the historical dataset and model; it is not a guaranteed or current market price.
 
 ## 🏅 Internship
 
