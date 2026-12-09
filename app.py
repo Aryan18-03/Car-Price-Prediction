@@ -328,10 +328,13 @@ with c4:
 with c5:
     owner=st.selectbox("♟ Previous Owners",owner_options,format_func=lambda value:str(value+1),key="owner_v7")
 
-# Count historical examples for the selected car and year without restricting the dropdowns.
+# Count dataset rows matching all five selected vehicle details.
 selected_vehicle_data = df[
     (df["Car_Name"] == vehicle_name) &
-    (df["Year"].astype(int) == int(year))
+    (df["Year"].astype(int) == int(year)) &
+    (df["Fuel_Type"] == fuel_type) &
+    (df["Transmission"] == transmission) &
+    (df["Owner"].astype(int) == int(owner))
 ]
 historical_match_count = len(selected_vehicle_data)
 
@@ -354,7 +357,7 @@ st.markdown(f"""
   <div>
     <div class="result-label">✦ &nbsp; Predicted Estimated Price</div>
     <div class="result-value">₹ {prediction:,.2f} <span>Lakhs</span></div>
-    <div class="result-note">{'Model trained on 2018 data · ' + ('Limited historical examples for this model/year (' + str(historical_match_count) + ' record)' if historical_match_count < 5 else 'Historical estimate, not a current market valuation')}</div>
+    <div class="result-note">Model trained on 2018 data · {historical_match_count} matching record{'s' if historical_match_count != 1 else ''} for your selected details.</div>
   </div>
   <div class="vehicle-summary">
     <div style="color:#ffd15a;font-size:1rem;font-weight:900;margin-bottom:5px;">◉ &nbsp; Selected Vehicle</div>
