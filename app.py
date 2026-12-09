@@ -313,7 +313,7 @@ st.markdown(f"""
   <div>
     <div class="result-label">✦ &nbsp; Predicted Estimated Price</div>
     <div class="result-value">₹ {prediction:,.2f} <span>Lakhs</span></div>
-    <div class="result-note">(Approximate resale value · based on your five selections)</div>
+    <div class="result-note">(Historical estimate · trained on 2018-reference data; not a 2026 market valuation)</div>
   </div>
   <div class="vehicle-summary">
     <div style="color:#ffd15a;font-size:1rem;font-weight:900;margin-bottom:5px;">◉ &nbsp; Selected Vehicle</div>
@@ -325,7 +325,7 @@ st.markdown(f"""
   </div>
 </div>
 """,unsafe_allow_html=True)
-st.markdown("<div class=\"footer\">Live estimate · Actual resale value depends on condition, location and market demand.</div>",unsafe_allow_html=True)
+st.markdown("<div class=\"footer\">Historical dataset (2018 reference year) · Prices may differ from today’s market; actual resale value depends on condition, location and demand.</div>",unsafe_allow_html=True)
 
 
 # =========================================================
