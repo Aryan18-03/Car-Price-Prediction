@@ -354,7 +354,7 @@ st.markdown(f"""
   <div>
     <div class="result-label">✦ &nbsp; Predicted Estimated Price</div>
     <div class="result-value">₹ {prediction:,.2f} <span>Lakhs</span></div>
-    <div class="result-note">{'Limited historical examples for this model/year (' + str(historical_match_count) + ' record)' if historical_match_count < 5 else 'Historical estimate · trained on 2018-reference data; not a 2026 market valuation'}</div>
+    <div class="result-note">{'Model trained on 2018 data · ' + ('Limited historical examples for this model/year (' + str(historical_match_count) + ' record)' if historical_match_count < 5 else 'Historical estimate, not a current market valuation')}</div>
   </div>
   <div class="vehicle-summary">
     <div style="color:#ffd15a;font-size:1rem;font-weight:900;margin-bottom:5px;">◉ &nbsp; Selected Vehicle</div>
