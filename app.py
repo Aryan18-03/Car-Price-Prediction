@@ -380,7 +380,7 @@ else:
       <div>
         <div class="result-label">✦ &nbsp; Predicted Estimated Price</div>
         <div class="result-value">Select details <span>to see price</span></div>
-        <div class="result-note">Choose all five vehicle details above to generate your price prediction.</div>
+        <div class="result-note">Model trained on 2018 data · Choose all five vehicle details above to generate your price prediction.</div>
       </div>
     </div>
     """
