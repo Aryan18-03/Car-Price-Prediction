@@ -278,21 +278,32 @@ st.markdown("""
 st.markdown('<div style="height:8px;clear:both;"></div>', unsafe_allow_html=True)
 
 vehicle_names = sorted(df["Car_Name"].unique(), key=str.casefold)
-fuel_options = sorted(df["Fuel_Type"].unique())
-transmission_options = sorted(df["Transmission"].unique())
-owner_options = sorted(df["Owner"].astype(int).unique())
 
 c1,c2,c3,c4,c5 = st.columns([1.25,1,1,1,1],gap="medium")
 with c1:
-    vehicle_name=st.selectbox("🚘 Select Car Model",vehicle_names,key="car_model_dropdown_v5")
+    vehicle_name=st.selectbox("🚘 Select Car Model",vehicle_names,key="car_model_dropdown_v6")
+
+# Only show years that actually exist for the selected car in the dataset.
+vehicle_data = df[df["Car_Name"] == vehicle_name].copy()
+year_options = sorted(vehicle_data["Year"].astype(int).unique(), reverse=True)
 with c2:
-    year=st.selectbox("▦ Year",sorted(df["Year"].astype(int).unique(),reverse=True),index=0,key="year_v5")
+    year=st.selectbox("▦ Year",year_options,index=0,key="year_v6")
+
+# Keep the remaining choices consistent with the selected car and year.
+selected_vehicle_data = vehicle_data[vehicle_data["Year"].astype(int) == int(year)]
+fuel_options = sorted(selected_vehicle_data["Fuel_Type"].dropna().unique())
+transmission_options = sorted(selected_vehicle_data["Transmission"].dropna().unique())
+owner_options = sorted(selected_vehicle_data["Owner"].astype(int).unique())
+
 with c3:
-    fuel_type=st.selectbox("⛽ Fuel Type",fuel_options,key="fuel_v5")
+    fuel_type=st.selectbox("⛽ Fuel Type",fuel_options,key="fuel_v6")
 with c4:
-    transmission=st.selectbox("⚙ Transmission",transmission_options,key="transmission_v5")
+    transmission=st.selectbox("⚙ Transmission",transmission_options,key="transmission_v6")
 with c5:
-    owner=st.selectbox("♟ Previous Owners",owner_options,format_func=lambda value:str(value+1),key="owner_v5")
+    owner=st.selectbox("♟ Previous Owners",owner_options,format_func=lambda value:str(value+1),key="owner_v6")
+
+# A small number of matching records means the estimate should be treated cautiously.
+historical_match_count = len(selected_vehicle_data)
 
 input_row=pd.DataFrame([{
     "Year":year,
@@ -313,7 +324,7 @@ st.markdown(f"""
   <div>
     <div class="result-label">✦ &nbsp; Predicted Estimated Price</div>
     <div class="result-value">₹ {prediction:,.2f} <span>Lakhs</span></div>
-    <div class="result-note">(Historical estimate · trained on 2018-reference data; not a 2026 market valuation)</div>
+    <div class="result-note">{'Limited historical examples for this model/year (' + str(historical_match_count) + ' record)' if historical_match_count < 5 else 'Historical estimate · trained on 2018-reference data; not a 2026 market valuation'}</div>
   </div>
   <div class="vehicle-summary">
     <div style="color:#ffd15a;font-size:1rem;font-weight:900;margin-bottom:5px;">◉ &nbsp; Selected Vehicle</div>
