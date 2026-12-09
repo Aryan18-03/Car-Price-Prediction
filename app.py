@@ -278,31 +278,28 @@ st.markdown("""
 st.markdown('<div style="height:8px;clear:both;"></div>', unsafe_allow_html=True)
 
 vehicle_names = sorted(df["Car_Name"].unique(), key=str.casefold)
+year_options = sorted(df["Year"].astype(int).unique(), reverse=True)
+fuel_options = sorted(df["Fuel_Type"].unique())
+transmission_options = sorted(df["Transmission"].unique())
+owner_options = sorted(df["Owner"].astype(int).unique())
 
 c1,c2,c3,c4,c5 = st.columns([1.25,1,1,1,1],gap="medium")
 with c1:
-    vehicle_name=st.selectbox("🚘 Select Car Model",vehicle_names,key="car_model_dropdown_v6")
-
-# Only show years that actually exist for the selected car in the dataset.
-vehicle_data = df[df["Car_Name"] == vehicle_name].copy()
-year_options = sorted(vehicle_data["Year"].astype(int).unique(), reverse=True)
+    vehicle_name=st.selectbox("🚘 Select Car Model",vehicle_names,key="car_model_dropdown_v7")
 with c2:
-    year=st.selectbox("▦ Year",year_options,index=0,key="year_v6")
-
-# Keep the remaining choices consistent with the selected car and year.
-selected_vehicle_data = vehicle_data[vehicle_data["Year"].astype(int) == int(year)]
-fuel_options = sorted(selected_vehicle_data["Fuel_Type"].dropna().unique())
-transmission_options = sorted(selected_vehicle_data["Transmission"].dropna().unique())
-owner_options = sorted(selected_vehicle_data["Owner"].astype(int).unique())
-
+    year=st.selectbox("▦ Year",year_options,index=0,key="year_v7")
 with c3:
-    fuel_type=st.selectbox("⛽ Fuel Type",fuel_options,key="fuel_v6")
+    fuel_type=st.selectbox("⛽ Fuel Type",fuel_options,key="fuel_v7")
 with c4:
-    transmission=st.selectbox("⚙ Transmission",transmission_options,key="transmission_v6")
+    transmission=st.selectbox("⚙ Transmission",transmission_options,key="transmission_v7")
 with c5:
-    owner=st.selectbox("♟ Previous Owners",owner_options,format_func=lambda value:str(value+1),key="owner_v6")
+    owner=st.selectbox("♟ Previous Owners",owner_options,format_func=lambda value:str(value+1),key="owner_v7")
 
-# A small number of matching records means the estimate should be treated cautiously.
+# Count historical examples for the selected car and year without restricting the dropdowns.
+selected_vehicle_data = df[
+    (df["Car_Name"] == vehicle_name) &
+    (df["Year"].astype(int) == int(year))
+]
 historical_match_count = len(selected_vehicle_data)
 
 input_row=pd.DataFrame([{
